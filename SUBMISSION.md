@@ -127,6 +127,8 @@ Two workers and 500 logical calls per day limit peak throughput. The API receipt
 
 ## 8. What you would do with another 8 hours
 
-1. **Check accuracy first (3 hours).** Compare Luna and Terra on unseen originals, including marked scans and reissues. Have accounting verify the expected values before timing the workflow.
-2. **Measure active time (3 hours).** Alternate manual and assisted batches. Require less time for equivalent completed work and zero incorrect or duplicate posts. Count unresolved cases separately.
-3. **Rehearse lost replies (2 hours).** If the pilot meets both targets, agree with accounting on how to reconcile uncertain registrations before rollout.
+1. **Check accuracy first (3 hours).** Compare Luna and Terra on unseen originals, including marked scans and reissues. Have accounting verify the expected values.
+2. **Measure active time (3 hours).** Alternate manual and assisted batches. Require less time for equivalent work and zero incorrect or duplicate posts. Count unresolved cases separately.
+3. **Rehearse lost replies (2 hours).** If both targets hold, agree with accounting on reconciliation before rollout.
+
+**Longer term**, I want to minimize routine approvals so accounting can focus on exceptions. To protect financial accuracy, I’d automate registration only for low-risk invoices that pass client-approved checks. Rollout would require explicit client approval and a larger, human-verified trial showing that incorrect and duplicate registration rates meet agreed limits.
