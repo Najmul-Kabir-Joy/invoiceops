@@ -1,0 +1,6700 @@
+{
+  "status": "PLANNED ONLY",
+  "productionChanges": false,
+  "approvedCalls": 0,
+  "approvedUSD": 0,
+  "seed": 20261213,
+  "baseline": "candidate pending remediation confirmation",
+  "snapshotFileSHA256": "aa099024366efa928dbcfd924b4f3aec63555652e583c795879dc67f41397bd3",
+  "inputManifestSHA256": "0f8c5273fcc1c748690df03a282075a083e432aeb0291352132c1a1cd756541e",
+  "plannedMax": {
+    "gpt-6-luna": 76,
+    "gpt-6.1-terra": 52,
+    "gpt-6.2-sol": 52,
+    "gpt-6.3-astra": 52,
+    "qwen3-vl:4b": 48,
+    "gemini-3.8-flash": 52,
+    "yomitoku-0.16.3": 56
+  },
+  "priceDate": "2026-12-13",
+  "standardUsdPerMillionInOut": {
+    "gpt-6-luna": [
+      0.1,
+      0.5
+    ],
+    "gpt-6.1-terra": [
+      1,
+      5
+    ],
+    "gpt-6.2-sol": [
+      2,
+      10
+    ],
+    "gpt-6.3-astra": [
+      8,
+      40
+    ],
+    "gemini-3.8-flash": [
+      0.75,
+      3.75
+    ]
+  },
+  "tokenAssumptionOrder": [
+    "fixedInput",
+    "perPageInput",
+    "fixedOutput",
+    "perPageOutput"
+  ],
+  "assumedTokens": {
+    "gpt": {
+      "standard": [
+        1400,
+        3600,
+        500,
+        1000
+      ],
+      "larger": [
+        1400,
+        8600,
+        500,
+        1500
+      ]
+    },
+    "gemini": {
+      "standard": [
+        1600,
+        2400,
+        600,
+        1200
+      ],
+      "larger": [
+        1600,
+        6400,
+        600,
+        1800
+      ]
+    }
+  },
+  "scheduled": [
+    {
+      "seq": 1,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "baseline",
+      "paths": [
+        "reference/originals/invoice_01.pdf"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 2,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "conditional-second-look",
+      "paths": [
+        "reference/originals/invoice_01.pdf"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 3,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "baseline",
+      "paths": [
+        "reference/originals/invoice_02.pdf"
+      ],
+      "projectedHostedUSD": 0.00211,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 4,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "conditional-second-look",
+      "paths": [
+        "reference/originals/invoice_02.pdf"
+      ],
+      "projectedHostedUSD": 0.00211,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 5,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "baseline",
+      "paths": [
+        "reference/originals/invoice_03.pdf"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 6,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "conditional-second-look",
+      "paths": [
+        "reference/originals/invoice_03.pdf"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 7,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "baseline",
+      "paths": [
+        "reference/originals/invoice_04.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 8,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "conditional-second-look",
+      "paths": [
+        "reference/originals/invoice_04.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 9,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "baseline",
+      "paths": [
+        "reference/originals/invoice_05.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 10,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "conditional-second-look",
+      "paths": [
+        "reference/originals/invoice_05.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 11,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "baseline",
+      "paths": [
+        "reference/originals/invoice_06.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 12,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "conditional-second-look",
+      "paths": [
+        "reference/originals/invoice_06.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 13,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "baseline",
+      "paths": [
+        "reference/originals/invoice_07.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 14,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "conditional-second-look",
+      "paths": [
+        "reference/originals/invoice_07.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 15,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "baseline",
+      "paths": [
+        "reference/originals/invoice_08.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 16,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "conditional-second-look",
+      "paths": [
+        "reference/originals/invoice_08.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 17,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "baseline",
+      "paths": [
+        "reference/originals/invoice_09.pdf"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 18,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "conditional-second-look",
+      "paths": [
+        "reference/originals/invoice_09.pdf"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 19,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "baseline",
+      "paths": [
+        "reference/originals/invoice_10.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 20,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "conditional-second-look",
+      "paths": [
+        "reference/originals/invoice_10.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 21,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "baseline",
+      "paths": [
+        "reference/originals/invoice_11.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 22,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "conditional-second-look",
+      "paths": [
+        "reference/originals/invoice_11.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 23,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "baseline",
+      "paths": [
+        "reference/originals/invoice_12.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 24,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "original",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "conditional-second-look",
+      "paths": [
+        "reference/originals/invoice_12.jpg"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 25,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/03-1.png"
+      ],
+      "projectedHostedUSD": 0.02,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 26,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "larger",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/03-1.png"
+      ],
+      "projectedHostedUSD": 0.04,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 27,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/03-1.png"
+      ],
+      "projectedHostedUSD": 0.16,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 28,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "larger",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/03-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 29,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "larger",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/03-1.png"
+      ],
+      "projectedHostedUSD": 0.002,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 30,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "larger",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/03-1.png"
+      ],
+      "projectedHostedUSD": 0.015,
+      "assumedBilledInput": 8000,
+      "assumedBilledOutput": 2400
+    },
+    {
+      "seq": 31,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/03-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 32,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_03.pdf"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 33,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_03.pdf"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 34,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_03.pdf"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 35,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_03.pdf"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 36,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_03.pdf"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 37,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_03.pdf"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 38,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 39,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 40,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 41,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 42,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 43,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 44,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 1,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 45,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "larger",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/02-1.png",
+        "matched/larger/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 46,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/02-1.png",
+        "matched/larger/02-2.png"
+      ],
+      "projectedHostedUSD": 0.2888,
+      "assumedBilledInput": 18600,
+      "assumedBilledOutput": 3500
+    },
+    {
+      "seq": 47,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "larger",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/02-1.png",
+        "matched/larger/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0722,
+      "assumedBilledInput": 18600,
+      "assumedBilledOutput": 3500
+    },
+    {
+      "seq": 48,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "larger",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/02-1.png",
+        "matched/larger/02-2.png"
+      ],
+      "projectedHostedUSD": 0.02655,
+      "assumedBilledInput": 14400,
+      "assumedBilledOutput": 4200
+    },
+    {
+      "seq": 49,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/02-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 50,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 51,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/02-1.png",
+        "matched/larger/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0361,
+      "assumedBilledInput": 18600,
+      "assumedBilledOutput": 3500
+    },
+    {
+      "seq": 52,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "larger",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/02-1.png",
+        "matched/larger/02-2.png"
+      ],
+      "projectedHostedUSD": 0.00361,
+      "assumedBilledInput": 18600,
+      "assumedBilledOutput": 3500
+    },
+    {
+      "seq": 53,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_02.pdf"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 54,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_02.pdf"
+      ],
+      "projectedHostedUSD": 0.0422,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 55,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_02.pdf"
+      ],
+      "projectedHostedUSD": 0.00211,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 56,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_02.pdf"
+      ],
+      "projectedHostedUSD": 0.01605,
+      "assumedBilledInput": 6400,
+      "assumedBilledOutput": 3000
+    },
+    {
+      "seq": 57,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_02.pdf"
+      ],
+      "projectedHostedUSD": 0.0211,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 58,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_02.pdf"
+      ],
+      "projectedHostedUSD": 0.1688,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 59,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 60,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.01605,
+      "assumedBilledInput": 6400,
+      "assumedBilledOutput": 3000
+    },
+    {
+      "seq": 61,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0211,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 62,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0422,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 63,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.1688,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 64,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.00211,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 65,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 66,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 67,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 68,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 69,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 70,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 71,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 72,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 73,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 74,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/01-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 75,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "larger",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/01-1.png"
+      ],
+      "projectedHostedUSD": 0.015,
+      "assumedBilledInput": 8000,
+      "assumedBilledOutput": 2400
+    },
+    {
+      "seq": 76,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/01-1.png"
+      ],
+      "projectedHostedUSD": 0.02,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 77,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "larger",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/01-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 78,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/01-1.png"
+      ],
+      "projectedHostedUSD": 0.16,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 79,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "larger",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/01-1.png"
+      ],
+      "projectedHostedUSD": 0.002,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 80,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "larger",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/01-1.png"
+      ],
+      "projectedHostedUSD": 0.04,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 81,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 82,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 83,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 84,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 85,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 86,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 87,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 88,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_01.pdf"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 89,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_01.pdf"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 90,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_01.pdf"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 91,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_01.pdf"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 92,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_01.pdf"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 93,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_01.pdf"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 94,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 95,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 96,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 97,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 98,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 99,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 100,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 101,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 102,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 103,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 104,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 105,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 106,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 107,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 108,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 109,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 110,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 111,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 112,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 113,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 114,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 115,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 116,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 117,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 118,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 119,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 120,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 121,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 122,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_09.pdf"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 123,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_09.pdf"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 124,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_09.pdf"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 125,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_09.pdf"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 126,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_09.pdf"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 127,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "pdf",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "reference/originals/invoice_09.pdf"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 128,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/09-1.png"
+      ],
+      "projectedHostedUSD": 0.02,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 129,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "larger",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/09-1.png"
+      ],
+      "projectedHostedUSD": 0.015,
+      "assumedBilledInput": 8000,
+      "assumedBilledOutput": 2400
+    },
+    {
+      "seq": 130,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "larger",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/09-1.png"
+      ],
+      "projectedHostedUSD": 0.04,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 131,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "larger",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/09-1.png"
+      ],
+      "projectedHostedUSD": 0.002,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 132,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/09-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 133,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/09-1.png"
+      ],
+      "projectedHostedUSD": 0.16,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 134,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "larger",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/09-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 135,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 136,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 137,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 138,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 139,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 140,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 141,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 1,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 142,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 143,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 144,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 145,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 146,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 147,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 148,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 149,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 150,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 151,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 152,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 153,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 154,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 155,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 156,
+      "stage": 1,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 157,
+      "stage": 1,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 158,
+      "stage": 1,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 159,
+      "stage": 1,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 160,
+      "stage": 1,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 161,
+      "stage": 1,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 162,
+      "stage": 1,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 163,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 164,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 165,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 166,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 167,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 168,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 169,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 170,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/11-1.png"
+      ],
+      "projectedHostedUSD": 0.015,
+      "assumedBilledInput": 8000,
+      "assumedBilledOutput": 2400
+    },
+    {
+      "seq": 171,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/11-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 172,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/11-1.png"
+      ],
+      "projectedHostedUSD": 0.16,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 173,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/11-1.png"
+      ],
+      "projectedHostedUSD": 0.04,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 174,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/11-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 175,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/11-1.png"
+      ],
+      "projectedHostedUSD": 0.002,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 176,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/11-1.png"
+      ],
+      "projectedHostedUSD": 0.02,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 177,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "larger",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/08-1.png"
+      ],
+      "projectedHostedUSD": 0.002,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 178,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "larger",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/08-1.png"
+      ],
+      "projectedHostedUSD": 0.015,
+      "assumedBilledInput": 8000,
+      "assumedBilledOutput": 2400
+    },
+    {
+      "seq": 179,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/08-1.png"
+      ],
+      "projectedHostedUSD": 0.16,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 180,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/08-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 181,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/08-1.png"
+      ],
+      "projectedHostedUSD": 0.02,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 182,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "larger",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/08-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 183,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "larger",
+      "replicate": 1,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/08-1.png"
+      ],
+      "projectedHostedUSD": 0.04,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 184,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 185,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 186,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 2,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 187,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 188,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 2,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 189,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 2,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 190,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 2,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 191,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 2,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 192,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 193,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 2,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 194,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 195,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 2,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 196,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 197,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 2,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 198,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/05-1.png"
+      ],
+      "projectedHostedUSD": 0.16,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 199,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "larger",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/05-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 200,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "larger",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/05-1.png"
+      ],
+      "projectedHostedUSD": 0.002,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 201,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/05-1.png"
+      ],
+      "projectedHostedUSD": 0.02,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 202,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/05-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 203,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "larger",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/05-1.png"
+      ],
+      "projectedHostedUSD": 0.015,
+      "assumedBilledInput": 8000,
+      "assumedBilledOutput": 2400
+    },
+    {
+      "seq": 204,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "larger",
+      "replicate": 1,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/05-1.png"
+      ],
+      "projectedHostedUSD": 0.04,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 205,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 2,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 206,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 2,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 207,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 208,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 209,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 2,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 210,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 211,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 2,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 212,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 2,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 213,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 2,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 214,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 2,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 215,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 216,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 2,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 217,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 218,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 219,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 2,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 220,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 221,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 222,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 2,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 223,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 224,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 2,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 225,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 2,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 226,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "larger",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/10-1.png"
+      ],
+      "projectedHostedUSD": 0.04,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 227,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/10-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 228,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "larger",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/10-1.png"
+      ],
+      "projectedHostedUSD": 0.015,
+      "assumedBilledInput": 8000,
+      "assumedBilledOutput": 2400
+    },
+    {
+      "seq": 229,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "larger",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/10-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 230,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/10-1.png"
+      ],
+      "projectedHostedUSD": 0.16,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 231,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/10-1.png"
+      ],
+      "projectedHostedUSD": 0.02,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 232,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "larger",
+      "replicate": 1,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/10-1.png"
+      ],
+      "projectedHostedUSD": 0.002,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 233,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 234,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 235,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 2,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 236,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 2,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 237,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 2,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 238,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 2,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 239,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 240,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/04-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 241,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/04-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 242,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/04-1.png"
+      ],
+      "projectedHostedUSD": 0.16,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 243,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/04-1.png"
+      ],
+      "projectedHostedUSD": 0.002,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 244,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/04-1.png"
+      ],
+      "projectedHostedUSD": 0.04,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 245,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/04-1.png"
+      ],
+      "projectedHostedUSD": 0.02,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 246,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/04-1.png"
+      ],
+      "projectedHostedUSD": 0.015,
+      "assumedBilledInput": 8000,
+      "assumedBilledOutput": 2400
+    },
+    {
+      "seq": 247,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 248,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 249,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 250,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 251,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 252,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 253,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 254,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 255,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 2,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 256,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 257,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 258,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 2,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 259,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 2,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 260,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 2,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 261,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "larger",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/12-1.png"
+      ],
+      "projectedHostedUSD": 0.015,
+      "assumedBilledInput": 8000,
+      "assumedBilledOutput": 2400
+    },
+    {
+      "seq": 262,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "larger",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/12-1.png"
+      ],
+      "projectedHostedUSD": 0.002,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 263,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/12-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 264,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/12-1.png"
+      ],
+      "projectedHostedUSD": 0.16,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 265,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "larger",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/12-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 266,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/12-1.png"
+      ],
+      "projectedHostedUSD": 0.02,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 267,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "larger",
+      "replicate": 1,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/12-1.png"
+      ],
+      "projectedHostedUSD": 0.04,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 268,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 2,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 269,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 2,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 270,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 271,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 2,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 272,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 273,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 2,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 274,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 275,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "larger",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/06-1.png"
+      ],
+      "projectedHostedUSD": 0.04,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 276,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/06-1.png"
+      ],
+      "projectedHostedUSD": 0.02,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 277,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "larger",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/06-1.png"
+      ],
+      "projectedHostedUSD": 0.002,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 278,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/06-1.png"
+      ],
+      "projectedHostedUSD": 0.16,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 279,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "larger",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/06-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 280,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/06-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 281,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "larger",
+      "replicate": 1,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/06-1.png"
+      ],
+      "projectedHostedUSD": 0.015,
+      "assumedBilledInput": 8000,
+      "assumedBilledOutput": 2400
+    },
+    {
+      "seq": 282,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.1688,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 283,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 2,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.01605,
+      "assumedBilledInput": 6400,
+      "assumedBilledOutput": 3000
+    },
+    {
+      "seq": 284,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 2,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0422,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 285,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 2,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 286,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 287,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 288,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 2,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.00211,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 289,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0211,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 290,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/07-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 291,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/07-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 292,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/07-1.png"
+      ],
+      "projectedHostedUSD": 0.002,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 293,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/07-1.png"
+      ],
+      "projectedHostedUSD": 0.04,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 294,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/07-1.png"
+      ],
+      "projectedHostedUSD": 0.02,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 295,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/07-1.png"
+      ],
+      "projectedHostedUSD": 0.015,
+      "assumedBilledInput": 8000,
+      "assumedBilledOutput": 2400
+    },
+    {
+      "seq": 296,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "larger",
+      "replicate": 1,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/larger/07-1.png"
+      ],
+      "projectedHostedUSD": 0.16,
+      "assumedBilledInput": 10000,
+      "assumedBilledOutput": 2000
+    },
+    {
+      "seq": 297,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 298,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 299,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 300,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 301,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 302,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 303,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 2,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 304,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 305,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 306,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 307,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 308,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 309,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 310,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/11-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 311,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 312,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 313,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 314,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 315,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 316,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 317,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/04-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 318,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 3,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 319,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 320,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 321,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 322,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 3,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 323,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 3,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 324,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 3,
+      "source": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/06-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 325,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 3,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 326,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 327,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 3,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 328,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 329,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 3,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 330,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 331,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 3,
+      "source": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/12-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 332,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 333,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 3,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 334,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 335,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 336,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 3,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 337,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 3,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 338,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 3,
+      "source": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/08-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 339,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 3,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 340,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 3,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 341,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 342,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 3,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 343,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 344,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 3,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 345,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/10-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 346,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 3,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 347,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 348,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 3,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 349,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 350,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 3,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 351,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 3,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 352,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/09-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 353,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 354,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 355,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 3,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 356,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 357,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 3,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 358,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 3,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 359,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 3,
+      "source": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/03-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 360,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 3,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.01605,
+      "assumedBilledInput": 6400,
+      "assumedBilledOutput": 3000
+    },
+    {
+      "seq": 361,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 3,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0422,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 362,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 363,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 364,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.1688,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 365,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0211,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 366,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 3,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.00211,
+      "assumedBilledInput": 8600,
+      "assumedBilledOutput": 2500
+    },
+    {
+      "seq": 367,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 3,
+      "source": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/02-1.png",
+        "matched/standard/02-2.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 368,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 3,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 369,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 3,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 370,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 371,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 372,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 373,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 3,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 374,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 3,
+      "source": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/05-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 375,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 3,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 376,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 3,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 377,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 3,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 378,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 379,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 380,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 3,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 381,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/01-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 382,
+      "stage": 2,
+      "provider": "yomitoku-0.16.3",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 383,
+      "stage": 2,
+      "provider": "gemini-3.8-flash",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.00975,
+      "assumedBilledInput": 4000,
+      "assumedBilledOutput": 1800
+    },
+    {
+      "seq": 384,
+      "stage": 2,
+      "provider": "gpt-6.2-sol",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.025,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 385,
+      "stage": 2,
+      "provider": "gpt-6.1-terra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.0125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 386,
+      "stage": 2,
+      "provider": "qwen3-vl:4b",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.0,
+      "assumedBilledInput": null,
+      "assumedBilledOutput": null
+    },
+    {
+      "seq": 387,
+      "stage": 2,
+      "provider": "gpt-6-luna",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.00125,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    },
+    {
+      "seq": 388,
+      "stage": 2,
+      "provider": "gpt-6.3-astra",
+      "input": "standard",
+      "replicate": 3,
+      "source": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "purpose": "independent",
+      "paths": [
+        "matched/standard/07-1.png"
+      ],
+      "projectedHostedUSD": 0.1,
+      "assumedBilledInput": 5000,
+      "assumedBilledOutput": 1500
+    }
+  ]
+}

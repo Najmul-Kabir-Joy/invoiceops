@@ -1,0 +1,56 @@
+{
+  "version": "0.16.3",
+  "inference_jobs": 0,
+  "expected_count": 6,
+  "verified": [
+    {
+      "model": "KotaroKinoshita/yomitoku-text-recognizer-parseq-middle-dynw-v5",
+      "commit": "cfe941a992ba3eedbdd3d54ef22ef34d39a88fa7",
+      "bytes": 201040918,
+      "sha256": {
+        "model.safetensors": "f3358d54b55731d732609b9806e1577f02e82be519b357c4ddbc6d7e6e280c1a",
+        "v5_manifest.json": "f9338c85e196c0b0c03949373c95242739b82cee0ecc842bfe72c1dded9b3727"
+      }
+    },
+    {
+      "model": "KotaroKinoshita/yomitoku-text-detector-dbnet-v2_1",
+      "commit": "3ac8375d1fd124e8074b013a32f2085d1199654c",
+      "bytes": 102492968,
+      "sha256": {
+        "model.safetensors": "fa090966e7f7c1783a10d8543d150405487906ef3aabcb07db7bc57b39a1e7c5"
+      }
+    },
+    {
+      "model": "KotaroKinoshita/yomitoku-layout-parser-rtdtrv2-v2",
+      "commit": "6772f1b6ea5b694da2e8fe19cf6d38f453822616",
+      "bytes": 171699752,
+      "sha256": {
+        "model.safetensors": "d6118e5d0ec70d5eafc5cf1b830977a199a12b3223277ba9419f834ddc05f044"
+      }
+    },
+    {
+      "model": "KotaroKinoshita/yomitoku-table-structure-recognizer-rtdtrv2-open-beta",
+      "commit": "91103cbcefc7f9d0ba8234fd3caba28b6d564a46",
+      "bytes": 171675092,
+      "sha256": {
+        "model.safetensors": "264fa489afadfc81279f6d880df4643c96133a95289673f2068b276569587eb0"
+      }
+    },
+    {
+      "model": "KotaroKinoshita/yomitoku-cell-detector-rtdtrv2-v1",
+      "commit": "cfbbc95626c5f1460636a3c4ee59360e0f5b66ce",
+      "bytes": 171878252,
+      "sha256": {
+        "model.safetensors": "480c39eee9441994f44c13be9ba76a149541f10a75a47ecbbf917380a2228ebb"
+      }
+    },
+    {
+      "model": "KotaroKinoshita/yomitoku-dewarper-pagenet-v2",
+      "commit": "518229d1d290bfdef2e093fd20839c4bea9f728b",
+      "bytes": 44636304,
+      "sha256": {
+        "model.safetensors": "7e97e29488d820ea6fd67195c3ef6e9084d9fdcbd84cc7b7558f118ddf49acc3"
+      }
+    }
+  ]
+}

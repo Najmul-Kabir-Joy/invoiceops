@@ -1,0 +1,651 @@
+engine,mode,round,id,jobs,field,reference,actual,folded_equal
+gpt-6-luna,original,1,05,9,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6-luna,original,1,05,9,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6-luna,original,1,05,9,lines[2].description,"""VPN 回線利用料""","""VPN回線利用料""",True
+gpt-6-luna,original,1,10,19,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+gpt-6-luna,standard,1,02,64,registration_number,"""T4040004000404""","""T0400004000404""",False
+gpt-6-luna,standard,1,04,102,subtotal,"""¥219,000""","""219,000""",False
+gpt-6-luna,standard,1,04,102,tax_rows[0].tax,"""¥21,900""","""21,900""",False
+gpt-6-luna,standard,1,05,161,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6-luna,standard,1,05,161,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6-luna,standard,1,05,161,lines[2].description,"""VPN 回線利用料""","""VPN回線利用料""",True
+gpt-6-luna,standard,1,10,114,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+gpt-6-luna,standard,1,12,146,lines[2].amount,"""△ 30,000""","""△30,000""",True
+gpt-6.1-terra,standard,1,05,156,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6.1-terra,standard,1,05,156,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6.1-terra,standard,1,10,109,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+gpt-6.1-terra,standard,1,12,148,lines[2].amount,"""△ 30,000""","""△30,000""",True
+gpt-6.3-astra,standard,1,05,159,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6.3-astra,standard,1,05,159,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6.3-astra,standard,1,10,111,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+qwen3-vl:4b,standard,1,01,81,lines[2].description,"""梱包・輸送費""","""棚包・輸送費""",False
+qwen3-vl:4b,standard,1,03,40,supplier_name,"""東京フーズ株式会社""",null,False
+qwen3-vl:4b,standard,1,03,40,registration_number,"""T3030003000303""",null,False
+qwen3-vl:4b,standard,1,03,40,invoice_number,"""TF-2026-0115""",null,False
+qwen3-vl:4b,standard,1,03,40,issue_date,"""2026年1月15日""",null,False
+qwen3-vl:4b,standard,1,03,40,due_date,"""2026年2月15日""",null,False
+qwen3-vl:4b,standard,1,03,40,headline_total,"""125,357""",null,False
+qwen3-vl:4b,standard,1,03,40,subtotal,"""115,340""",null,False
+qwen3-vl:4b,standard,1,03,40,total,"""125,357""",null,False
+qwen3-vl:4b,standard,1,03,40,lines[0],"{""description"": ""業務用コーヒー豆 1kg"", ""quantity"": ""24"", ""unit"": ""袋"", ""unit_price"": ""2,800"", ""tax_rate"": ""8%"", ""amount"": ""67,200""}",null,False
+qwen3-vl:4b,standard,1,03,40,lines[1],"{""description"": ""紙コップ 100個入"", ""quantity"": ""30"", ""unit"": ""箱"", ""unit_price"": ""1,200"", ""tax_rate"": ""10%"", ""amount"": ""36,000""}",null,False
+qwen3-vl:4b,standard,1,03,40,lines[2],"{""description"": ""ミネラルウォーター 2L"", ""quantity"": ""48"", ""unit"": ""本"", ""unit_price"": ""180"", ""tax_rate"": ""8%"", ""amount"": ""8,640""}",null,False
+qwen3-vl:4b,standard,1,03,40,lines[3],"{""description"": ""配送手数料"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": ""10%"", ""amount"": ""3,500""}",null,False
+qwen3-vl:4b,standard,1,03,40,tax_rows[0],"{""rate"": ""10%"", ""base"": ""39,500"", ""tax"": ""3,950""}",null,False
+qwen3-vl:4b,standard,1,03,40,tax_rows[1],"{""rate"": ""8%"", ""base"": ""75,840"", ""tax"": ""6,067""}",null,False
+qwen3-vl:4b,standard,1,04,104,supplier_name,"""有限会社佐藤商店""",null,False
+qwen3-vl:4b,standard,1,04,104,registration_number,"""T2020002000202""",null,False
+qwen3-vl:4b,standard,1,04,104,invoice_number,"""SATO-260118""",null,False
+qwen3-vl:4b,standard,1,04,104,issue_date,"""2026/01/18""",null,False
+qwen3-vl:4b,standard,1,04,104,due_date,"""2026/03/31""",null,False
+qwen3-vl:4b,standard,1,04,104,headline_total,"""¥240,900""",null,False
+qwen3-vl:4b,standard,1,04,104,subtotal,"""¥219,000""",null,False
+qwen3-vl:4b,standard,1,04,104,total,"""¥240,900""",null,False
+qwen3-vl:4b,standard,1,04,104,lines[0],"{""description"": ""事務用品セット"", ""quantity"": ""15"", ""unit"": ""セット"", ""unit_price"": ""4,800"", ""tax_rate"": null, ""amount"": ""¥72,000""}",null,False
+qwen3-vl:4b,standard,1,04,104,lines[1],"{""description"": ""コピー用紙 A4"", ""quantity"": ""60"", ""unit"": ""箱"", ""unit_price"": ""2,450"", ""tax_rate"": null, ""amount"": ""¥147,000""}",null,False
+qwen3-vl:4b,standard,1,04,104,tax_rows[0],"{""rate"": ""10%"", ""base"": ""219,000"", ""tax"": ""¥21,900""}",null,False
+qwen3-vl:4b,standard,1,05,162,registration_number,"""T5050005000505""","""15050005000505""",False
+qwen3-vl:4b,standard,1,05,162,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守(1月分)""",True
+qwen3-vl:4b,standard,1,05,162,lines[1].description,"""障害対応 (時間外)""","""障害対応(時間外)""",True
+qwen3-vl:4b,standard,1,05,162,lines[2].description,"""VPN 回線利用料""","""VPN回線利用料""",True
+qwen3-vl:4b,standard,1,07,98,supplier_name,"""株式会社山田製作所""",null,False
+qwen3-vl:4b,standard,1,07,98,registration_number,"""T1010001000101""",null,False
+qwen3-vl:4b,standard,1,07,98,invoice_number,"""YM-2026-0107""",null,False
+qwen3-vl:4b,standard,1,07,98,issue_date,"""2026年1月7日""",null,False
+qwen3-vl:4b,standard,1,07,98,due_date,"""2026年2月28日""",null,False
+qwen3-vl:4b,standard,1,07,98,headline_total,"""334,400""",null,False
+qwen3-vl:4b,standard,1,07,98,subtotal,"""304,000""",null,False
+qwen3-vl:4b,standard,1,07,98,total,"""334,400""",null,False
+qwen3-vl:4b,standard,1,07,98,lines[0],"{""description"": ""精密部品A-100"", ""quantity"": ""120"", ""unit"": ""個"", ""unit_price"": ""1,250"", ""tax_rate"": null, ""amount"": ""150,000""}",null,False
+qwen3-vl:4b,standard,1,07,98,lines[1],"{""description"": ""精密部品B-220"", ""quantity"": ""40"", ""unit"": ""個"", ""unit_price"": ""3,400"", ""tax_rate"": null, ""amount"": ""136,000""}",null,False
+qwen3-vl:4b,standard,1,07,98,lines[2],"{""description"": ""梱包・輸送費"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""18,000""}",null,False
+qwen3-vl:4b,standard,1,07,98,tax_rows[0],"{""rate"": ""10%"", ""base"": ""304,000"", ""tax"": ""30,400""}",null,False
+qwen3-vl:4b,standard,1,10,110,supplier_name,"""新星ロジスティクス株式会社""",null,False
+qwen3-vl:4b,standard,1,10,110,registration_number,"""T9090009000909""",null,False
+qwen3-vl:4b,standard,1,10,110,invoice_number,"""SSL-2026-0203""",null,False
+qwen3-vl:4b,standard,1,10,110,issue_date,"""2026年2月3日""",null,False
+qwen3-vl:4b,standard,1,10,110,due_date,"""2026年3月31日""",null,False
+qwen3-vl:4b,standard,1,10,110,headline_total,"""214,280""",null,False
+qwen3-vl:4b,standard,1,10,110,subtotal,"""194,800""",null,False
+qwen3-vl:4b,standard,1,10,110,total,"""214,280""",null,False
+qwen3-vl:4b,standard,1,10,110,lines[0],"{""description"": ""倉庫保管料 (1月分)"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""120,000""}",null,False
+qwen3-vl:4b,standard,1,10,110,lines[1],"{""description"": ""入出庫作業"", ""quantity"": ""340"", ""unit"": ""件"", ""unit_price"": ""220"", ""tax_rate"": null, ""amount"": ""74,800""}",null,False
+qwen3-vl:4b,standard,1,10,110,tax_rows[0],"{""rate"": ""10%"", ""base"": ""194,800"", ""tax"": ""19,480""}",null,False
+qwen3-vl:4b,standard,1,12,143,lines[2].amount,"""△ 30,000""","""△30,000""",True
+gemini-3.8-flash,standard,1,11,73,supplier_name,"""有限会社佐藤商店""",null,False
+gemini-3.8-flash,standard,1,11,73,registration_number,"""T2020002000202""",null,False
+gemini-3.8-flash,standard,1,11,73,invoice_number,"""SATO-260205""",null,False
+gemini-3.8-flash,standard,1,11,73,issue_date,"""令和8年2月5日""",null,False
+gemini-3.8-flash,standard,1,11,73,due_date,"""令和8年3月31日""",null,False
+gemini-3.8-flash,standard,1,11,73,headline_total,"""125,070""",null,False
+gemini-3.8-flash,standard,1,11,73,subtotal,"""113,700""",null,False
+gemini-3.8-flash,standard,1,11,73,total,"""125,070""",null,False
+gemini-3.8-flash,standard,1,11,73,lines[0],"{""description"": ""清掃用品一式"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""34,500""}",null,False
+gemini-3.8-flash,standard,1,11,73,lines[1],"{""description"": ""トイレットペーパー"", ""quantity"": ""40"", ""unit"": ""箱"", ""unit_price"": ""1,980"", ""tax_rate"": null, ""amount"": ""79,200""}",null,False
+gemini-3.8-flash,standard,1,11,73,tax_rows[0],"{""rate"": ""10%"", ""base"": ""113,700"", ""tax"": ""11,370""}",null,False
+yomitoku-0.16.3,standard,1,01,83,headline_total,"""334,400""","""2""",False
+yomitoku-0.16.3,standard,1,02,65+66,headline_total,"""1,560,988""","""1""",False
+yomitoku-0.16.3,standard,1,02,65+66,lines[0].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[1].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[2].description,"""治具部材 No.003""","""治具部材No.003""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[2].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[3].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[4].description,"""治具部材 No.005""","""治具部材No.005""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[4].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[5].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[6].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[7].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[8].description,"""治具部材 No.009""","""治具部材No.009""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[8].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[9].description,"""治具部材 No.010""","""治具部材No.010""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[9].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[10].description,"""治具部材 No.011""","""治具部材No.011""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[10].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[11].description,"""治具部材 No.012""","""治具部材No.012""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[12].description,"""治具部材 No.013""","""治具部材No.013""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[12].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[13].description,"""治具部材 No.014""","""治具部材No.014""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[13].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[14].description,"""治具部材 No.015""","""治具部材No.015""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[14].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[15].description,"""治具部材 No.016""","""治具部材No.016""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[15].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[16].description,"""治具部材 No.017""","""治具部材No.017""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[16].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[17].description,"""治具部材 No.018""","""治具部材No.018""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[17].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[18].description,"""治具部材 No.019""","""治具部材No.019""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[18].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[19].description,"""治具部材 No.020""","""治具部材No.020""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[19].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[20].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[21].description,"""治具部材 No.022""","""治具部材No.022""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[21].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[22].description,"""治具部材 No.023""","""治具部材No.023""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[22].unit,"""個""",null,False
+yomitoku-0.16.3,standard,1,02,65+66,lines[24].description,"""治具部材 No.025""","""治具部材No.025""",True
+yomitoku-0.16.3,standard,1,02,65+66,lines[25].description,"""治具部材 No.026""","""治具部材No.026""",True
+yomitoku-0.16.3,standard,1,03,38,headline_total,"""125,357""","""5""",False
+yomitoku-0.16.3,standard,1,03,38,lines[0].description,"""業務用コーヒー豆 1kg""","""業務用コーヒー豆1kg""",True
+yomitoku-0.16.3,standard,1,03,38,lines[0].unit,"""袋""",null,False
+yomitoku-0.16.3,standard,1,03,38,lines[1].unit,"""箱""","""袋箱本式""",False
+yomitoku-0.16.3,standard,1,03,38,lines[2].description,"""ミネラルウォーター 2L""","""ミネラルウォーター2L""",True
+yomitoku-0.16.3,standard,1,03,38,lines[2].unit,"""本""",null,False
+yomitoku-0.16.3,standard,1,03,38,lines[3].unit,"""式""",null,False
+yomitoku-0.16.3,standard,1,04,101,headline_total,"""¥240,900""","""048""",False
+yomitoku-0.16.3,standard,1,04,101,lines[0],"{""description"": ""事務用品セット"", ""quantity"": ""15"", ""unit"": ""セット"", ""unit_price"": ""4,800"", ""tax_rate"": null, ""amount"": ""¥72,000""}",null,False
+yomitoku-0.16.3,standard,1,04,101,lines[1],"{""description"": ""コピー用紙 A4"", ""quantity"": ""60"", ""unit"": ""箱"", ""unit_price"": ""2,450"", ""tax_rate"": null, ""amount"": ""¥147,000""}",null,False
+yomitoku-0.16.3,standard,1,05,157,supplier_name,"""みらいITソリューションズ株式会社""","""みらいIT ソリューションズ株式会社""",True
+yomitoku-0.16.3,standard,1,05,157,headline_total,"""436,700""","""2""",False
+yomitoku-0.16.3,standard,1,05,157,total,"""436,700""",null,False
+yomitoku-0.16.3,standard,1,05,157,lines[0],"{""description"": ""基幹システム保守 (1月分)"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""280,000""}",null,False
+yomitoku-0.16.3,standard,1,05,157,lines[1],"{""description"": ""障害対応 (時間外)"", ""quantity"": ""6"", ""unit"": ""時間"", ""unit_price"": ""12,000"", ""tax_rate"": null, ""amount"": ""72,000""}",null,False
+yomitoku-0.16.3,standard,1,05,157,lines[2],"{""description"": ""VPN 回線利用料"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""45,000""}",null,False
+yomitoku-0.16.3,standard,1,06,150,headline_total,"""102,300""","""045""",False
+yomitoku-0.16.3,standard,1,06,150,lines[0].description,"""表面処理加工""","""200""",False
+yomitoku-0.16.3,standard,1,06,150,lines[0].quantity,"""200""",null,False
+yomitoku-0.16.3,standard,1,06,150,lines[1].description,"""特急対応費""","""式""",False
+yomitoku-0.16.3,standard,1,06,150,lines[1].unit,"""式""",null,False
+yomitoku-0.16.3,standard,1,07,99,subtotal,"""304,000""",null,False
+yomitoku-0.16.3,standard,1,07,99,total,"""334,400""",null,False
+yomitoku-0.16.3,standard,1,07,99,lines[0],"{""description"": ""精密部品A-100"", ""quantity"": ""120"", ""unit"": ""個"", ""unit_price"": ""1,250"", ""tax_rate"": null, ""amount"": ""150,000""}",null,False
+yomitoku-0.16.3,standard,1,07,99,lines[1],"{""description"": ""精密部品B-220"", ""quantity"": ""40"", ""unit"": ""個"", ""unit_price"": ""3,400"", ""tax_rate"": null, ""amount"": ""136,000""}",null,False
+yomitoku-0.16.3,standard,1,07,99,lines[2],"{""description"": ""梱包・輸送費"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""18,000""}",null,False
+yomitoku-0.16.3,standard,1,07,99,tax_rows[0],"{""rate"": ""10%"", ""base"": ""304,000"", ""tax"": ""30,400""}",null,False
+yomitoku-0.16.3,standard,1,08,117,headline_total,"""118,936""","""03""",False
+yomitoku-0.16.3,standard,1,08,117,lines[0],"{""description"": ""冷凍食材セット"", ""quantity"": ""12"", ""unit"": ""箱"", ""unit_price"": ""8,600"", ""tax_rate"": ""8%"", ""amount"": ""103,200""}",null,False
+yomitoku-0.16.3,standard,1,08,117,lines[1],"{""description"": ""保冷配送料"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": ""10%"", ""amount"": ""6,800""}",null,False
+yomitoku-0.16.3,standard,1,09,135,headline_total,"""147,497""","""1""",False
+yomitoku-0.16.3,standard,1,10,113,headline_total,"""214,280""","""2""",False
+yomitoku-0.16.3,standard,1,10,113,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料(1月分)""",True
+yomitoku-0.16.3,standard,1,11,72,headline_total,"""125,070""","""048""",False
+yomitoku-0.16.3,standard,1,11,72,lines[0],"{""description"": ""清掃用品一式"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""34,500""}",null,False
+yomitoku-0.16.3,standard,1,11,72,lines[1],"{""description"": ""トイレットペーパー"", ""quantity"": ""40"", ""unit"": ""箱"", ""unit_price"": ""1,980"", ""tax_rate"": null, ""amount"": ""79,200""}",null,False
+yomitoku-0.16.3,standard,1,12,145,supplier_name,"""みらいITソリューションズ株式会社""","""みらいIT ソリューションズ株式会社""",True
+yomitoku-0.16.3,standard,1,12,145,total,"""594,000""",null,False
+yomitoku-0.16.3,standard,1,12,145,lines[0],"{""description"": ""業務システム改修"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""450,000""}",null,False
+yomitoku-0.16.3,standard,1,12,145,lines[1],"{""description"": ""追加ライセンス"", ""quantity"": ""5"", ""unit"": ""本"", ""unit_price"": ""24,000"", ""tax_rate"": null, ""amount"": ""120,000""}",null,False
+yomitoku-0.16.3,standard,1,12,145,lines[2],"{""description"": ""値引き"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""△ 30,000""}",null,False
+gpt-6-luna,standard,2,05,195,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6-luna,standard,2,05,195,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6-luna,standard,2,10,238,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+gpt-6-luna,standard,2,12,258,lines[2].amount,"""△ 30,000""","""△30,000""",True
+gpt-6.1-terra,standard,2,05,192,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6.1-terra,standard,2,05,192,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6.1-terra,standard,2,10,233,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+gpt-6.1-terra,standard,2,12,254,lines[2].amount,"""△ 30,000""","""△30,000""",True
+gpt-6.3-astra,standard,2,05,196,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6.3-astra,standard,2,05,196,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6.3-astra,standard,2,10,239,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+qwen3-vl:4b,standard,2,03,213,supplier_name,"""東京フーズ株式会社""",null,False
+qwen3-vl:4b,standard,2,03,213,registration_number,"""T3030003000303""",null,False
+qwen3-vl:4b,standard,2,03,213,invoice_number,"""TF-2026-0115""",null,False
+qwen3-vl:4b,standard,2,03,213,issue_date,"""2026年1月15日""",null,False
+qwen3-vl:4b,standard,2,03,213,due_date,"""2026年2月15日""",null,False
+qwen3-vl:4b,standard,2,03,213,headline_total,"""125,357""",null,False
+qwen3-vl:4b,standard,2,03,213,subtotal,"""115,340""",null,False
+qwen3-vl:4b,standard,2,03,213,total,"""125,357""",null,False
+qwen3-vl:4b,standard,2,03,213,lines[0],"{""description"": ""業務用コーヒー豆 1kg"", ""quantity"": ""24"", ""unit"": ""袋"", ""unit_price"": ""2,800"", ""tax_rate"": ""8%"", ""amount"": ""67,200""}",null,False
+qwen3-vl:4b,standard,2,03,213,lines[1],"{""description"": ""紙コップ 100個入"", ""quantity"": ""30"", ""unit"": ""箱"", ""unit_price"": ""1,200"", ""tax_rate"": ""10%"", ""amount"": ""36,000""}",null,False
+qwen3-vl:4b,standard,2,03,213,lines[2],"{""description"": ""ミネラルウォーター 2L"", ""quantity"": ""48"", ""unit"": ""本"", ""unit_price"": ""180"", ""tax_rate"": ""8%"", ""amount"": ""8,640""}",null,False
+qwen3-vl:4b,standard,2,03,213,lines[3],"{""description"": ""配送手数料"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": ""10%"", ""amount"": ""3,500""}",null,False
+qwen3-vl:4b,standard,2,03,213,tax_rows[0],"{""rate"": ""10%"", ""base"": ""39,500"", ""tax"": ""3,950""}",null,False
+qwen3-vl:4b,standard,2,03,213,tax_rows[1],"{""rate"": ""8%"", ""base"": ""75,840"", ""tax"": ""6,067""}",null,False
+qwen3-vl:4b,standard,2,05,193,registration_number,"""T5050005000505""","""15050005000505""",False
+qwen3-vl:4b,standard,2,05,193,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守(1月分)""",True
+qwen3-vl:4b,standard,2,05,193,lines[1].description,"""障害対応 (時間外)""","""障害対応(時間外)""",True
+qwen3-vl:4b,standard,2,05,193,lines[2].description,"""VPN 回線利用料""","""VPN回線利用料""",True
+yomitoku-0.16.3,standard,2,01,221,headline_total,"""334,400""","""2""",False
+yomitoku-0.16.3,standard,2,02,286+287,headline_total,"""1,560,988""","""1""",False
+yomitoku-0.16.3,standard,2,02,286+287,lines[0].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[1].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[2].description,"""治具部材 No.003""","""治具部材No.003""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[2].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[3].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[4].description,"""治具部材 No.005""","""治具部材No.005""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[4].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[5].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[6].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[7].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[8].description,"""治具部材 No.009""","""治具部材No.009""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[8].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[9].description,"""治具部材 No.010""","""治具部材No.010""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[9].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[10].description,"""治具部材 No.011""","""治具部材No.011""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[10].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[11].description,"""治具部材 No.012""","""治具部材No.012""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[12].description,"""治具部材 No.013""","""治具部材No.013""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[12].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[13].description,"""治具部材 No.014""","""治具部材No.014""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[13].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[14].description,"""治具部材 No.015""","""治具部材No.015""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[14].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[15].description,"""治具部材 No.016""","""治具部材No.016""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[15].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[16].description,"""治具部材 No.017""","""治具部材No.017""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[16].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[17].description,"""治具部材 No.018""","""治具部材No.018""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[17].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[18].description,"""治具部材 No.019""","""治具部材No.019""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[18].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[19].description,"""治具部材 No.020""","""治具部材No.020""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[19].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[20].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[21].description,"""治具部材 No.022""","""治具部材No.022""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[21].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[22].description,"""治具部材 No.023""","""治具部材No.023""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[22].unit,"""個""",null,False
+yomitoku-0.16.3,standard,2,02,286+287,lines[24].description,"""治具部材 No.025""","""治具部材No.025""",True
+yomitoku-0.16.3,standard,2,02,286+287,lines[25].description,"""治具部材 No.026""","""治具部材No.026""",True
+yomitoku-0.16.3,standard,2,03,218,headline_total,"""125,357""","""5""",False
+yomitoku-0.16.3,standard,2,03,218,lines[0].description,"""業務用コーヒー豆 1kg""","""業務用コーヒー豆1kg""",True
+yomitoku-0.16.3,standard,2,03,218,lines[0].unit,"""袋""",null,False
+yomitoku-0.16.3,standard,2,03,218,lines[1].unit,"""箱""","""袋箱本式""",False
+yomitoku-0.16.3,standard,2,03,218,lines[2].description,"""ミネラルウォーター 2L""","""ミネラルウォーター2L""",True
+yomitoku-0.16.3,standard,2,03,218,lines[2].unit,"""本""",null,False
+yomitoku-0.16.3,standard,2,03,218,lines[3].unit,"""式""",null,False
+yomitoku-0.16.3,standard,2,04,250,headline_total,"""¥240,900""","""048""",False
+yomitoku-0.16.3,standard,2,04,250,lines[0],"{""description"": ""事務用品セット"", ""quantity"": ""15"", ""unit"": ""セット"", ""unit_price"": ""4,800"", ""tax_rate"": null, ""amount"": ""¥72,000""}",null,False
+yomitoku-0.16.3,standard,2,04,250,lines[1],"{""description"": ""コピー用紙 A4"", ""quantity"": ""60"", ""unit"": ""箱"", ""unit_price"": ""2,450"", ""tax_rate"": null, ""amount"": ""¥147,000""}",null,False
+yomitoku-0.16.3,standard,2,05,194,supplier_name,"""みらいITソリューションズ株式会社""","""みらいIT ソリューションズ株式会社""",True
+yomitoku-0.16.3,standard,2,05,194,headline_total,"""436,700""","""2""",False
+yomitoku-0.16.3,standard,2,05,194,total,"""436,700""",null,False
+yomitoku-0.16.3,standard,2,05,194,lines[0],"{""description"": ""基幹システム保守 (1月分)"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""280,000""}",null,False
+yomitoku-0.16.3,standard,2,05,194,lines[1],"{""description"": ""障害対応 (時間外)"", ""quantity"": ""6"", ""unit"": ""時間"", ""unit_price"": ""12,000"", ""tax_rate"": null, ""amount"": ""72,000""}",null,False
+yomitoku-0.16.3,standard,2,05,194,lines[2],"{""description"": ""VPN 回線利用料"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""45,000""}",null,False
+yomitoku-0.16.3,standard,2,06,272,headline_total,"""102,300""","""045""",False
+yomitoku-0.16.3,standard,2,06,272,lines[0].description,"""表面処理加工""","""200""",False
+yomitoku-0.16.3,standard,2,06,272,lines[0].quantity,"""200""",null,False
+yomitoku-0.16.3,standard,2,06,272,lines[1].description,"""特急対応費""","""式""",False
+yomitoku-0.16.3,standard,2,06,272,lines[1].unit,"""式""",null,False
+yomitoku-0.16.3,standard,2,07,297,subtotal,"""304,000""",null,False
+yomitoku-0.16.3,standard,2,07,297,total,"""334,400""",null,False
+yomitoku-0.16.3,standard,2,07,297,lines[0],"{""description"": ""精密部品A-100"", ""quantity"": ""120"", ""unit"": ""個"", ""unit_price"": ""1,250"", ""tax_rate"": null, ""amount"": ""150,000""}",null,False
+yomitoku-0.16.3,standard,2,07,297,lines[1],"{""description"": ""精密部品B-220"", ""quantity"": ""40"", ""unit"": ""個"", ""unit_price"": ""3,400"", ""tax_rate"": null, ""amount"": ""136,000""}",null,False
+yomitoku-0.16.3,standard,2,07,297,lines[2],"{""description"": ""梱包・輸送費"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""18,000""}",null,False
+yomitoku-0.16.3,standard,2,07,297,tax_rows[0],"{""rate"": ""10%"", ""base"": ""304,000"", ""tax"": ""30,400""}",null,False
+yomitoku-0.16.3,standard,2,08,185,headline_total,"""118,936""","""03""",False
+yomitoku-0.16.3,standard,2,08,185,lines[0],"{""description"": ""冷凍食材セット"", ""quantity"": ""12"", ""unit"": ""箱"", ""unit_price"": ""8,600"", ""tax_rate"": ""8%"", ""amount"": ""103,200""}",null,False
+yomitoku-0.16.3,standard,2,08,185,lines[1],"{""description"": ""保冷配送料"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": ""10%"", ""amount"": ""6,800""}",null,False
+yomitoku-0.16.3,standard,2,09,207,headline_total,"""147,497""","""1""",False
+yomitoku-0.16.3,standard,2,10,234,headline_total,"""214,280""","""2""",False
+yomitoku-0.16.3,standard,2,10,234,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料(1月分)""",True
+yomitoku-0.16.3,standard,2,11,165,headline_total,"""125,070""","""048""",False
+yomitoku-0.16.3,standard,2,11,165,lines[0],"{""description"": ""清掃用品一式"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""34,500""}",null,False
+yomitoku-0.16.3,standard,2,11,165,lines[1],"{""description"": ""トイレットペーパー"", ""quantity"": ""40"", ""unit"": ""箱"", ""unit_price"": ""1,980"", ""tax_rate"": null, ""amount"": ""79,200""}",null,False
+yomitoku-0.16.3,standard,2,12,257,supplier_name,"""みらいITソリューションズ株式会社""","""みらいIT ソリューションズ株式会社""",True
+yomitoku-0.16.3,standard,2,12,257,total,"""594,000""",null,False
+yomitoku-0.16.3,standard,2,12,257,lines[0],"{""description"": ""業務システム改修"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""450,000""}",null,False
+yomitoku-0.16.3,standard,2,12,257,lines[1],"{""description"": ""追加ライセンス"", ""quantity"": ""5"", ""unit"": ""本"", ""unit_price"": ""24,000"", ""tax_rate"": null, ""amount"": ""120,000""}",null,False
+yomitoku-0.16.3,standard,2,12,257,lines[2],"{""description"": ""値引き"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""△ 30,000""}",null,False
+gpt-6-luna,standard,3,02,366,registration_number,"""T4040004000404""","""T0400004000404""",False
+gpt-6-luna,standard,3,05,374,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6-luna,standard,3,05,374,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6-luna,standard,3,10,340,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+gpt-6-luna,standard,3,12,329,lines[2].amount,"""△ 30,000""","""△30,000""",True
+gpt-6.1-terra,standard,3,05,371,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6.1-terra,standard,3,05,371,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6.1-terra,standard,3,10,341,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+gpt-6.1-terra,standard,3,12,326,lines[2].amount,"""△ 30,000""","""△30,000""",True
+gpt-6.3-astra,standard,3,05,372,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6.3-astra,standard,3,05,372,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6.3-astra,standard,3,10,343,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+yomitoku-0.16.3,standard,3,01,378,headline_total,"""334,400""","""2""",False
+yomitoku-0.16.3,standard,3,02,362+363,headline_total,"""1,560,988""","""1""",False
+yomitoku-0.16.3,standard,3,02,362+363,lines[0].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[1].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[2].description,"""治具部材 No.003""","""治具部材No.003""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[2].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[3].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[4].description,"""治具部材 No.005""","""治具部材No.005""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[4].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[5].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[6].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[7].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[8].description,"""治具部材 No.009""","""治具部材No.009""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[8].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[9].description,"""治具部材 No.010""","""治具部材No.010""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[9].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[10].description,"""治具部材 No.011""","""治具部材No.011""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[10].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[11].description,"""治具部材 No.012""","""治具部材No.012""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[12].description,"""治具部材 No.013""","""治具部材No.013""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[12].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[13].description,"""治具部材 No.014""","""治具部材No.014""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[13].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[14].description,"""治具部材 No.015""","""治具部材No.015""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[14].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[15].description,"""治具部材 No.016""","""治具部材No.016""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[15].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[16].description,"""治具部材 No.017""","""治具部材No.017""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[16].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[17].description,"""治具部材 No.018""","""治具部材No.018""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[17].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[18].description,"""治具部材 No.019""","""治具部材No.019""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[18].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[19].description,"""治具部材 No.020""","""治具部材No.020""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[19].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[20].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[21].description,"""治具部材 No.022""","""治具部材No.022""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[21].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[22].description,"""治具部材 No.023""","""治具部材No.023""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[22].unit,"""個""",null,False
+yomitoku-0.16.3,standard,3,02,362+363,lines[24].description,"""治具部材 No.025""","""治具部材No.025""",True
+yomitoku-0.16.3,standard,3,02,362+363,lines[25].description,"""治具部材 No.026""","""治具部材No.026""",True
+yomitoku-0.16.3,standard,3,03,353,headline_total,"""125,357""","""5""",False
+yomitoku-0.16.3,standard,3,03,353,lines[0].description,"""業務用コーヒー豆 1kg""","""業務用コーヒー豆1kg""",True
+yomitoku-0.16.3,standard,3,03,353,lines[0].unit,"""袋""",null,False
+yomitoku-0.16.3,standard,3,03,353,lines[1].unit,"""箱""","""袋箱本式""",False
+yomitoku-0.16.3,standard,3,03,353,lines[2].description,"""ミネラルウォーター 2L""","""ミネラルウォーター2L""",True
+yomitoku-0.16.3,standard,3,03,353,lines[2].unit,"""本""",null,False
+yomitoku-0.16.3,standard,3,03,353,lines[3].unit,"""式""",null,False
+yomitoku-0.16.3,standard,3,04,311,headline_total,"""¥240,900""","""048""",False
+yomitoku-0.16.3,standard,3,04,311,lines[0],"{""description"": ""事務用品セット"", ""quantity"": ""15"", ""unit"": ""セット"", ""unit_price"": ""4,800"", ""tax_rate"": null, ""amount"": ""¥72,000""}",null,False
+yomitoku-0.16.3,standard,3,04,311,lines[1],"{""description"": ""コピー用紙 A4"", ""quantity"": ""60"", ""unit"": ""箱"", ""unit_price"": ""2,450"", ""tax_rate"": null, ""amount"": ""¥147,000""}",null,False
+yomitoku-0.16.3,standard,3,05,370,supplier_name,"""みらいITソリューションズ株式会社""","""みらいIT ソリューションズ株式会社""",True
+yomitoku-0.16.3,standard,3,05,370,headline_total,"""436,700""","""2""",False
+yomitoku-0.16.3,standard,3,05,370,total,"""436,700""",null,False
+yomitoku-0.16.3,standard,3,05,370,lines[0],"{""description"": ""基幹システム保守 (1月分)"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""280,000""}",null,False
+yomitoku-0.16.3,standard,3,05,370,lines[1],"{""description"": ""障害対応 (時間外)"", ""quantity"": ""6"", ""unit"": ""時間"", ""unit_price"": ""12,000"", ""tax_rate"": null, ""amount"": ""72,000""}",null,False
+yomitoku-0.16.3,standard,3,05,370,lines[2],"{""description"": ""VPN 回線利用料"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""45,000""}",null,False
+yomitoku-0.16.3,standard,3,06,319,headline_total,"""102,300""","""045""",False
+yomitoku-0.16.3,standard,3,06,319,lines[0].description,"""表面処理加工""","""200""",False
+yomitoku-0.16.3,standard,3,06,319,lines[0].quantity,"""200""",null,False
+yomitoku-0.16.3,standard,3,06,319,lines[1].description,"""特急対応費""","""式""",False
+yomitoku-0.16.3,standard,3,06,319,lines[1].unit,"""式""",null,False
+yomitoku-0.16.3,standard,3,07,382,subtotal,"""304,000""",null,False
+yomitoku-0.16.3,standard,3,07,382,total,"""334,400""",null,False
+yomitoku-0.16.3,standard,3,07,382,lines[0],"{""description"": ""精密部品A-100"", ""quantity"": ""120"", ""unit"": ""個"", ""unit_price"": ""1,250"", ""tax_rate"": null, ""amount"": ""150,000""}",null,False
+yomitoku-0.16.3,standard,3,07,382,lines[1],"{""description"": ""精密部品B-220"", ""quantity"": ""40"", ""unit"": ""個"", ""unit_price"": ""3,400"", ""tax_rate"": null, ""amount"": ""136,000""}",null,False
+yomitoku-0.16.3,standard,3,07,382,lines[2],"{""description"": ""梱包・輸送費"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""18,000""}",null,False
+yomitoku-0.16.3,standard,3,07,382,tax_rows[0],"{""rate"": ""10%"", ""base"": ""304,000"", ""tax"": ""30,400""}",null,False
+yomitoku-0.16.3,standard,3,08,332,headline_total,"""118,936""","""03""",False
+yomitoku-0.16.3,standard,3,08,332,lines[0],"{""description"": ""冷凍食材セット"", ""quantity"": ""12"", ""unit"": ""箱"", ""unit_price"": ""8,600"", ""tax_rate"": ""8%"", ""amount"": ""103,200""}",null,False
+yomitoku-0.16.3,standard,3,08,332,lines[1],"{""description"": ""保冷配送料"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": ""10%"", ""amount"": ""6,800""}",null,False
+yomitoku-0.16.3,standard,3,09,347,headline_total,"""147,497""","""1""",False
+yomitoku-0.16.3,standard,3,10,345,headline_total,"""214,280""","""2""",False
+yomitoku-0.16.3,standard,3,10,345,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料(1月分)""",True
+yomitoku-0.16.3,standard,3,11,310,headline_total,"""125,070""","""048""",False
+yomitoku-0.16.3,standard,3,11,310,lines[0],"{""description"": ""清掃用品一式"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""34,500""}",null,False
+yomitoku-0.16.3,standard,3,11,310,lines[1],"{""description"": ""トイレットペーパー"", ""quantity"": ""40"", ""unit"": ""箱"", ""unit_price"": ""1,980"", ""tax_rate"": null, ""amount"": ""79,200""}",null,False
+yomitoku-0.16.3,standard,3,12,328,supplier_name,"""みらいITソリューションズ株式会社""","""みらいIT ソリューションズ株式会社""",True
+yomitoku-0.16.3,standard,3,12,328,total,"""594,000""",null,False
+yomitoku-0.16.3,standard,3,12,328,lines[0],"{""description"": ""業務システム改修"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""450,000""}",null,False
+yomitoku-0.16.3,standard,3,12,328,lines[1],"{""description"": ""追加ライセンス"", ""quantity"": ""5"", ""unit"": ""本"", ""unit_price"": ""24,000"", ""tax_rate"": null, ""amount"": ""120,000""}",null,False
+yomitoku-0.16.3,standard,3,12,328,lines[2],"{""description"": ""値引き"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""△ 30,000""}",null,False
+gpt-6-luna,larger,1,01,79,invoice_number,"""YM-2026-0107""","""YM2026-0107""",False
+gpt-6-luna,larger,1,05,200,registration_number,"""T5050005000505""","""T0500005000505""",False
+gpt-6-luna,larger,1,05,200,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6-luna,larger,1,05,200,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6-luna,larger,1,10,232,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+gpt-6.1-terra,larger,1,05,201,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6.1-terra,larger,1,05,201,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6.1-terra,larger,1,10,231,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+gpt-6.3-astra,larger,1,05,198,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守（1月分）""",True
+gpt-6.3-astra,larger,1,05,198,lines[1].description,"""障害対応 (時間外)""","""障害対応（時間外）""",True
+gpt-6.3-astra,larger,1,10,230,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料（1月分）""",True
+qwen3-vl:4b,larger,1,01,77,lines[2].description,"""梱包・輸送費""","""棚包・輸送費""",False
+qwen3-vl:4b,larger,1,03,28,supplier_name,"""東京フーズ株式会社""",null,False
+qwen3-vl:4b,larger,1,03,28,registration_number,"""T3030003000303""",null,False
+qwen3-vl:4b,larger,1,03,28,invoice_number,"""TF-2026-0115""",null,False
+qwen3-vl:4b,larger,1,03,28,issue_date,"""2026年1月15日""",null,False
+qwen3-vl:4b,larger,1,03,28,due_date,"""2026年2月15日""",null,False
+qwen3-vl:4b,larger,1,03,28,headline_total,"""125,357""",null,False
+qwen3-vl:4b,larger,1,03,28,subtotal,"""115,340""",null,False
+qwen3-vl:4b,larger,1,03,28,total,"""125,357""",null,False
+qwen3-vl:4b,larger,1,03,28,lines[0],"{""description"": ""業務用コーヒー豆 1kg"", ""quantity"": ""24"", ""unit"": ""袋"", ""unit_price"": ""2,800"", ""tax_rate"": ""8%"", ""amount"": ""67,200""}",null,False
+qwen3-vl:4b,larger,1,03,28,lines[1],"{""description"": ""紙コップ 100個入"", ""quantity"": ""30"", ""unit"": ""箱"", ""unit_price"": ""1,200"", ""tax_rate"": ""10%"", ""amount"": ""36,000""}",null,False
+qwen3-vl:4b,larger,1,03,28,lines[2],"{""description"": ""ミネラルウォーター 2L"", ""quantity"": ""48"", ""unit"": ""本"", ""unit_price"": ""180"", ""tax_rate"": ""8%"", ""amount"": ""8,640""}",null,False
+qwen3-vl:4b,larger,1,03,28,lines[3],"{""description"": ""配送手数料"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": ""10%"", ""amount"": ""3,500""}",null,False
+qwen3-vl:4b,larger,1,03,28,tax_rows[0],"{""rate"": ""10%"", ""base"": ""39,500"", ""tax"": ""3,950""}",null,False
+qwen3-vl:4b,larger,1,03,28,tax_rows[1],"{""rate"": ""8%"", ""base"": ""75,840"", ""tax"": ""6,067""}",null,False
+qwen3-vl:4b,larger,1,05,199,registration_number,"""T5050005000505""","""15050005000505""",False
+qwen3-vl:4b,larger,1,05,199,lines[0].description,"""基幹システム保守 (1月分)""","""基幹システム保守(1月分)""",True
+qwen3-vl:4b,larger,1,05,199,lines[1].description,"""障害対応 (時間外)""","""障害対応(時間外)""",True
+qwen3-vl:4b,larger,1,05,199,lines[2].description,"""VPN 回線利用料""","""VPN回線利用料""",True
+qwen3-vl:4b,larger,1,08,182,supplier_name,"""東京フーズ株式会社""",null,False
+qwen3-vl:4b,larger,1,08,182,registration_number,"""T3030003000303""",null,False
+qwen3-vl:4b,larger,1,08,182,invoice_number,"""TF-2026-0125""",null,False
+qwen3-vl:4b,larger,1,08,182,issue_date,"""2026年1月25日""",null,False
+qwen3-vl:4b,larger,1,08,182,due_date,"""2026年2月25日""",null,False
+qwen3-vl:4b,larger,1,08,182,headline_total,"""118,936""",null,False
+qwen3-vl:4b,larger,1,08,182,subtotal,"""110,000""",null,False
+qwen3-vl:4b,larger,1,08,182,total,"""118,936""",null,False
+qwen3-vl:4b,larger,1,08,182,lines[0],"{""description"": ""冷凍食材セット"", ""quantity"": ""12"", ""unit"": ""箱"", ""unit_price"": ""8,600"", ""tax_rate"": ""8%"", ""amount"": ""103,200""}",null,False
+qwen3-vl:4b,larger,1,08,182,lines[1],"{""description"": ""保冷配送料"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": ""10%"", ""amount"": ""6,800""}",null,False
+qwen3-vl:4b,larger,1,08,182,tax_rows[0],"{""rate"": ""10%"", ""base"": ""6,800"", ""tax"": ""680""}",null,False
+qwen3-vl:4b,larger,1,08,182,tax_rows[1],"{""rate"": ""8%"", ""base"": ""103,200"", ""tax"": ""8,256""}",null,False
+qwen3-vl:4b,larger,1,11,174,supplier_name,"""有限会社佐藤商店""",null,False
+qwen3-vl:4b,larger,1,11,174,registration_number,"""T2020002000202""",null,False
+qwen3-vl:4b,larger,1,11,174,invoice_number,"""SATO-260205""",null,False
+qwen3-vl:4b,larger,1,11,174,issue_date,"""令和8年2月5日""",null,False
+qwen3-vl:4b,larger,1,11,174,due_date,"""令和8年3月31日""",null,False
+qwen3-vl:4b,larger,1,11,174,headline_total,"""125,070""",null,False
+qwen3-vl:4b,larger,1,11,174,subtotal,"""113,700""",null,False
+qwen3-vl:4b,larger,1,11,174,total,"""125,070""",null,False
+qwen3-vl:4b,larger,1,11,174,lines[0],"{""description"": ""清掃用品一式"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""34,500""}",null,False
+qwen3-vl:4b,larger,1,11,174,lines[1],"{""description"": ""トイレットペーパー"", ""quantity"": ""40"", ""unit"": ""箱"", ""unit_price"": ""1,980"", ""tax_rate"": null, ""amount"": ""79,200""}",null,False
+qwen3-vl:4b,larger,1,11,174,tax_rows[0],"{""rate"": ""10%"", ""base"": ""113,700"", ""tax"": ""11,370""}",null,False
+gemini-3.8-flash,larger,1,02,48,supplier_name,"""大阪機械工業株式会社""",null,False
+gemini-3.8-flash,larger,1,02,48,registration_number,"""T4040004000404""",null,False
+gemini-3.8-flash,larger,1,02,48,invoice_number,"""OSK-26-0112""",null,False
+gemini-3.8-flash,larger,1,02,48,issue_date,"""2026年1月12日""",null,False
+gemini-3.8-flash,larger,1,02,48,due_date,"""2026年2月20日""",null,False
+gemini-3.8-flash,larger,1,02,48,headline_total,"""1,560,988""",null,False
+gemini-3.8-flash,larger,1,02,48,subtotal,"""1,419,080""",null,False
+gemini-3.8-flash,larger,1,02,48,total,"""1,560,988""",null,False
+gemini-3.8-flash,larger,1,02,48,lines[0],"{""description"": ""治具部材 No.001"", ""quantity"": ""6"", ""unit"": ""個"", ""unit_price"": ""930"", ""tax_rate"": null, ""amount"": ""5,580""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[1],"{""description"": ""治具部材 No.002"", ""quantity"": ""7"", ""unit"": ""個"", ""unit_price"": ""1,060"", ""tax_rate"": null, ""amount"": ""7,420""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[2],"{""description"": ""治具部材 No.003"", ""quantity"": ""8"", ""unit"": ""個"", ""unit_price"": ""1,190"", ""tax_rate"": null, ""amount"": ""9,520""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[3],"{""description"": ""治具部材 No.004"", ""quantity"": ""9"", ""unit"": ""個"", ""unit_price"": ""1,320"", ""tax_rate"": null, ""amount"": ""11,880""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[4],"{""description"": ""治具部材 No.005"", ""quantity"": ""10"", ""unit"": ""個"", ""unit_price"": ""1,450"", ""tax_rate"": null, ""amount"": ""14,500""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[5],"{""description"": ""治具部材 No.006"", ""quantity"": ""11"", ""unit"": ""個"", ""unit_price"": ""1,580"", ""tax_rate"": null, ""amount"": ""17,380""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[6],"{""description"": ""治具部材 No.007"", ""quantity"": ""12"", ""unit"": ""個"", ""unit_price"": ""1,710"", ""tax_rate"": null, ""amount"": ""20,520""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[7],"{""description"": ""治具部材 No.008"", ""quantity"": ""13"", ""unit"": ""個"", ""unit_price"": ""1,840"", ""tax_rate"": null, ""amount"": ""23,920""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[8],"{""description"": ""治具部材 No.009"", ""quantity"": ""14"", ""unit"": ""個"", ""unit_price"": ""1,970"", ""tax_rate"": null, ""amount"": ""27,580""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[9],"{""description"": ""治具部材 No.010"", ""quantity"": ""15"", ""unit"": ""個"", ""unit_price"": ""2,100"", ""tax_rate"": null, ""amount"": ""31,500""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[10],"{""description"": ""治具部材 No.011"", ""quantity"": ""16"", ""unit"": ""個"", ""unit_price"": ""2,230"", ""tax_rate"": null, ""amount"": ""35,680""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[11],"{""description"": ""治具部材 No.012"", ""quantity"": ""17"", ""unit"": ""個"", ""unit_price"": ""2,360"", ""tax_rate"": null, ""amount"": ""40,120""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[12],"{""description"": ""治具部材 No.013"", ""quantity"": ""18"", ""unit"": ""個"", ""unit_price"": ""2,490"", ""tax_rate"": null, ""amount"": ""44,820""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[13],"{""description"": ""治具部材 No.014"", ""quantity"": ""19"", ""unit"": ""個"", ""unit_price"": ""2,620"", ""tax_rate"": null, ""amount"": ""49,780""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[14],"{""description"": ""治具部材 No.015"", ""quantity"": ""20"", ""unit"": ""個"", ""unit_price"": ""2,750"", ""tax_rate"": null, ""amount"": ""55,000""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[15],"{""description"": ""治具部材 No.016"", ""quantity"": ""21"", ""unit"": ""個"", ""unit_price"": ""2,880"", ""tax_rate"": null, ""amount"": ""60,480""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[16],"{""description"": ""治具部材 No.017"", ""quantity"": ""22"", ""unit"": ""個"", ""unit_price"": ""3,010"", ""tax_rate"": null, ""amount"": ""66,220""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[17],"{""description"": ""治具部材 No.018"", ""quantity"": ""23"", ""unit"": ""個"", ""unit_price"": ""3,140"", ""tax_rate"": null, ""amount"": ""72,220""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[18],"{""description"": ""治具部材 No.019"", ""quantity"": ""24"", ""unit"": ""個"", ""unit_price"": ""3,270"", ""tax_rate"": null, ""amount"": ""78,480""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[19],"{""description"": ""治具部材 No.020"", ""quantity"": ""25"", ""unit"": ""個"", ""unit_price"": ""3,400"", ""tax_rate"": null, ""amount"": ""85,000""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[20],"{""description"": ""治具部材 No.021"", ""quantity"": ""26"", ""unit"": ""個"", ""unit_price"": ""3,530"", ""tax_rate"": null, ""amount"": ""91,780""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[21],"{""description"": ""治具部材 No.022"", ""quantity"": ""27"", ""unit"": ""個"", ""unit_price"": ""3,660"", ""tax_rate"": null, ""amount"": ""98,820""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[22],"{""description"": ""治具部材 No.023"", ""quantity"": ""28"", ""unit"": ""個"", ""unit_price"": ""3,790"", ""tax_rate"": null, ""amount"": ""106,120""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[23],"{""description"": ""治具部材 No.024"", ""quantity"": ""29"", ""unit"": ""個"", ""unit_price"": ""3,920"", ""tax_rate"": null, ""amount"": ""113,680""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[24],"{""description"": ""治具部材 No.025"", ""quantity"": ""30"", ""unit"": ""個"", ""unit_price"": ""4,050"", ""tax_rate"": null, ""amount"": ""121,500""}",null,False
+gemini-3.8-flash,larger,1,02,48,lines[25],"{""description"": ""治具部材 No.026"", ""quantity"": ""31"", ""unit"": ""個"", ""unit_price"": ""4,180"", ""tax_rate"": null, ""amount"": ""129,580""}",null,False
+gemini-3.8-flash,larger,1,02,48,tax_rows[0],"{""rate"": ""10%"", ""base"": ""1,419,080"", ""tax"": ""141,908""}",null,False
+yomitoku-0.16.3,larger,1,01,74,headline_total,"""334,400""","""2""",False
+yomitoku-0.16.3,larger,1,02,49+50,headline_total,"""1,560,988""","""1""",False
+yomitoku-0.16.3,larger,1,02,49+50,lines[0].description,"""治具部材 No.001""","""治具部材No.001""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[0].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[1].description,"""治具部材 No.002""","""治具部材No.002""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[1].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[2].description,"""治具部材 No.003""","""治具部材No.003""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[2].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[3].description,"""治具部材 No.004""","""治具部材No.004""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[3].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[4].description,"""治具部材 No.005""","""治具部材No.005""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[4].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[5].description,"""治具部材 No.006""","""治具部材No.006""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[5].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[6].description,"""治具部材 No.007""","""治具部材No.007""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[6].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[7].description,"""治具部材 No.008""","""治具部材No.008""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[7].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[8].description,"""治具部材 No.009""","""治具部材No.009""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[8].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[9].description,"""治具部材 No.010""","""治具部材No.010""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[9].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[10].description,"""治具部材 No.011""","""治具部材No.011""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[10].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[11].description,"""治具部材 No.012""","""治具部材No.012""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[12].description,"""治具部材 No.013""","""治具部材No.013""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[12].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[13].description,"""治具部材 No.014""","""治具部材No.014""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[13].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[14].description,"""治具部材 No.015""","""治具部材No.015""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[14].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[15].description,"""治具部材 No.016""","""治具部材No.016""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[15].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[16].description,"""治具部材 No.017""","""治具部材No.017""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[16].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[17].description,"""治具部材 No.018""","""治具部材No.018""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[17].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[18].description,"""治具部材 No.019""","""治具部材No.019""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[18].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[19].description,"""治具部材 No.020""","""治具部材No.020""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[19].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[20].description,"""治具部材 No.021""","""治具部材No.021""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[20].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[21].description,"""治具部材 No.022""","""治具部材No.022""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[21].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[22].description,"""治具部材 No.023""","""治具部材No.023""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[22].unit,"""個""",null,False
+yomitoku-0.16.3,larger,1,02,49+50,lines[23].description,"""治具部材 No.024""","""治具部材No.024""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[24].description,"""治具部材 No.025""","""治具部材No.025""",True
+yomitoku-0.16.3,larger,1,02,49+50,lines[25].description,"""治具部材 No.026""","""治具部材No.026""",True
+yomitoku-0.16.3,larger,1,03,31,headline_total,"""125,357""","""5""",False
+yomitoku-0.16.3,larger,1,03,31,lines[0].description,"""業務用コーヒー豆 1kg""","""業務用コーヒー豆1kg""",True
+yomitoku-0.16.3,larger,1,03,31,lines[0].unit,"""袋""",null,False
+yomitoku-0.16.3,larger,1,03,31,lines[1].description,"""紙コップ 100個入""","""紙コップ100個入""",True
+yomitoku-0.16.3,larger,1,03,31,lines[1].unit,"""箱""","""袋箱本式""",False
+yomitoku-0.16.3,larger,1,03,31,lines[2].description,"""ミネラルウォーター 2L""","""ミネラルウォーター2L""",True
+yomitoku-0.16.3,larger,1,03,31,lines[2].unit,"""本""",null,False
+yomitoku-0.16.3,larger,1,03,31,lines[3].unit,"""式""",null,False
+yomitoku-0.16.3,larger,1,04,241,headline_total,"""¥240,900""","""048""",False
+yomitoku-0.16.3,larger,1,04,241,lines[0],"{""description"": ""事務用品セット"", ""quantity"": ""15"", ""unit"": ""セット"", ""unit_price"": ""4,800"", ""tax_rate"": null, ""amount"": ""¥72,000""}",null,False
+yomitoku-0.16.3,larger,1,04,241,lines[1],"{""description"": ""コピー用紙 A4"", ""quantity"": ""60"", ""unit"": ""箱"", ""unit_price"": ""2,450"", ""tax_rate"": null, ""amount"": ""¥147,000""}",null,False
+yomitoku-0.16.3,larger,1,05,202,headline_total,"""436,700""","""2""",False
+yomitoku-0.16.3,larger,1,05,202,lines[0],"{""description"": ""基幹システム保守 (1月分)"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""280,000""}",null,False
+yomitoku-0.16.3,larger,1,05,202,lines[1],"{""description"": ""障害対応 (時間外)"", ""quantity"": ""6"", ""unit"": ""時間"", ""unit_price"": ""12,000"", ""tax_rate"": null, ""amount"": ""72,000""}",null,False
+yomitoku-0.16.3,larger,1,05,202,lines[2],"{""description"": ""VPN 回線利用料"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""45,000""}",null,False
+yomitoku-0.16.3,larger,1,06,280,headline_total,"""102,300""","""045""",False
+yomitoku-0.16.3,larger,1,06,280,lines[0].description,"""表面処理加工""","""200""",False
+yomitoku-0.16.3,larger,1,06,280,lines[0].quantity,"""200""",null,False
+yomitoku-0.16.3,larger,1,06,280,lines[1].description,"""特急対応費""","""式""",False
+yomitoku-0.16.3,larger,1,06,280,lines[1].unit,"""式""",null,False
+yomitoku-0.16.3,larger,1,07,291,subtotal,"""304,000""",null,False
+yomitoku-0.16.3,larger,1,07,291,total,"""334,400""",null,False
+yomitoku-0.16.3,larger,1,07,291,lines[0],"{""description"": ""精密部品A-100"", ""quantity"": ""120"", ""unit"": ""個"", ""unit_price"": ""1,250"", ""tax_rate"": null, ""amount"": ""150,000""}",null,False
+yomitoku-0.16.3,larger,1,07,291,lines[1],"{""description"": ""精密部品B-220"", ""quantity"": ""40"", ""unit"": ""個"", ""unit_price"": ""3,400"", ""tax_rate"": null, ""amount"": ""136,000""}",null,False
+yomitoku-0.16.3,larger,1,07,291,lines[2],"{""description"": ""梱包・輸送費"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""18,000""}",null,False
+yomitoku-0.16.3,larger,1,07,291,tax_rows[0].tax,"""30,400""","""304,000""",False
+yomitoku-0.16.3,larger,1,08,180,headline_total,"""118,936""","""03""",False
+yomitoku-0.16.3,larger,1,08,180,lines[0],"{""description"": ""冷凍食材セット"", ""quantity"": ""12"", ""unit"": ""箱"", ""unit_price"": ""8,600"", ""tax_rate"": ""8%"", ""amount"": ""103,200""}",null,False
+yomitoku-0.16.3,larger,1,08,180,lines[1],"{""description"": ""保冷配送料"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": ""10%"", ""amount"": ""6,800""}",null,False
+yomitoku-0.16.3,larger,1,09,132,headline_total,"""147,497""","""1""",False
+yomitoku-0.16.3,larger,1,10,227,headline_total,"""214,280""","""2""",False
+yomitoku-0.16.3,larger,1,10,227,lines[0].description,"""倉庫保管料 (1月分)""","""倉庫保管料(1月分)""",True
+yomitoku-0.16.3,larger,1,11,171,headline_total,"""125,070""","""048""",False
+yomitoku-0.16.3,larger,1,11,171,lines[0],"{""description"": ""清掃用品一式"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""34,500""}",null,False
+yomitoku-0.16.3,larger,1,11,171,lines[1],"{""description"": ""トイレットペーパー"", ""quantity"": ""40"", ""unit"": ""箱"", ""unit_price"": ""1,980"", ""tax_rate"": null, ""amount"": ""79,200""}",null,False
+yomitoku-0.16.3,larger,1,12,263,supplier_name,"""みらいITソリューションズ株式会社""","""みらいIT ソリューションズ株式会社""",True
+yomitoku-0.16.3,larger,1,12,263,total,"""594,000""",null,False
+yomitoku-0.16.3,larger,1,12,263,lines[0],"{""description"": ""業務システム改修"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""450,000""}",null,False
+yomitoku-0.16.3,larger,1,12,263,lines[1],"{""description"": ""追加ライセンス"", ""quantity"": ""5"", ""unit"": ""本"", ""unit_price"": ""24,000"", ""tax_rate"": null, ""amount"": ""120,000""}",null,False
+yomitoku-0.16.3,larger,1,12,263,lines[2],"{""description"": ""値引き"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""△ 30,000""}",null,False
+gemini-3.8-flash,pdf,1,01,92,supplier_name,"""株式会社山田製作所""",null,False
+gemini-3.8-flash,pdf,1,01,92,registration_number,"""T1010001000101""",null,False
+gemini-3.8-flash,pdf,1,01,92,invoice_number,"""YM-2026-0107""",null,False
+gemini-3.8-flash,pdf,1,01,92,issue_date,"""2026年1月7日""",null,False
+gemini-3.8-flash,pdf,1,01,92,due_date,"""2026年2月28日""",null,False
+gemini-3.8-flash,pdf,1,01,92,headline_total,"""334,400""",null,False
+gemini-3.8-flash,pdf,1,01,92,subtotal,"""304,000""",null,False
+gemini-3.8-flash,pdf,1,01,92,total,"""334,400""",null,False
+gemini-3.8-flash,pdf,1,01,92,lines[0],"{""description"": ""精密部品A-100"", ""quantity"": ""120"", ""unit"": ""個"", ""unit_price"": ""1,250"", ""tax_rate"": null, ""amount"": ""150,000""}",null,False
+gemini-3.8-flash,pdf,1,01,92,lines[1],"{""description"": ""精密部品B-220"", ""quantity"": ""40"", ""unit"": ""個"", ""unit_price"": ""3,400"", ""tax_rate"": null, ""amount"": ""136,000""}",null,False
+gemini-3.8-flash,pdf,1,01,92,lines[2],"{""description"": ""梱包・輸送費"", ""quantity"": null, ""unit"": ""式"", ""unit_price"": null, ""tax_rate"": null, ""amount"": ""18,000""}",null,False
+gemini-3.8-flash,pdf,1,01,92,tax_rows[0],"{""rate"": ""10%"", ""base"": ""304,000"", ""tax"": ""30,400""}",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[0].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[1].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[2].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[3].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[4].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[5].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[6].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[7].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[8].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[9].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[10].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[11].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[12].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[13].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[14].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[15].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[16].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[17].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[18].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[19].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[20].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[21].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[22].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[23].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[24].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,02,56,lines[25].unit,"""個""",null,False
+gemini-3.8-flash,pdf,1,03,32,lines[0].unit,"""袋""",null,False
+gemini-3.8-flash,pdf,1,03,32,lines[1].unit,"""箱""",null,False
+gemini-3.8-flash,pdf,1,03,32,lines[2].unit,"""本""",null,False
+gemini-3.8-flash,pdf,1,03,32,lines[3].unit,"""式""",null,False
+yomitoku-0.16.3,pdf,1,01,90,headline_total,"""334,400""","""2""",False
+yomitoku-0.16.3,pdf,1,02,53,headline_total,"""1,560,988""","""1""",False
+yomitoku-0.16.3,pdf,1,02,53,lines[0].description,"""治具部材 No.001""","""治具部材No.001""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[0].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[1].description,"""治具部材 No.002""","""治具部材No.002""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[1].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[2].description,"""治具部材 No.003""","""治具部材No.003""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[2].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[3].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[4].description,"""治具部材 No.005""","""治具部材No.005""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[4].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[5].description,"""治具部材 No.006""","""治具部材No.006""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[5].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[6].description,"""治具部材 No.007""","""治具部材No.007""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[6].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[7].description,"""治具部材 No.008""","""治具部材No.008""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[7].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[8].description,"""治具部材 No.009""","""治具部材No.009""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[8].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[9].description,"""治具部材 No.010""","""治具部材No.010""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[9].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[10].description,"""治具部材 No.011""","""治具部材No.011""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[10].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[11].description,"""治具部材 No.012""","""治具部材No.012""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[12].description,"""治具部材 No.013""","""治具部材No.013""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[12].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[13].description,"""治具部材 No.014""","""治具部材No.014""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[13].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[14].description,"""治具部材 No.015""","""治具部材No.015""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[14].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[15].description,"""治具部材 No.016""","""治具部材No.016""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[15].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[16].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[17].description,"""治具部材 No.018""","""治具部材No.018""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[17].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[18].description,"""治具部材 No.019""","""治具部材No.019""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[18].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[19].description,"""治具部材 No.020""","""治具部材No.020""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[19].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[20].description,"""治具部材 No.021""","""治具部材No.021""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[20].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[21].description,"""治具部材 No.022""","""治具部材No.022""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[21].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[22].description,"""治具部材 No.023""","""治具部材No.023""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[22].unit,"""個""",null,False
+yomitoku-0.16.3,pdf,1,02,53,lines[23].description,"""治具部材 No.024""","""治具部材No.024""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[24].description,"""治具部材 No.025""","""治具部材No.025""",True
+yomitoku-0.16.3,pdf,1,02,53,lines[25].description,"""治具部材 No.026""","""治具部材No.026""",True
+yomitoku-0.16.3,pdf,1,03,33,headline_total,"""125,357""","""5""",False
+yomitoku-0.16.3,pdf,1,03,33,lines[0].description,"""業務用コーヒー豆 1kg""","""業務用コーヒー豆1kg""",True
+yomitoku-0.16.3,pdf,1,03,33,lines[0].unit,"""袋""",null,False
+yomitoku-0.16.3,pdf,1,03,33,lines[1].unit,"""箱""","""袋箱本式""",False
+yomitoku-0.16.3,pdf,1,03,33,lines[2].description,"""ミネラルウォーター 2L""","""ミネラルウォーター2L""",True
+yomitoku-0.16.3,pdf,1,03,33,lines[2].unit,"""本""",null,False
+yomitoku-0.16.3,pdf,1,03,33,lines[3].unit,"""式""",null,False
+yomitoku-0.16.3,pdf,1,09,122,headline_total,"""147,497""","""1""",False

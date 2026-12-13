@@ -11,6 +11,22 @@ without model charges, run `npm test` after installation. It exercises the real 
 accounting API with fixed readings. The tests in `test/approval.test.ts` and `test/remediation.test.ts` check what
 reached the ledger after edits, competing confirmations and corrected reissues.
 
+## Experimental evidence
+
+[Submission](SUBMISSION.md) · [Full comparison](docs/evidence/2026-12-13/Findings.md) · [Offline dashboard](docs/evidence/2026-12-13/Results.html) · [Delivery replay](docs/evidence/2026-12-13/Delivery.md) · [Reference review](docs/evidence/2026-12-13/study/Reference-review.md)
+
+The supplied build still defaults to GPT-6 Luna. The original-file control gave seven ready, four held and one duplicate. For a supervised production pilot I would test a single Terra reader first. On matched images Terra and Sol both matched 462 normalized cells and 354 critical cells. Sol preserved four more literal strings. Terra cost about half as much. Mandatory review remains essential. No measured reduction in unsafe readiness justified a second GPT reader on every file.
+
+The dashboard opens locally after extraction. It separates measured reads, earlier decisions, the delivery replay and projected fees. The live comparison used an earlier build and a reference independently cross-model-reviewed without human verification. Its 462 printed cells differ from the historical 460-field measure. No new invoices were posted during comparison. Gemini and Qwen have incomplete trials.
+
+**Check without provider access.** After installing dependencies with `npm ci`, run the following command from the project root to reproduce the original tables and the delivery decisions. It cannot send invoices, access provider credentials or write to the running app.
+
+```sh
+python3 -B docs/evidence/2026-12-13/reproduction/regenerate.py
+```
+
+See [reproduction details](docs/evidence/2026-12-13/Methods.md), [cost and token totals](docs/evidence/2026-12-13/tables/coverage.csv), [monthly estimates](docs/evidence/2026-12-13/tables/monthly-from-live.csv) and the [review workload](docs/evidence/2026-12-13/tables/review-burden.csv).
+
 ## Prerequisites
 
 - **Node.js 22.18 or newer** (tested on 24.13). The app runs TypeScript directly with Node's
@@ -54,7 +70,7 @@ already running is left alone.
 | Variable | Default | Meaning |
 |---|---|---|
 | `OPENAI_API_KEY` | (none) | Model key. |
-| `OPENAI_MODEL` | `gpt-6-luna` | Model used to read invoices: one that accepts PDF and image input and structured outputs. The historical comparison includes Luna and Sol (`docs/evidence/model-comparison.md`). |
+| `OPENAI_MODEL` | `gpt-6-luna` | Model used to read invoices: one that accepts PDF and image input and structured outputs. See the [earlier Luna and Sol results](docs/evidence/model-comparison.md) and the [seven-reader comparison](docs/evidence/2026-12-13/Findings.md). |
 | `OPENAI_REASONING_EFFORT` | `medium` | Sent to the model as `reasoning.effort` (for example `low`, `medium`, `high`). Leave it empty or set `none` to leave the setting out, which a model without reasoning needs: set this when you switch `OPENAI_MODEL` to such a model, or it rejects every request. |
 | `ACCOUNTING_API_URL` | `http://localhost:8080` | Accounting API address (from the brief). |
 | `ACCOUNTING_API_KEY` | `demo-key-1234` | Accounting API key (from the brief). |

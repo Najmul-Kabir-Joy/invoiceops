@@ -1,7 +1,10 @@
-# Preserve the supplied brief, API and samples byte for byte on every checkout.
+# Keep the same bytes on every platform. The replay hashes source and evidence.
+* text=auto eol=lf
 /TAKE_HOME.md -text
 /accounting_api.py -text
 /invoices/** binary
-
-# PDF test fixtures can contain text streams with significant whitespace.
-/test-inputs/**/*.pdf binary
+*.pdf binary
+*.png binary
+*.jpg binary
+/docs/evidence/** -text
+/docs/evidence/**/*.csv -text whitespace=cr-at-eol

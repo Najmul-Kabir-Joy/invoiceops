@@ -1,0 +1,129 @@
+// Duplicate guard (scope item 4), run after every check and again immediately before sending.
+//  1. Same file fingerprint: handled at upload; the second upload returns the first document.
+//  2. Same supplier and normalised invoice number as a document read earlier: duplicate.
+//  3. Same supplier, total and issue date with a different number: held for a person.
+//  4. The accounting system's own list: "already registered" if amounts and dates agree,
+//     "conflict" if they differ. The API matches on exact text only, so a trailing space or
+//     full-width digits would get past it; this check folds those first.
+
+import type { AccountingRecord, InvoicePayload } from './accounting.ts';
+import type { Issue } from './checks.ts';
+import type { Draft } from './convert.ts';
+import { normInvoiceNumber, normKey, normRegistrationNumber, yen } from './normalise.ts';
+
+/** Identifies the supplier even when it is not in the partner master. */
+export function supplierKey(draft: Draft, partnerCode: string | null): string | null {
+  if (partnerCode) return `partner:${partnerCode}`;
+  if (draft.registrationNumber) return `reg:${normRegistrationNumber(draft.registrationNumber)}`;
+  if (draft.supplierName) return `name:${normKey(draft.supplierName)}`;
+  return null;
+}
+
+export function duplicateKey(draft: Draft, partnerCode: string | null): string | null {
+  const supplier = supplierKey(draft, partnerCode);
+  if (!supplier || !draft.invoiceNumber) return null;
+  return `${supplier}|${normInvoiceNumber(draft.invoiceNumber)}`;
+}
+
+export function similarKey(draft: Draft, partnerCode: string | null): string | null {
+  const supplier = supplierKey(draft, partnerCode);
+  if (!supplier || draft.total.value == null || !draft.issueDate.value) return null;
+  return `${supplier}|${draft.total.value}|${draft.issueDate.value}`;
+}
+
+/** Another document already in the app, read before this one. */
+export interface EarlierDocument {
+  id: number;
+  fileName: string;
+  duplicateKey: string | null;
+  similarKey: string | null;
+}
+
+export function inAppDuplicates(draft: Draft, partnerCode: string | null, earlier: EarlierDocument[]): Issue[] {
+  const issues: Issue[] = [];
+  const dup = duplicateKey(draft, partnerCode);
+  const same = dup ? earlier.find((e) => e.duplicateKey === dup) : undefined;
+  if (same) {
+    issues.push({
+      code: 'DUPLICATE_OF_DOCUMENT',
+      severity: 'duplicate',
+      message: `Same supplier and invoice number as document #${same.id} (${same.fileName}), which was read first. Only that one can be registered.`,
+    });
+    return issues;
+  }
+  const sim = similarKey(draft, partnerCode);
+  const similar = sim ? earlier.find((e) => e.similarKey === sim) : undefined;
+  if (similar) {
+    if (draft.acknowledgements.possibleDuplicate) {
+      issues.push({
+        code: 'POSSIBLE_DUPLICATE_REVIEWED',
+        severity: 'info',
+        message: `Similar to document #${similar.id}; reviewed: ${draft.acknowledgements.possibleDuplicate}`,
+      });
+    } else {
+      issues.push({
+        code: 'POSSIBLE_DUPLICATE',
+        severity: 'hold',
+        clearWith: 'possibleDuplicate',
+        message: `Same supplier, total and issue date as document #${similar.id} (${similar.fileName}), but a different invoice number. A person must confirm these are two different invoices.`,
+      });
+    }
+  }
+  return issues;
+}
+
+export function accountingDuplicates(
+  payload: Pick<InvoicePayload, 'partner_code' | 'invoice_number' | 'issue_date' | 'due_date' | 'subtotal' | 'tax_amount' | 'total_amount'>,
+  records: AccountingRecord[],
+  possibleDuplicateReviewed?: string,
+): Issue[] {
+  const number = normInvoiceNumber(payload.invoice_number);
+  const record = records.find((r) => r.partner_code === payload.partner_code && normInvoiceNumber(r.invoice_number) === number);
+  if (!record) {
+    // Same supplier, total and issue date under another number may be the same invoice typed in
+    // by hand or reissued. Kept at supplier + total + date: supplier + total alone would flag
+    // every fixed monthly fee.
+    const similar = records.find(
+      (r) => r.partner_code === payload.partner_code && r.total_amount === payload.total_amount && r.issue_date === payload.issue_date,
+    );
+    if (!similar) return [];
+    if (possibleDuplicateReviewed) {
+      return [
+        {
+          code: 'POSSIBLE_DUPLICATE_REVIEWED',
+          severity: 'info',
+          message: `Similar to ${similar.accounting_id} in the accounting system; reviewed: ${possibleDuplicateReviewed}`,
+        },
+      ];
+    }
+    return [
+      {
+        code: 'POSSIBLE_DUPLICATE',
+        severity: 'hold',
+        clearWith: 'possibleDuplicate',
+        message: `The accounting system already has ${similar.accounting_id} ("${similar.invoice_number}") from this supplier with the same total and issue date, under a different invoice number. A person must confirm these are two different invoices.`,
+      },
+    ];
+  }
+  const fields = ['issue_date', 'due_date', 'subtotal', 'tax_amount', 'total_amount'] as const;
+  const differences = fields.filter((f) => record[f] !== payload[f]);
+  if (!differences.length) {
+    return [
+      {
+        code: 'ALREADY_IN_ACCOUNTING',
+        severity: 'duplicate',
+        message: `Already registered in the accounting system as ${record.accounting_id} with the same amounts and dates.`,
+      },
+    ];
+  }
+  const show = (v: string | number) => (typeof v === 'number' ? yen(v) : v);
+  return [
+    {
+      code: 'ACCOUNTING_CONFLICT',
+      severity: 'hold',
+      message: `The accounting system already has invoice number "${record.invoice_number}" for this supplier (${record.accounting_id}), with different values. It may be a corrected reissue or a mistake; a person must decide.`,
+      printed: differences.map((f) => `${f} ${show(payload[f])}`).join(', '),
+      calculated: `in accounting: ${differences.map((f) => `${f} ${show(record[f])}`).join(', ')}`,
+    },
+  ];
+}

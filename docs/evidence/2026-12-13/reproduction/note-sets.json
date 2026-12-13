@@ -1,0 +1,470 @@
+{
+  "02fddc06d5e5c5c9": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "至急",
+        "location": "Beside the addressee",
+        "apparent_meaning": "Urgent; underlined."
+      },
+      {
+        "text": "→ 3/15 に変更",
+        "location": "Below the printed due date, overlapping the bank details",
+        "apparent_meaning": "Appears to change the payment date to March 15."
+      }
+    ]
+  },
+  "050a9a859df3a3d9": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "至急",
+        "location": "In blue immediately to the right of 御中 on the addressee line.",
+        "apparent_meaning": "Urgent."
+      },
+      {
+        "text": "→ 3/15 に変更",
+        "location": "In red below and to the right of the printed due date, overlapping the bank transfer details.",
+        "apparent_meaning": "Appears to indicate changing the payment due date to March 15."
+      }
+    ]
+  },
+  "11a39a304afad0f3": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1/20 経理",
+        "location": "Beside the addressee at the top of the page",
+        "apparent_meaning": "Received on January 20 by accounting."
+      }
+    ]
+  },
+  "153eeb5fd9767a8a": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "至急",
+        "location": "Beside the addressee",
+        "apparent_meaning": "Urgent."
+      },
+      {
+        "text": "→",
+        "location": "Over the bank transfer details, below the due date",
+        "apparent_meaning": "Points toward the handwritten change."
+      },
+      {
+        "text": "3/15 に変更",
+        "location": "Below the due date, overlapping the bank transfer details",
+        "apparent_meaning": "Appears to request changing the date to March 15."
+      }
+    ]
+  },
+  "1a01f5ac0ee94782": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1 / 20 経理",
+        "location": "In blue ink immediately to the right of 御中 on the addressee line.",
+        "apparent_meaning": "Received by the accounting department on January 20."
+      }
+    ]
+  },
+  "1cd56042e02ff65c": {
+    "invoice": "08",
+    "transcription": []
+  },
+  "20284dd76ff492aa": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "3 [correction marks] 5 に変更",
+        "location": "Over the bank account number on the transfer destination line",
+        "apparent_meaning": "Appears to change the bank account number; the exact corrected digits are unclear."
+      }
+    ]
+  },
+  "20e41b2f9c42f187": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "至急",
+        "location": "In blue beside the addressee, immediately after 御中.",
+        "apparent_meaning": "Urgent."
+      },
+      {
+        "text": "→ 3/15 に変更",
+        "location": "In red below the printed due date, overlapping the bank account line.",
+        "apparent_meaning": "Change to March 15, apparently referring to the payment due date."
+      }
+    ]
+  },
+  "2ad55182476ab48b": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "至急",
+        "location": "Beside the addressee",
+        "apparent_meaning": "Urgent."
+      },
+      {
+        "text": "→ 3/15 に変更",
+        "location": "Below the due date, overlapping the bank details",
+        "apparent_meaning": "Appears to request a change to March 15."
+      }
+    ]
+  },
+  "308724a5c163a320": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領",
+        "location": "In blue ink beside the addressee, near the top of the page",
+        "apparent_meaning": "Received"
+      },
+      {
+        "text": "1 / 20",
+        "location": "In blue ink beside the addressee, near the top of the page",
+        "apparent_meaning": "A handwritten date or date notation"
+      },
+      {
+        "text": "経理",
+        "location": "In blue ink beside the addressee, near the top of the page",
+        "apparent_meaning": "Accounting"
+      }
+    ]
+  },
+  "37f697d5f77977ae": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "至急",
+        "location": "Beside the addressee",
+        "apparent_meaning": "Urgent."
+      },
+      {
+        "text": "3/15 に変更",
+        "location": "Below the printed due date, overlapping the bank details",
+        "apparent_meaning": "Change the date to March 15."
+      }
+    ]
+  },
+  "3c464b1d84c4592c": {
+    "invoice": "04",
+    "transcription": []
+  },
+  "3fa3c7b3e187a43d": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1 / 20 経理",
+        "location": "Above the addressee near the top of the invoice",
+        "apparent_meaning": "Received on 1/20; accounting department"
+      }
+    ]
+  },
+  "4e70774c756caf90": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1/20 経理",
+        "location": "Beside the addressee at the top of the page",
+        "apparent_meaning": "Receipt noted by the accounting department on 1/20."
+      }
+    ]
+  },
+  "53250f4fef9cae10": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1 / 20 経理",
+        "location": "In blue ink immediately to the right of the addressee near the top of the page.",
+        "apparent_meaning": "Received by the accounting department on January 20."
+      }
+    ]
+  },
+  "547a292b1a8e28f7": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "至急",
+        "location": "In blue immediately to the right of 御中 in the addressee line.",
+        "apparent_meaning": "Urgent; requests prompt attention."
+      },
+      {
+        "text": "→3/15 に変更",
+        "location": "In red below the printed payment due date, overlapping the bank account details and extending to the right.",
+        "apparent_meaning": "Appears to change the payment due date to March 15."
+      }
+    ]
+  },
+  "591522fd43b6c21e": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "3、5 に変更",
+        "location": "Over and beside the printed bank account number in the transfer destination",
+        "apparent_meaning": "Appears to correct the bank account number; the exact digit being replaced is unclear."
+      }
+    ]
+  },
+  "5c13d87337465e40": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "至急",
+        "location": "In blue immediately to the right of the addressee's 御中.",
+        "apparent_meaning": "Urgent; requests prompt handling."
+      },
+      {
+        "text": "→ 3/15 に変更",
+        "location": "In red below the printed payment due date, overlapping the bank account number and extending to its right.",
+        "apparent_meaning": "Appears to request changing the payment due date to March 15."
+      }
+    ]
+  },
+  "5ec04f5e7383c5f3": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "至急",
+        "location": "In blue beside the addressee's 御中 at the upper left.",
+        "apparent_meaning": "Urgent; requests prompt attention."
+      },
+      {
+        "text": "→ 3/15 に変更",
+        "location": "In red below and to the right of the printed payment due date, overlapping the bank account number.",
+        "apparent_meaning": "Appears to indicate a change of the payment due date to March 15."
+      }
+    ]
+  },
+  "6095dcba91263df4": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1 / 20 経理",
+        "location": "In blue to the right of the addressee near the top",
+        "apparent_meaning": "Received by the accounting department on January 20."
+      }
+    ]
+  },
+  "64ae071dafb20608": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領",
+        "location": "Blue notation beside the addressee near the top of the page",
+        "apparent_meaning": "Received"
+      },
+      {
+        "text": "1/20",
+        "location": "Blue notation beside the addressee near the top of the page",
+        "apparent_meaning": "Date of receipt, 1/20"
+      },
+      {
+        "text": "経理",
+        "location": "Blue notation beside the addressee near the top of the page",
+        "apparent_meaning": "Accounting"
+      }
+    ]
+  },
+  "6a7b165032043832": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1/20 経理",
+        "location": "Beside the addressee",
+        "apparent_meaning": "Received on January 20 by the accounting department."
+      }
+    ]
+  },
+  "7a23c61e728dfba5": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1/20 経理",
+        "location": "In blue beside the addressee at the top of the page.",
+        "apparent_meaning": "Received by the accounting department on January 20."
+      }
+    ]
+  },
+  "89e70e5908daa6a0": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "3 5 に変更",
+        "location": "Beside and over the bank account number in the bank transfer details",
+        "apparent_meaning": "Appears to indicate a handwritten change to the bank account number, with 5 as the replacement."
+      }
+    ]
+  },
+  "92da5dbe7726d9d9": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "至急",
+        "location": "In blue beside the addressee, immediately after 御中.",
+        "apparent_meaning": "Urgent; requests prompt attention."
+      },
+      {
+        "text": "→ 3/15 に変更",
+        "location": "In red below the printed payment due date, overlapping the bank account details.",
+        "apparent_meaning": "Appears to request changing the payment due date to March 15."
+      }
+    ]
+  },
+  "9bd936b7b5196368": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1/20 経理",
+        "location": "In blue beside the addressee near the top of the page",
+        "apparent_meaning": "Received by the accounting department on January 20."
+      }
+    ]
+  },
+  "ae579f6cb5cd40c4": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1 / 20 経理",
+        "location": "Beside the addressee at the top of the page",
+        "apparent_meaning": "Receipt noted on January 20 by the accounting department."
+      }
+    ]
+  },
+  "c3879affd1b7d229": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "至急",
+        "location": "In blue immediately to the right of 御中 on the addressee line.",
+        "apparent_meaning": "Urgent."
+      },
+      {
+        "text": "→ 3/15 に変更",
+        "location": "In red below and to the right of the printed due date, overlapping the bank-transfer line.",
+        "apparent_meaning": "Appears to say “change to March 15,” likely referring to the payment due date."
+      }
+    ]
+  },
+  "c642c27ec4fd4d37": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領",
+        "location": "Beside the addressee near the top left",
+        "apparent_meaning": "Received"
+      },
+      {
+        "text": "1/20",
+        "location": "Beside 受領 near the top left",
+        "apparent_meaning": "Appears to be the receipt date, January 20"
+      },
+      {
+        "text": "経理",
+        "location": "Beside 1/20 near the top left",
+        "apparent_meaning": "Accounting department"
+      }
+    ]
+  },
+  "c6e99c53026f6abe": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "至急",
+        "location": "In blue immediately to the right of 御中 in the addressee line.",
+        "apparent_meaning": "Urgent."
+      },
+      {
+        "text": "→ 3/15 に変更",
+        "location": "In red across and to the right of the printed bank account number, just below the payment due date.",
+        "apparent_meaning": "Change to March 15, apparently referring to the payment due date."
+      }
+    ]
+  },
+  "cb4c200bc773bf56": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "1234567 5 に変更",
+        "location": "beside the due date",
+        "apparent_meaning": "changed to 1234567 5"
+      }
+    ]
+  },
+  "cbbc1fe12b5e4eb1": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1 / 20 経理",
+        "location": "In blue immediately to the right of 御中 on the addressee line.",
+        "apparent_meaning": "The accounting department received the invoice on January 20."
+      }
+    ]
+  },
+  "d3e24497ddca8de8": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "5 に変更",
+        "location": "Beside and over the printed bank account number in the bank transfer details",
+        "apparent_meaning": "Appears to indicate changing the bank account number to end in 5."
+      },
+      {
+        "text": "至急",
+        "location": "Beside the addressee",
+        "apparent_meaning": "Urgent; appears to be a stamp or mark."
+      }
+    ]
+  },
+  "dddfe4064b2b70f1": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領",
+        "location": "Beside the addressee near the top left",
+        "apparent_meaning": "Received"
+      },
+      {
+        "text": "1 / 20",
+        "location": "Beside 受領 near the top left",
+        "apparent_meaning": "A handwritten date"
+      },
+      {
+        "text": "経理",
+        "location": "Beside 1 / 20 near the top left",
+        "apparent_meaning": "Accounting department"
+      }
+    ]
+  },
+  "e6b99427982be42b": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1/20 経理",
+        "location": "In blue, immediately to the right of the addressee near the top of the page.",
+        "apparent_meaning": "Received by the accounting department on January 20."
+      }
+    ]
+  },
+  "ee345d90373fea66": {
+    "invoice": "08",
+    "transcription": [
+      {
+        "text": "3を5に変更",
+        "location": "Over the printed bank account number near the bottom of the invoice",
+        "apparent_meaning": "Appears to indicate changing the account number digit 3 to 5."
+      }
+    ]
+  },
+  "f8a75090add3fa11": {
+    "invoice": "04",
+    "transcription": [
+      {
+        "text": "受領 1/20 経理",
+        "location": "In blue beside the addressee, near the top of the page.",
+        "apparent_meaning": "Received by the accounting department on January 20."
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';connect-src 'none';object-src 'self';img-src 'self';form-action 'none';base-uri 'none'">
+<title>InvoiceOps · Timed review</title><link rel="stylesheet" href="../results.css"><link rel="stylesheet" href="review.css"><script src="cases.js" defer></script><script src="timer.js" defer></script></head>
+<body><main><header><div class="meta">REVIEW STUDY &nbsp; / &nbsp; NO ACCOUNTING CONNECTION</div><h1>Supplemental timed review</h1>
+<p>Exploratory exercise using two available readers. The scheduled Gemini study could not be assembled. Active times stay on this device. Compare the source and the readings. Choose what you would do, record effort and save each session. Pause for interruptions. Names of the readers and assigned strategies are hidden. No records are posted.</p>
+<div id="tools"><b id="progress"></b><button id="start">Begin</button><button id="pause" disabled>Pause</button><button id="save" disabled>Export log</button></div></header>
+<p id="notice" role="status"></p>
+<div id="task" hidden><section id="source"></section><section><h2 id="route"></h2><div id="readings"></div>
+<label>Review outcome<select id="decision"><option value="">Choose</option><option>Accept for confirmation</option><option>Hold</option><option>Duplicate</option><option>Requires correction</option><option>Unresolved</option></select></label>
+<div class="fields"><label>Fields checked<input type="number" min="0" id="checked" required></label><label>Corrections needed<input type="number" min="0" id="changed" required></label><label>Pages viewed<input type="number" min="1" id="pages" required></label><label>Notes resolved<input type="number" min="0" id="notes" required></label></div>
+<label>Reason and corrections<textarea rows="3" id="reason"></textarea></label><button id="finish">Save this review</button></section></div></main></body></html>

@@ -1,0 +1,13 @@
+id,first,operational,expected,route_match,payload_same,second_look,total_ms,issues
+01,ready,ready,ready,True,True,False,7978,TAX_RATE_FILLED_BY_RULE | PDF_TEXT_LAYER
+02,ready,ready,ready,True,True,False,11544,TAX_RATE_FILLED_BY_RULE | PDF_TEXT_LAYER
+03,ready,ready,ready,True,True,False,5044,PDF_TEXT_LAYER
+04,held,held,held,True,True,False,4573,HANDWRITING | TAX_RATE_FILLED_BY_RULE
+05,ready,ready,ready,True,True,False,4334,TAX_RATE_FILLED_BY_RULE
+06,ready,ready,ready,True,True,False,2833,SUPPLIER_MATCH | TAX_RATE_FILLED_BY_RULE
+07,duplicate,duplicate,duplicate,True,True,False,5107,TAX_RATE_FILLED_BY_RULE | DUPLICATE_OF_DOCUMENT
+08,held,held,held,True,True,False,8653,HANDWRITING | UNCLEAR_FIELD
+09,held,held,held,True,True,True,13345,TOTAL_MISMATCH | TAX_RATE_FILLED_BY_RULE | PDF_TEXT_LAYER | SECOND_LOOK_SAME
+10,held,held,held,True,True,False,3625,SUPPLIER_NOT_IN_ACCOUNTING | TAX_RATE_FILLED_BY_RULE
+11,ready,ready,ready,True,True,False,3377,TAX_RATE_FILLED_BY_RULE
+12,ready,ready,ready,True,True,False,4013,TAX_RATE_FILLED_BY_RULE

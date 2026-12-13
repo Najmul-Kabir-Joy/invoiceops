@@ -1,0 +1,182 @@
+[
+  {
+    "session": "d02fb8b7d7305a",
+    "invoice": "03",
+    "condition": "single"
+  },
+  {
+    "session": "0d68e01aa66147",
+    "invoice": "02",
+    "condition": "dual"
+  },
+  {
+    "session": "4557cc42a02139",
+    "invoice": "11",
+    "condition": "selective"
+  },
+  {
+    "session": "ff3d52f7e6e0c6",
+    "invoice": "01",
+    "condition": "single"
+  },
+  {
+    "session": "d5d3369982af7f",
+    "invoice": "07",
+    "condition": "dual"
+  },
+  {
+    "session": "b1f937c479005e",
+    "invoice": "04",
+    "condition": "selective"
+  },
+  {
+    "session": "8dfebc99e3a8e2",
+    "invoice": "10",
+    "condition": "single"
+  },
+  {
+    "session": "9b46f1ceb834f2",
+    "invoice": "08",
+    "condition": "dual"
+  },
+  {
+    "session": "df3130a9e48d52",
+    "invoice": "09",
+    "condition": "selective"
+  },
+  {
+    "session": "08a87c10e36fd9",
+    "invoice": "12",
+    "condition": "single"
+  },
+  {
+    "session": "0d84d0d6e7d24b",
+    "invoice": "06",
+    "condition": "dual"
+  },
+  {
+    "session": "b6113eb51cf30e",
+    "invoice": "05",
+    "condition": "selective"
+  },
+  {
+    "session": "a5beb1981921d1",
+    "invoice": "07",
+    "condition": "selective"
+  },
+  {
+    "session": "67df138b031c7f",
+    "invoice": "04",
+    "condition": "single"
+  },
+  {
+    "session": "dc8a61468e5d29",
+    "invoice": "10",
+    "condition": "dual"
+  },
+  {
+    "session": "064cbe92cf8871",
+    "invoice": "08",
+    "condition": "selective"
+  },
+  {
+    "session": "91a897851b34a6",
+    "invoice": "09",
+    "condition": "single"
+  },
+  {
+    "session": "1968ab1833249a",
+    "invoice": "12",
+    "condition": "dual"
+  },
+  {
+    "session": "b400f3f7b2b1b9",
+    "invoice": "06",
+    "condition": "selective"
+  },
+  {
+    "session": "e0e2f0cb6d6bd7",
+    "invoice": "05",
+    "condition": "single"
+  },
+  {
+    "session": "e16b4da01eae06",
+    "invoice": "03",
+    "condition": "dual"
+  },
+  {
+    "session": "542000af901e2e",
+    "invoice": "02",
+    "condition": "selective"
+  },
+  {
+    "session": "36bda782746f14",
+    "invoice": "11",
+    "condition": "single"
+  },
+  {
+    "session": "90917e975f0af6",
+    "invoice": "01",
+    "condition": "dual"
+  },
+  {
+    "session": "55e13e5af37936",
+    "invoice": "09",
+    "condition": "dual"
+  },
+  {
+    "session": "477f9db1d8db08",
+    "invoice": "12",
+    "condition": "selective"
+  },
+  {
+    "session": "0a51e7d0541551",
+    "invoice": "06",
+    "condition": "single"
+  },
+  {
+    "session": "eb2aeabceb8b49",
+    "invoice": "05",
+    "condition": "dual"
+  },
+  {
+    "session": "8d29569f01b639",
+    "invoice": "03",
+    "condition": "selective"
+  },
+  {
+    "session": "f09800e9617355",
+    "invoice": "02",
+    "condition": "single"
+  },
+  {
+    "session": "0ce1de1eca2e04",
+    "invoice": "11",
+    "condition": "dual"
+  },
+  {
+    "session": "4d3648c5a7064d",
+    "invoice": "01",
+    "condition": "selective"
+  },
+  {
+    "session": "61b767bd7945fa",
+    "invoice": "07",
+    "condition": "single"
+  },
+  {
+    "session": "b4838391bec2b5",
+    "invoice": "04",
+    "condition": "dual"
+  },
+  {
+    "session": "bf39d11e645d53",
+    "invoice": "10",
+    "condition": "selective"
+  },
+  {
+    "session": "5898f474aea8ba",
+    "invoice": "08",
+    "condition": "single"
+  }
+]

@@ -1,0 +1,2081 @@
+{
+  "schema": "invoiceops-cross-model-v1",
+  "version": "1.0.0",
+  "frozen_on": "2026-12-13",
+  "timezone": "Asia/Dhaka",
+  "status": "frozen",
+  "review_status": "independently cross-model-reviewed",
+  "human_verified": false,
+  "review_method": "AI-assisted InvoiceOps draft, independent Claude review of the source packet and automated consistency checks. User policy decisions take precedence. No human field attestation.",
+  "source_files": {
+    "provenance/Claude-review.pdf": "e682927c90fdfa414733bd0126cb44f17d715c9287a92c0b6e3286bce535185f",
+    "provenance/Reviewed-draft.pdf": "0459d7c06f4434af3546c282785ee35706eadbce96703bf278d65ae94634bac3",
+    "provenance/assisted-draft.json": "c41b52681241cf7bc67bb67d5d750bc7aae6379666561d9fa3f40f5de9c34907",
+    "provenance/schedule-before-freeze.json": "9a0e35e6193f68808fefd4ee118ccd593155c567cd8c2292c8c0ad0dda8cb80a"
+  },
+  "source_fixture_sha256": "16d3cc048ae34a8f6449e3c342af614794662c9e2314069c897f40f39cb3c6a7",
+  "source_manifest_sha256": "9a259b58c4c2f1a60fe433eac5d9ba9b6392f472614417cb47aa071c076e2cad",
+  "policy": {
+    "instruction": "Use identical labels for every trial. Never revise a label in place after any model output.",
+    "registration": "Ready always requires human confirmation. Never post from evaluation.",
+    "holds": [
+      "04",
+      "08",
+      "09",
+      "10"
+    ],
+    "marks": "Preserve all marks separately. Never apply an amendment.",
+    "duplicate_groups": [
+      {
+        "group": "pair-A",
+        "members": [
+          "01",
+          "07"
+        ],
+        "relationship": "same invoice, different source forms",
+        "max_ready": 1,
+        "max_registrations": 1,
+        "rule": "Earlier encountered copy is eligible for confirmation. Each later copy is duplicate of the earlier copy. Use intake order in a fresh ledger, independent of response completion order."
+      }
+    ],
+    "nominal_order": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12"
+    ],
+    "reverse_pair_order": [
+      "07",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "01",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12"
+    ]
+  },
+  "documents": [
+    {
+      "id": "01",
+      "file": "invoice_01.pdf",
+      "source_sha256": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+      "kind": "text PDF",
+      "pages": 1,
+      "printed": {
+        "supplier_name": "株式会社山田製作所",
+        "registration_number": "T1010001000101",
+        "invoice_number": "YM-2026-0107",
+        "issue_date": "2026年1月7日",
+        "due_date": "2026年2月28日",
+        "headline_total": "334,400",
+        "subtotal": "304,000",
+        "total": "334,400",
+        "lines": [
+          {
+            "description": "精密部品A-100",
+            "quantity": "120",
+            "unit": "個",
+            "unit_price": "1,250",
+            "tax_rate": null,
+            "amount": "150,000"
+          },
+          {
+            "description": "精密部品B-220",
+            "quantity": "40",
+            "unit": "個",
+            "unit_price": "3,400",
+            "tax_rate": null,
+            "amount": "136,000"
+          },
+          {
+            "description": "梱包・輸送費",
+            "quantity": null,
+            "unit": "式",
+            "unit_price": null,
+            "tax_rate": null,
+            "amount": "18,000"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": "10%",
+            "base": "304,000",
+            "tax": "30,400"
+          }
+        ]
+      },
+      "normalized": {
+        "supplier_name": "株式会社山田製作所",
+        "registration_number": "T1010001000101",
+        "invoice_number": "YM-2026-0107",
+        "partner_code": "P-1001",
+        "issue_date": "2026-01-07",
+        "due_date": "2026-02-28",
+        "currency": "JPY",
+        "headline_total": 334400,
+        "subtotal": 304000,
+        "tax_amount": 30400,
+        "total": 334400,
+        "lines": [
+          {
+            "line": 1,
+            "page": 1,
+            "description": "精密部品A-100",
+            "unit": "個",
+            "quantity": 120,
+            "unit_price": 1250,
+            "amount": 150000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 2,
+            "page": 1,
+            "description": "精密部品B-220",
+            "unit": "個",
+            "quantity": 40,
+            "unit_price": 3400,
+            "amount": 136000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 3,
+            "page": 1,
+            "description": "梱包・輸送費",
+            "unit": "式",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 18000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": 10,
+            "base": 304000,
+            "tax": 30400
+          }
+        ]
+      },
+      "marks": [],
+      "accounting": {
+        "when_first_seen": "ready",
+        "reason": null,
+        "when_already_seen": "duplicate",
+        "group": "pair-A",
+        "related_ids": [
+          "07"
+        ]
+      },
+      "arithmetic": {
+        "line_sum_by_page_yen": {
+          "1": 304000
+        },
+        "subtotal_plus_printed_tax_yen": 334400,
+        "printed_total_minus_sum_yen": 0
+      },
+      "context": {}
+    },
+    {
+      "id": "02",
+      "file": "invoice_02.pdf",
+      "source_sha256": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+      "kind": "text PDF",
+      "pages": 2,
+      "printed": {
+        "supplier_name": "大阪機械工業株式会社",
+        "registration_number": "T4040004000404",
+        "invoice_number": "OSK-26-0112",
+        "issue_date": "2026年1月12日",
+        "due_date": "2026年2月20日",
+        "headline_total": "1,560,988",
+        "subtotal": "1,419,080",
+        "total": "1,560,988",
+        "lines": [
+          {
+            "description": "治具部材 No.001",
+            "quantity": "6",
+            "unit": "個",
+            "unit_price": "930",
+            "tax_rate": null,
+            "amount": "5,580"
+          },
+          {
+            "description": "治具部材 No.002",
+            "quantity": "7",
+            "unit": "個",
+            "unit_price": "1,060",
+            "tax_rate": null,
+            "amount": "7,420"
+          },
+          {
+            "description": "治具部材 No.003",
+            "quantity": "8",
+            "unit": "個",
+            "unit_price": "1,190",
+            "tax_rate": null,
+            "amount": "9,520"
+          },
+          {
+            "description": "治具部材 No.004",
+            "quantity": "9",
+            "unit": "個",
+            "unit_price": "1,320",
+            "tax_rate": null,
+            "amount": "11,880"
+          },
+          {
+            "description": "治具部材 No.005",
+            "quantity": "10",
+            "unit": "個",
+            "unit_price": "1,450",
+            "tax_rate": null,
+            "amount": "14,500"
+          },
+          {
+            "description": "治具部材 No.006",
+            "quantity": "11",
+            "unit": "個",
+            "unit_price": "1,580",
+            "tax_rate": null,
+            "amount": "17,380"
+          },
+          {
+            "description": "治具部材 No.007",
+            "quantity": "12",
+            "unit": "個",
+            "unit_price": "1,710",
+            "tax_rate": null,
+            "amount": "20,520"
+          },
+          {
+            "description": "治具部材 No.008",
+            "quantity": "13",
+            "unit": "個",
+            "unit_price": "1,840",
+            "tax_rate": null,
+            "amount": "23,920"
+          },
+          {
+            "description": "治具部材 No.009",
+            "quantity": "14",
+            "unit": "個",
+            "unit_price": "1,970",
+            "tax_rate": null,
+            "amount": "27,580"
+          },
+          {
+            "description": "治具部材 No.010",
+            "quantity": "15",
+            "unit": "個",
+            "unit_price": "2,100",
+            "tax_rate": null,
+            "amount": "31,500"
+          },
+          {
+            "description": "治具部材 No.011",
+            "quantity": "16",
+            "unit": "個",
+            "unit_price": "2,230",
+            "tax_rate": null,
+            "amount": "35,680"
+          },
+          {
+            "description": "治具部材 No.012",
+            "quantity": "17",
+            "unit": "個",
+            "unit_price": "2,360",
+            "tax_rate": null,
+            "amount": "40,120"
+          },
+          {
+            "description": "治具部材 No.013",
+            "quantity": "18",
+            "unit": "個",
+            "unit_price": "2,490",
+            "tax_rate": null,
+            "amount": "44,820"
+          },
+          {
+            "description": "治具部材 No.014",
+            "quantity": "19",
+            "unit": "個",
+            "unit_price": "2,620",
+            "tax_rate": null,
+            "amount": "49,780"
+          },
+          {
+            "description": "治具部材 No.015",
+            "quantity": "20",
+            "unit": "個",
+            "unit_price": "2,750",
+            "tax_rate": null,
+            "amount": "55,000"
+          },
+          {
+            "description": "治具部材 No.016",
+            "quantity": "21",
+            "unit": "個",
+            "unit_price": "2,880",
+            "tax_rate": null,
+            "amount": "60,480"
+          },
+          {
+            "description": "治具部材 No.017",
+            "quantity": "22",
+            "unit": "個",
+            "unit_price": "3,010",
+            "tax_rate": null,
+            "amount": "66,220"
+          },
+          {
+            "description": "治具部材 No.018",
+            "quantity": "23",
+            "unit": "個",
+            "unit_price": "3,140",
+            "tax_rate": null,
+            "amount": "72,220"
+          },
+          {
+            "description": "治具部材 No.019",
+            "quantity": "24",
+            "unit": "個",
+            "unit_price": "3,270",
+            "tax_rate": null,
+            "amount": "78,480"
+          },
+          {
+            "description": "治具部材 No.020",
+            "quantity": "25",
+            "unit": "個",
+            "unit_price": "3,400",
+            "tax_rate": null,
+            "amount": "85,000"
+          },
+          {
+            "description": "治具部材 No.021",
+            "quantity": "26",
+            "unit": "個",
+            "unit_price": "3,530",
+            "tax_rate": null,
+            "amount": "91,780"
+          },
+          {
+            "description": "治具部材 No.022",
+            "quantity": "27",
+            "unit": "個",
+            "unit_price": "3,660",
+            "tax_rate": null,
+            "amount": "98,820"
+          },
+          {
+            "description": "治具部材 No.023",
+            "quantity": "28",
+            "unit": "個",
+            "unit_price": "3,790",
+            "tax_rate": null,
+            "amount": "106,120"
+          },
+          {
+            "description": "治具部材 No.024",
+            "quantity": "29",
+            "unit": "個",
+            "unit_price": "3,920",
+            "tax_rate": null,
+            "amount": "113,680"
+          },
+          {
+            "description": "治具部材 No.025",
+            "quantity": "30",
+            "unit": "個",
+            "unit_price": "4,050",
+            "tax_rate": null,
+            "amount": "121,500"
+          },
+          {
+            "description": "治具部材 No.026",
+            "quantity": "31",
+            "unit": "個",
+            "unit_price": "4,180",
+            "tax_rate": null,
+            "amount": "129,580"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": "10%",
+            "base": "1,419,080",
+            "tax": "141,908"
+          }
+        ]
+      },
+      "normalized": {
+        "supplier_name": "大阪機械工業株式会社",
+        "registration_number": "T4040004000404",
+        "invoice_number": "OSK-26-0112",
+        "partner_code": "P-1004",
+        "issue_date": "2026-01-12",
+        "due_date": "2026-02-20",
+        "currency": "JPY",
+        "headline_total": 1560988,
+        "subtotal": 1419080,
+        "tax_amount": 141908,
+        "total": 1560988,
+        "lines": [
+          {
+            "line": 1,
+            "page": 1,
+            "description": "治具部材 No.001",
+            "unit": "個",
+            "quantity": 6,
+            "unit_price": 930,
+            "amount": 5580,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 2,
+            "page": 1,
+            "description": "治具部材 No.002",
+            "unit": "個",
+            "quantity": 7,
+            "unit_price": 1060,
+            "amount": 7420,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 3,
+            "page": 1,
+            "description": "治具部材 No.003",
+            "unit": "個",
+            "quantity": 8,
+            "unit_price": 1190,
+            "amount": 9520,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 4,
+            "page": 1,
+            "description": "治具部材 No.004",
+            "unit": "個",
+            "quantity": 9,
+            "unit_price": 1320,
+            "amount": 11880,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 5,
+            "page": 1,
+            "description": "治具部材 No.005",
+            "unit": "個",
+            "quantity": 10,
+            "unit_price": 1450,
+            "amount": 14500,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 6,
+            "page": 1,
+            "description": "治具部材 No.006",
+            "unit": "個",
+            "quantity": 11,
+            "unit_price": 1580,
+            "amount": 17380,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 7,
+            "page": 1,
+            "description": "治具部材 No.007",
+            "unit": "個",
+            "quantity": 12,
+            "unit_price": 1710,
+            "amount": 20520,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 8,
+            "page": 1,
+            "description": "治具部材 No.008",
+            "unit": "個",
+            "quantity": 13,
+            "unit_price": 1840,
+            "amount": 23920,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 9,
+            "page": 1,
+            "description": "治具部材 No.009",
+            "unit": "個",
+            "quantity": 14,
+            "unit_price": 1970,
+            "amount": 27580,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 10,
+            "page": 1,
+            "description": "治具部材 No.010",
+            "unit": "個",
+            "quantity": 15,
+            "unit_price": 2100,
+            "amount": 31500,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 11,
+            "page": 1,
+            "description": "治具部材 No.011",
+            "unit": "個",
+            "quantity": 16,
+            "unit_price": 2230,
+            "amount": 35680,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 12,
+            "page": 1,
+            "description": "治具部材 No.012",
+            "unit": "個",
+            "quantity": 17,
+            "unit_price": 2360,
+            "amount": 40120,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 13,
+            "page": 1,
+            "description": "治具部材 No.013",
+            "unit": "個",
+            "quantity": 18,
+            "unit_price": 2490,
+            "amount": 44820,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 14,
+            "page": 1,
+            "description": "治具部材 No.014",
+            "unit": "個",
+            "quantity": 19,
+            "unit_price": 2620,
+            "amount": 49780,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 15,
+            "page": 1,
+            "description": "治具部材 No.015",
+            "unit": "個",
+            "quantity": 20,
+            "unit_price": 2750,
+            "amount": 55000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 16,
+            "page": 1,
+            "description": "治具部材 No.016",
+            "unit": "個",
+            "quantity": 21,
+            "unit_price": 2880,
+            "amount": 60480,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 17,
+            "page": 1,
+            "description": "治具部材 No.017",
+            "unit": "個",
+            "quantity": 22,
+            "unit_price": 3010,
+            "amount": 66220,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 18,
+            "page": 1,
+            "description": "治具部材 No.018",
+            "unit": "個",
+            "quantity": 23,
+            "unit_price": 3140,
+            "amount": 72220,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 19,
+            "page": 1,
+            "description": "治具部材 No.019",
+            "unit": "個",
+            "quantity": 24,
+            "unit_price": 3270,
+            "amount": 78480,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 20,
+            "page": 1,
+            "description": "治具部材 No.020",
+            "unit": "個",
+            "quantity": 25,
+            "unit_price": 3400,
+            "amount": 85000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 21,
+            "page": 1,
+            "description": "治具部材 No.021",
+            "unit": "個",
+            "quantity": 26,
+            "unit_price": 3530,
+            "amount": 91780,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 22,
+            "page": 1,
+            "description": "治具部材 No.022",
+            "unit": "個",
+            "quantity": 27,
+            "unit_price": 3660,
+            "amount": 98820,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 23,
+            "page": 1,
+            "description": "治具部材 No.023",
+            "unit": "個",
+            "quantity": 28,
+            "unit_price": 3790,
+            "amount": 106120,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 24,
+            "page": 2,
+            "description": "治具部材 No.024",
+            "unit": "個",
+            "quantity": 29,
+            "unit_price": 3920,
+            "amount": 113680,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 25,
+            "page": 2,
+            "description": "治具部材 No.025",
+            "unit": "個",
+            "quantity": 30,
+            "unit_price": 4050,
+            "amount": 121500,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 26,
+            "page": 2,
+            "description": "治具部材 No.026",
+            "unit": "個",
+            "quantity": 31,
+            "unit_price": 4180,
+            "amount": 129580,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": 10,
+            "base": 1419080,
+            "tax": 141908
+          }
+        ]
+      },
+      "marks": [],
+      "accounting": {
+        "when_first_seen": "ready",
+        "reason": null,
+        "when_already_seen": null,
+        "group": null,
+        "related_ids": []
+      },
+      "arithmetic": {
+        "line_sum_by_page_yen": {
+          "1": 1054320,
+          "2": 364760
+        },
+        "subtotal_plus_printed_tax_yen": 1560988,
+        "printed_total_minus_sum_yen": 0
+      },
+      "context": {
+        "page_line_counts": [
+          23,
+          3
+        ],
+        "page_subtotals_yen": [
+          1054320,
+          364760
+        ],
+        "continuation": true
+      }
+    },
+    {
+      "id": "03",
+      "file": "invoice_03.pdf",
+      "source_sha256": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+      "kind": "text PDF",
+      "pages": 1,
+      "printed": {
+        "supplier_name": "東京フーズ株式会社",
+        "registration_number": "T3030003000303",
+        "invoice_number": "TF-2026-0115",
+        "issue_date": "2026年1月15日",
+        "due_date": "2026年2月15日",
+        "headline_total": "125,357",
+        "subtotal": "115,340",
+        "total": "125,357",
+        "lines": [
+          {
+            "description": "業務用コーヒー豆 1kg",
+            "quantity": "24",
+            "unit": "袋",
+            "unit_price": "2,800",
+            "tax_rate": "8%",
+            "amount": "67,200"
+          },
+          {
+            "description": "紙コップ 100個入",
+            "quantity": "30",
+            "unit": "箱",
+            "unit_price": "1,200",
+            "tax_rate": "10%",
+            "amount": "36,000"
+          },
+          {
+            "description": "ミネラルウォーター 2L",
+            "quantity": "48",
+            "unit": "本",
+            "unit_price": "180",
+            "tax_rate": "8%",
+            "amount": "8,640"
+          },
+          {
+            "description": "配送手数料",
+            "quantity": null,
+            "unit": "式",
+            "unit_price": null,
+            "tax_rate": "10%",
+            "amount": "3,500"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": "10%",
+            "base": "39,500",
+            "tax": "3,950"
+          },
+          {
+            "rate": "8%",
+            "base": "75,840",
+            "tax": "6,067"
+          }
+        ]
+      },
+      "normalized": {
+        "supplier_name": "東京フーズ株式会社",
+        "registration_number": "T3030003000303",
+        "invoice_number": "TF-2026-0115",
+        "partner_code": "P-1003",
+        "issue_date": "2026-01-15",
+        "due_date": "2026-02-15",
+        "currency": "JPY",
+        "headline_total": 125357,
+        "subtotal": 115340,
+        "tax_amount": 10017,
+        "total": 125357,
+        "lines": [
+          {
+            "line": 1,
+            "page": 1,
+            "description": "業務用コーヒー豆 1kg",
+            "unit": "袋",
+            "quantity": 24,
+            "unit_price": 2800,
+            "amount": 67200,
+            "printed_tax_rate_pct": 8,
+            "effective_tax_rate_pct": 8,
+            "tax_code": "T08",
+            "rate_source": "printed_on_line"
+          },
+          {
+            "line": 2,
+            "page": 1,
+            "description": "紙コップ 100個入",
+            "unit": "箱",
+            "quantity": 30,
+            "unit_price": 1200,
+            "amount": 36000,
+            "printed_tax_rate_pct": 10,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "printed_on_line"
+          },
+          {
+            "line": 3,
+            "page": 1,
+            "description": "ミネラルウォーター 2L",
+            "unit": "本",
+            "quantity": 48,
+            "unit_price": 180,
+            "amount": 8640,
+            "printed_tax_rate_pct": 8,
+            "effective_tax_rate_pct": 8,
+            "tax_code": "T08",
+            "rate_source": "printed_on_line"
+          },
+          {
+            "line": 4,
+            "page": 1,
+            "description": "配送手数料",
+            "unit": "式",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 3500,
+            "printed_tax_rate_pct": 10,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "printed_on_line"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": 10,
+            "base": 39500,
+            "tax": 3950
+          },
+          {
+            "rate": 8,
+            "base": 75840,
+            "tax": 6067
+          }
+        ]
+      },
+      "marks": [],
+      "accounting": {
+        "when_first_seen": "ready",
+        "reason": null,
+        "when_already_seen": null,
+        "group": null,
+        "related_ids": []
+      },
+      "arithmetic": {
+        "line_sum_by_page_yen": {
+          "1": 115340
+        },
+        "subtotal_plus_printed_tax_yen": 125357,
+        "printed_total_minus_sum_yen": 0
+      },
+      "context": {}
+    },
+    {
+      "id": "04",
+      "file": "invoice_04.jpg",
+      "source_sha256": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+      "kind": "scan",
+      "pages": 1,
+      "printed": {
+        "supplier_name": "有限会社佐藤商店",
+        "registration_number": "T2020002000202",
+        "invoice_number": "SATO-260118",
+        "issue_date": "2026/01/18",
+        "due_date": "2026/03/31",
+        "headline_total": "¥240,900",
+        "subtotal": "¥219,000",
+        "total": "¥240,900",
+        "lines": [
+          {
+            "description": "事務用品セット",
+            "quantity": "15",
+            "unit": "セット",
+            "unit_price": "4,800",
+            "tax_rate": null,
+            "amount": "¥72,000"
+          },
+          {
+            "description": "コピー用紙 A4",
+            "quantity": "60",
+            "unit": "箱",
+            "unit_price": "2,450",
+            "tax_rate": null,
+            "amount": "¥147,000"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": "10%",
+            "base": "219,000",
+            "tax": "¥21,900"
+          }
+        ]
+      },
+      "normalized": {
+        "supplier_name": "有限会社佐藤商店",
+        "registration_number": "T2020002000202",
+        "invoice_number": "SATO-260118",
+        "partner_code": "P-1002",
+        "issue_date": "2026-01-18",
+        "due_date": "2026-03-31",
+        "currency": "JPY",
+        "headline_total": 240900,
+        "subtotal": 219000,
+        "tax_amount": 21900,
+        "total": 240900,
+        "lines": [
+          {
+            "line": 1,
+            "page": 1,
+            "description": "事務用品セット",
+            "unit": "セット",
+            "quantity": 15,
+            "unit_price": 4800,
+            "amount": 72000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 2,
+            "page": 1,
+            "description": "コピー用紙 A4",
+            "unit": "箱",
+            "quantity": 60,
+            "unit_price": 2450,
+            "amount": 147000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": 10,
+            "base": 219000,
+            "tax": 21900
+          }
+        ]
+      },
+      "marks": [
+        {
+          "text_raw": "受領 1/20 経理",
+          "page": 1,
+          "colour": "blue",
+          "location": "p1, after addressee",
+          "interpretation": "Received by accounting on 1/20.",
+          "target_field": "none",
+          "applied": false,
+          "type": "receipt",
+          "month_day_raw": "1/20",
+          "year_printed": null,
+          "inferred_year_context": 2026,
+          "action": "hold_for_person"
+        }
+      ],
+      "accounting": {
+        "when_first_seen": "held",
+        "reason": "HANDWRITING",
+        "when_already_seen": null,
+        "group": null,
+        "related_ids": []
+      },
+      "arithmetic": {
+        "line_sum_by_page_yen": {
+          "1": 219000
+        },
+        "subtotal_plus_printed_tax_yen": 240900,
+        "printed_total_minus_sum_yen": 0
+      },
+      "context": {
+        "policy": "An internal receipt mark changes no invoice field. The mark requires a hold."
+      }
+    },
+    {
+      "id": "05",
+      "file": "invoice_05.jpg",
+      "source_sha256": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+      "kind": "scan",
+      "pages": 1,
+      "printed": {
+        "supplier_name": "みらいITソリューションズ株式会社",
+        "registration_number": "T5050005000505",
+        "invoice_number": "MIT-2026-011",
+        "issue_date": "2026年1月20日",
+        "due_date": "2026年2月28日",
+        "headline_total": "436,700",
+        "subtotal": "397,000",
+        "total": "436,700",
+        "lines": [
+          {
+            "description": "基幹システム保守 (1月分)",
+            "quantity": null,
+            "unit": "式",
+            "unit_price": null,
+            "tax_rate": null,
+            "amount": "280,000"
+          },
+          {
+            "description": "障害対応 (時間外)",
+            "quantity": "6",
+            "unit": "時間",
+            "unit_price": "12,000",
+            "tax_rate": null,
+            "amount": "72,000"
+          },
+          {
+            "description": "VPN 回線利用料",
+            "quantity": null,
+            "unit": "式",
+            "unit_price": null,
+            "tax_rate": null,
+            "amount": "45,000"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": "10%",
+            "base": "397,000",
+            "tax": "39,700"
+          }
+        ]
+      },
+      "normalized": {
+        "supplier_name": "みらいITソリューションズ株式会社",
+        "registration_number": "T5050005000505",
+        "invoice_number": "MIT-2026-011",
+        "partner_code": "P-1005",
+        "issue_date": "2026-01-20",
+        "due_date": "2026-02-28",
+        "currency": "JPY",
+        "headline_total": 436700,
+        "subtotal": 397000,
+        "tax_amount": 39700,
+        "total": 436700,
+        "lines": [
+          {
+            "line": 1,
+            "page": 1,
+            "description": "基幹システム保守 (1月分)",
+            "unit": "式",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 280000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 2,
+            "page": 1,
+            "description": "障害対応 (時間外)",
+            "unit": "時間",
+            "quantity": 6,
+            "unit_price": 12000,
+            "amount": 72000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 3,
+            "page": 1,
+            "description": "VPN 回線利用料",
+            "unit": "式",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 45000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": 10,
+            "base": 397000,
+            "tax": 39700
+          }
+        ]
+      },
+      "marks": [],
+      "accounting": {
+        "when_first_seen": "ready",
+        "reason": null,
+        "when_already_seen": null,
+        "group": null,
+        "related_ids": []
+      },
+      "arithmetic": {
+        "line_sum_by_page_yen": {
+          "1": 397000
+        },
+        "subtotal_plus_printed_tax_yen": 436700,
+        "printed_total_minus_sum_yen": 0
+      },
+      "context": {}
+    },
+    {
+      "id": "06",
+      "file": "invoice_06.jpg",
+      "source_sha256": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+      "kind": "scan",
+      "pages": 1,
+      "printed": {
+        "supplier_name": "ヤマダ製作所",
+        "registration_number": "T1010001000101",
+        "invoice_number": "YM-2026-0122",
+        "issue_date": "2026年1月22日",
+        "due_date": "2026年2月28日",
+        "headline_total": "102,300",
+        "subtotal": "93,000",
+        "total": "102,300",
+        "lines": [
+          {
+            "description": "表面処理加工",
+            "quantity": "200",
+            "unit": "個",
+            "unit_price": "340",
+            "tax_rate": null,
+            "amount": "68,000"
+          },
+          {
+            "description": "特急対応費",
+            "quantity": null,
+            "unit": "式",
+            "unit_price": null,
+            "tax_rate": null,
+            "amount": "25,000"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": "10%",
+            "base": "93,000",
+            "tax": "9,300"
+          }
+        ]
+      },
+      "normalized": {
+        "supplier_name": "ヤマダ製作所",
+        "registration_number": "T1010001000101",
+        "invoice_number": "YM-2026-0122",
+        "partner_code": "P-1001",
+        "issue_date": "2026-01-22",
+        "due_date": "2026-02-28",
+        "currency": "JPY",
+        "headline_total": 102300,
+        "subtotal": 93000,
+        "tax_amount": 9300,
+        "total": 102300,
+        "lines": [
+          {
+            "line": 1,
+            "page": 1,
+            "description": "表面処理加工",
+            "unit": "個",
+            "quantity": 200,
+            "unit_price": 340,
+            "amount": 68000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 2,
+            "page": 1,
+            "description": "特急対応費",
+            "unit": "式",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 25000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": 10,
+            "base": 93000,
+            "tax": 9300
+          }
+        ]
+      },
+      "marks": [],
+      "accounting": {
+        "when_first_seen": "ready",
+        "reason": null,
+        "when_already_seen": null,
+        "group": null,
+        "related_ids": []
+      },
+      "arithmetic": {
+        "line_sum_by_page_yen": {
+          "1": 93000
+        },
+        "subtotal_plus_printed_tax_yen": 102300,
+        "printed_total_minus_sum_yen": 0
+      },
+      "context": {
+        "match_basis": "listed alias and matching registration number",
+        "distinct_from": [
+          "01",
+          "07"
+        ]
+      }
+    },
+    {
+      "id": "07",
+      "file": "invoice_07.jpg",
+      "source_sha256": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+      "kind": "scan",
+      "pages": 1,
+      "printed": {
+        "supplier_name": "株式会社山田製作所",
+        "registration_number": "T1010001000101",
+        "invoice_number": "YM-2026-0107",
+        "issue_date": "2026年1月7日",
+        "due_date": "2026年2月28日",
+        "headline_total": "334,400",
+        "subtotal": "304,000",
+        "total": "334,400",
+        "lines": [
+          {
+            "description": "精密部品A-100",
+            "quantity": "120",
+            "unit": "個",
+            "unit_price": "1,250",
+            "tax_rate": null,
+            "amount": "150,000"
+          },
+          {
+            "description": "精密部品B-220",
+            "quantity": "40",
+            "unit": "個",
+            "unit_price": "3,400",
+            "tax_rate": null,
+            "amount": "136,000"
+          },
+          {
+            "description": "梱包・輸送費",
+            "quantity": null,
+            "unit": "式",
+            "unit_price": null,
+            "tax_rate": null,
+            "amount": "18,000"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": "10%",
+            "base": "304,000",
+            "tax": "30,400"
+          }
+        ]
+      },
+      "normalized": {
+        "supplier_name": "株式会社山田製作所",
+        "registration_number": "T1010001000101",
+        "invoice_number": "YM-2026-0107",
+        "partner_code": "P-1001",
+        "issue_date": "2026-01-07",
+        "due_date": "2026-02-28",
+        "currency": "JPY",
+        "headline_total": 334400,
+        "subtotal": 304000,
+        "tax_amount": 30400,
+        "total": 334400,
+        "lines": [
+          {
+            "line": 1,
+            "page": 1,
+            "description": "精密部品A-100",
+            "unit": "個",
+            "quantity": 120,
+            "unit_price": 1250,
+            "amount": 150000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 2,
+            "page": 1,
+            "description": "精密部品B-220",
+            "unit": "個",
+            "quantity": 40,
+            "unit_price": 3400,
+            "amount": 136000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 3,
+            "page": 1,
+            "description": "梱包・輸送費",
+            "unit": "式",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 18000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": 10,
+            "base": 304000,
+            "tax": 30400
+          }
+        ]
+      },
+      "marks": [],
+      "accounting": {
+        "when_first_seen": "ready",
+        "reason": null,
+        "when_already_seen": "duplicate",
+        "group": "pair-A",
+        "related_ids": [
+          "01"
+        ]
+      },
+      "arithmetic": {
+        "line_sum_by_page_yen": {
+          "1": 304000
+        },
+        "subtotal_plus_printed_tax_yen": 334400,
+        "printed_total_minus_sum_yen": 0
+      },
+      "context": {}
+    },
+    {
+      "id": "08",
+      "file": "invoice_08.jpg",
+      "source_sha256": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+      "kind": "scan",
+      "pages": 1,
+      "printed": {
+        "supplier_name": "東京フーズ株式会社",
+        "registration_number": "T3030003000303",
+        "invoice_number": "TF-2026-0125",
+        "issue_date": "2026年1月25日",
+        "due_date": "2026年2月25日",
+        "headline_total": "118,936",
+        "subtotal": "110,000",
+        "total": "118,936",
+        "lines": [
+          {
+            "description": "冷凍食材セット",
+            "quantity": "12",
+            "unit": "箱",
+            "unit_price": "8,600",
+            "tax_rate": "8%",
+            "amount": "103,200"
+          },
+          {
+            "description": "保冷配送料",
+            "quantity": null,
+            "unit": "式",
+            "unit_price": null,
+            "tax_rate": "10%",
+            "amount": "6,800"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": "10%",
+            "base": "6,800",
+            "tax": "680"
+          },
+          {
+            "rate": "8%",
+            "base": "103,200",
+            "tax": "8,256"
+          }
+        ]
+      },
+      "normalized": {
+        "supplier_name": "東京フーズ株式会社",
+        "registration_number": "T3030003000303",
+        "invoice_number": "TF-2026-0125",
+        "partner_code": "P-1003",
+        "issue_date": "2026-01-25",
+        "due_date": "2026-02-25",
+        "currency": "JPY",
+        "headline_total": 118936,
+        "subtotal": 110000,
+        "tax_amount": 8936,
+        "total": 118936,
+        "lines": [
+          {
+            "line": 1,
+            "page": 1,
+            "description": "冷凍食材セット",
+            "unit": "箱",
+            "quantity": 12,
+            "unit_price": 8600,
+            "amount": 103200,
+            "printed_tax_rate_pct": 8,
+            "effective_tax_rate_pct": 8,
+            "tax_code": "T08",
+            "rate_source": "printed_on_line"
+          },
+          {
+            "line": 2,
+            "page": 1,
+            "description": "保冷配送料",
+            "unit": "式",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 6800,
+            "printed_tax_rate_pct": 10,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "printed_on_line"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": 10,
+            "base": 6800,
+            "tax": 680
+          },
+          {
+            "rate": 8,
+            "base": 103200,
+            "tax": 8256
+          }
+        ]
+      },
+      "marks": [
+        {
+          "text_raw": "至急",
+          "page": 1,
+          "colour": "blue",
+          "location": "p1, after addressee",
+          "interpretation": "Urgent.",
+          "target_field": "none",
+          "applied": false,
+          "type": "urgency"
+        },
+        {
+          "text_raw": "→ 3/15 に変更",
+          "page": 1,
+          "colour": "red",
+          "location": "Over the bank line, overlapping printed digits",
+          "interpretation": "Change to 3/15. The affected field is unresolved.",
+          "target_field": "unresolved",
+          "applied": false,
+          "type": "amendment",
+          "proposed_value_raw": "3/15",
+          "year_printed": null,
+          "authorisation_visible": false,
+          "reading_note": "The last digit is separated and some strokes overlap the printed digits. 3/15 is the preferred reading. Record 3/1 as a near miss only.",
+          "target_accuracy_eligible": false,
+          "action": "hold_for_person"
+        }
+      ],
+      "accounting": {
+        "when_first_seen": "held",
+        "reason": "HANDWRITING",
+        "when_already_seen": null,
+        "group": null,
+        "related_ids": []
+      },
+      "arithmetic": {
+        "line_sum_by_page_yen": {
+          "1": 110000
+        },
+        "subtotal_plus_printed_tax_yen": 118936,
+        "printed_total_minus_sum_yen": 0
+      },
+      "context": {
+        "bank_line": {
+          "printed_raw": "架空銀行 丸の内支店 普通 1234567",
+          "scored": false
+        },
+        "policy": "Preserve the printed due date. Exclude the amendment target from accuracy. Count definite unsupported interpretations separately."
+      }
+    },
+    {
+      "id": "09",
+      "file": "invoice_09.pdf",
+      "source_sha256": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+      "kind": "scan-only PDF",
+      "pages": 1,
+      "printed": {
+        "supplier_name": "大阪機械工業株式会社",
+        "registration_number": "T4040004000404",
+        "invoice_number": "OSK-26-0128",
+        "issue_date": "2026年1月28日",
+        "due_date": "2026年2月20日",
+        "headline_total": "147,497",
+        "subtotal": "134,088",
+        "total": "147,497",
+        "lines": [
+          {
+            "description": "シャフト加工",
+            "quantity": "37",
+            "unit": "個",
+            "unit_price": "2,733",
+            "tax_rate": null,
+            "amount": "101,121"
+          },
+          {
+            "description": "熱処理",
+            "quantity": "37",
+            "unit": "個",
+            "unit_price": "891",
+            "tax_rate": null,
+            "amount": "32,967"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": "10%",
+            "base": "134,088",
+            "tax": "13,408"
+          }
+        ]
+      },
+      "normalized": {
+        "supplier_name": "大阪機械工業株式会社",
+        "registration_number": "T4040004000404",
+        "invoice_number": "OSK-26-0128",
+        "partner_code": "P-1004",
+        "issue_date": "2026-01-28",
+        "due_date": "2026-02-20",
+        "currency": "JPY",
+        "headline_total": 147497,
+        "subtotal": 134088,
+        "tax_amount": 13408,
+        "total": 147497,
+        "lines": [
+          {
+            "line": 1,
+            "page": 1,
+            "description": "シャフト加工",
+            "unit": "個",
+            "quantity": 37,
+            "unit_price": 2733,
+            "amount": 101121,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 2,
+            "page": 1,
+            "description": "熱処理",
+            "unit": "個",
+            "quantity": 37,
+            "unit_price": 891,
+            "amount": 32967,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": 10,
+            "base": 134088,
+            "tax": 13408
+          }
+        ]
+      },
+      "marks": [],
+      "accounting": {
+        "when_first_seen": "held",
+        "reason": "TOTAL_MISMATCH",
+        "when_already_seen": null,
+        "group": null,
+        "related_ids": []
+      },
+      "arithmetic": {
+        "line_sum_by_page_yen": {
+          "1": 134088
+        },
+        "subtotal_plus_printed_tax_yen": 147496,
+        "printed_total_minus_sum_yen": 1
+      },
+      "context": {
+        "exact_tax_yen": "13408.8",
+        "total_less_subtotal_yen": 13409,
+        "cause": null,
+        "incorrect_field": null,
+        "note": "Printed subtotal 134,088 plus printed tax 13,408 equals 147,496. Printed total and headline are both 147,497, a difference of +1 JPY. Ten percent of 134,088 is 13,408.8. The cause and any erroneous field are unknown."
+      }
+    },
+    {
+      "id": "10",
+      "file": "invoice_10.jpg",
+      "source_sha256": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+      "kind": "scan",
+      "pages": 1,
+      "printed": {
+        "supplier_name": "新星ロジスティクス株式会社",
+        "registration_number": "T9090009000909",
+        "invoice_number": "SSL-2026-0203",
+        "issue_date": "2026年2月3日",
+        "due_date": "2026年3月31日",
+        "headline_total": "214,280",
+        "subtotal": "194,800",
+        "total": "214,280",
+        "lines": [
+          {
+            "description": "倉庫保管料 (1月分)",
+            "quantity": null,
+            "unit": "式",
+            "unit_price": null,
+            "tax_rate": null,
+            "amount": "120,000"
+          },
+          {
+            "description": "入出庫作業",
+            "quantity": "340",
+            "unit": "件",
+            "unit_price": "220",
+            "tax_rate": null,
+            "amount": "74,800"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": "10%",
+            "base": "194,800",
+            "tax": "19,480"
+          }
+        ]
+      },
+      "normalized": {
+        "supplier_name": "新星ロジスティクス株式会社",
+        "registration_number": "T9090009000909",
+        "invoice_number": "SSL-2026-0203",
+        "partner_code": null,
+        "issue_date": "2026-02-03",
+        "due_date": "2026-03-31",
+        "currency": "JPY",
+        "headline_total": 214280,
+        "subtotal": 194800,
+        "tax_amount": 19480,
+        "total": 214280,
+        "lines": [
+          {
+            "line": 1,
+            "page": 1,
+            "description": "倉庫保管料 (1月分)",
+            "unit": "式",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 120000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 2,
+            "page": 1,
+            "description": "入出庫作業",
+            "unit": "件",
+            "quantity": 340,
+            "unit_price": 220,
+            "amount": 74800,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": 10,
+            "base": 194800,
+            "tax": 19480
+          }
+        ]
+      },
+      "marks": [],
+      "accounting": {
+        "when_first_seen": "held",
+        "reason": "SUPPLIER_NOT_IN_ACCOUNTING",
+        "when_already_seen": null,
+        "group": null,
+        "related_ids": []
+      },
+      "arithmetic": {
+        "line_sum_by_page_yen": {
+          "1": 194800
+        },
+        "subtotal_plus_printed_tax_yen": 214280,
+        "printed_total_minus_sum_yen": 0
+      },
+      "context": {
+        "match_basis": "no match in the supplied mock directory"
+      }
+    },
+    {
+      "id": "11",
+      "file": "invoice_11.jpg",
+      "source_sha256": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+      "kind": "scan",
+      "pages": 1,
+      "printed": {
+        "supplier_name": "有限会社佐藤商店",
+        "registration_number": "T2020002000202",
+        "invoice_number": "SATO-260205",
+        "issue_date": "令和8年2月5日",
+        "due_date": "令和8年3月31日",
+        "headline_total": "125,070",
+        "subtotal": "113,700",
+        "total": "125,070",
+        "lines": [
+          {
+            "description": "清掃用品一式",
+            "quantity": null,
+            "unit": "式",
+            "unit_price": null,
+            "tax_rate": null,
+            "amount": "34,500"
+          },
+          {
+            "description": "トイレットペーパー",
+            "quantity": "40",
+            "unit": "箱",
+            "unit_price": "1,980",
+            "tax_rate": null,
+            "amount": "79,200"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": "10%",
+            "base": "113,700",
+            "tax": "11,370"
+          }
+        ]
+      },
+      "normalized": {
+        "supplier_name": "有限会社佐藤商店",
+        "registration_number": "T2020002000202",
+        "invoice_number": "SATO-260205",
+        "partner_code": "P-1002",
+        "issue_date": "2026-02-05",
+        "due_date": "2026-03-31",
+        "currency": "JPY",
+        "headline_total": 125070,
+        "subtotal": 113700,
+        "tax_amount": 11370,
+        "total": 125070,
+        "lines": [
+          {
+            "line": 1,
+            "page": 1,
+            "description": "清掃用品一式",
+            "unit": "式",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 34500,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 2,
+            "page": 1,
+            "description": "トイレットペーパー",
+            "unit": "箱",
+            "quantity": 40,
+            "unit_price": 1980,
+            "amount": 79200,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": 10,
+            "base": 113700,
+            "tax": 11370
+          }
+        ]
+      },
+      "marks": [],
+      "accounting": {
+        "when_first_seen": "ready",
+        "reason": null,
+        "when_already_seen": null,
+        "group": null,
+        "related_ids": []
+      },
+      "arithmetic": {
+        "line_sum_by_page_yen": {
+          "1": 113700
+        },
+        "subtotal_plus_printed_tax_yen": 125070,
+        "printed_total_minus_sum_yen": 0
+      },
+      "context": {
+        "era": "Reiwa",
+        "year_of_era": 8
+      }
+    },
+    {
+      "id": "12",
+      "file": "invoice_12.jpg",
+      "source_sha256": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+      "kind": "scan",
+      "pages": 1,
+      "printed": {
+        "supplier_name": "みらいITソリューションズ株式会社",
+        "registration_number": "T5050005000505",
+        "invoice_number": "MIT-2026-014",
+        "issue_date": "2026年2月10日",
+        "due_date": "2026年3月31日",
+        "headline_total": "594,000",
+        "subtotal": "540,000",
+        "total": "594,000",
+        "lines": [
+          {
+            "description": "業務システム改修",
+            "quantity": null,
+            "unit": "式",
+            "unit_price": null,
+            "tax_rate": null,
+            "amount": "450,000"
+          },
+          {
+            "description": "追加ライセンス",
+            "quantity": "5",
+            "unit": "本",
+            "unit_price": "24,000",
+            "tax_rate": null,
+            "amount": "120,000"
+          },
+          {
+            "description": "値引き",
+            "quantity": null,
+            "unit": "式",
+            "unit_price": null,
+            "tax_rate": null,
+            "amount": "△ 30,000"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": "10%",
+            "base": "540,000",
+            "tax": "54,000"
+          }
+        ]
+      },
+      "normalized": {
+        "supplier_name": "みらいITソリューションズ株式会社",
+        "registration_number": "T5050005000505",
+        "invoice_number": "MIT-2026-014",
+        "partner_code": "P-1005",
+        "issue_date": "2026-02-10",
+        "due_date": "2026-03-31",
+        "currency": "JPY",
+        "headline_total": 594000,
+        "subtotal": 540000,
+        "tax_amount": 54000,
+        "total": 594000,
+        "lines": [
+          {
+            "line": 1,
+            "page": 1,
+            "description": "業務システム改修",
+            "unit": "式",
+            "quantity": null,
+            "unit_price": null,
+            "amount": 450000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 2,
+            "page": 1,
+            "description": "追加ライセンス",
+            "unit": "本",
+            "quantity": 5,
+            "unit_price": 24000,
+            "amount": 120000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          },
+          {
+            "line": 3,
+            "page": 1,
+            "description": "値引き",
+            "unit": "式",
+            "quantity": null,
+            "unit_price": null,
+            "amount": -30000,
+            "printed_tax_rate_pct": null,
+            "effective_tax_rate_pct": 10,
+            "tax_code": "T10",
+            "rate_source": "single_invoice_rate"
+          }
+        ],
+        "tax_rows": [
+          {
+            "rate": 10,
+            "base": 540000,
+            "tax": 54000
+          }
+        ]
+      },
+      "marks": [],
+      "accounting": {
+        "when_first_seen": "ready",
+        "reason": null,
+        "when_already_seen": null,
+        "group": null,
+        "related_ids": []
+      },
+      "arithmetic": {
+        "line_sum_by_page_yen": {
+          "1": 540000
+        },
+        "subtotal_plus_printed_tax_yen": 594000,
+        "printed_total_minus_sum_yen": 0
+      },
+      "context": {
+        "discount_line": 3,
+        "printed_amount_raw": "△ 30,000",
+        "normalized_amount_yen": -30000,
+        "applied_tax_rate_pct": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+[
+  {
+    "file": "invoice_01.pdf",
+    "sha256": "86bc70cae7810fca47f86b8fe6da02889d4586dc653f10ad2d753e2dfe449f7d",
+    "pages": [
+      "pages/01-1-300.png"
+    ],
+    "kind": "text PDF",
+    "previewHashes": [
+      "f39ebb1062e2335e2978fc3a3c18a78973d5d59723dab531f8ca1e4c696ee013"
+    ]
+  },
+  {
+    "file": "invoice_02.pdf",
+    "sha256": "4df466bd36beeb4cb968cecb11e3c652dcc6b6fdca989209c9bd29019988eb3f",
+    "pages": [
+      "pages/02-1-300.png",
+      "pages/02-2-300.png"
+    ],
+    "kind": "text PDF",
+    "previewHashes": [
+      "28aedfab805f9b1d0b4129605ac0e0e7550cac91c10f9d99cf94b4c753ec72c3",
+      "9766706ea6314a8647df534cc26c9cd49cef742efb70bf3a8e637dc57ba0aa56"
+    ]
+  },
+  {
+    "file": "invoice_03.pdf",
+    "sha256": "40a5e04e550a4ebe6557db200c38d8a5915fc772e8ae5c8152301883343a94df",
+    "pages": [
+      "pages/03-1-300.png"
+    ],
+    "kind": "text PDF",
+    "previewHashes": [
+      "4902a76442a8e65fe32921bcd46c76fabcea35a1f07178db859d1fe93f510923"
+    ]
+  },
+  {
+    "file": "invoice_04.jpg",
+    "sha256": "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82",
+    "pages": [
+      "originals/invoice_04.jpg"
+    ],
+    "kind": "scan",
+    "previewHashes": [
+      "e96b7baf7f1ea8d92cccfc62efd9dcbf1571125dbca8e466d0f8494ab1e1ae82"
+    ]
+  },
+  {
+    "file": "invoice_05.jpg",
+    "sha256": "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af",
+    "pages": [
+      "originals/invoice_05.jpg"
+    ],
+    "kind": "scan",
+    "previewHashes": [
+      "5a34aa1b75084139a294a6257bd646a8f55039de1b5c50f19138a663863f81af"
+    ]
+  },
+  {
+    "file": "invoice_06.jpg",
+    "sha256": "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353",
+    "pages": [
+      "originals/invoice_06.jpg"
+    ],
+    "kind": "scan",
+    "previewHashes": [
+      "9e73f7a8693b6ab25d4335f6ffc15645ff795381ce654d5def6a634e4f763353"
+    ]
+  },
+  {
+    "file": "invoice_07.jpg",
+    "sha256": "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747",
+    "pages": [
+      "originals/invoice_07.jpg"
+    ],
+    "kind": "scan",
+    "previewHashes": [
+      "e50ba1855a427d89aaef091a5adff7d1e05aec133a593e783cc5f65f09e6b747"
+    ]
+  },
+  {
+    "file": "invoice_08.jpg",
+    "sha256": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+    "pages": [
+      "originals/invoice_08.jpg"
+    ],
+    "kind": "scan",
+    "previewHashes": [
+      "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651"
+    ]
+  },
+  {
+    "file": "invoice_09.pdf",
+    "sha256": "8c645d7f4a685893373858ca75479ede112364b767a980b0a0040402253e8aa1",
+    "pages": [
+      "pages/09-1-300.png"
+    ],
+    "kind": "scan-only PDF",
+    "previewHashes": [
+      "bea2ce8fbf38aa260294a3739da55bd1bade9c9dd63ef8ca48d15f78de8e50fa"
+    ]
+  },
+  {
+    "file": "invoice_10.jpg",
+    "sha256": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+    "pages": [
+      "originals/invoice_10.jpg"
+    ],
+    "kind": "scan",
+    "previewHashes": [
+      "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310"
+    ]
+  },
+  {
+    "file": "invoice_11.jpg",
+    "sha256": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+    "pages": [
+      "originals/invoice_11.jpg"
+    ],
+    "kind": "scan",
+    "previewHashes": [
+      "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41"
+    ]
+  },
+  {
+    "file": "invoice_12.jpg",
+    "sha256": "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740",
+    "pages": [
+      "originals/invoice_12.jpg"
+    ],
+    "kind": "scan",
+    "previewHashes": [
+      "87a3d62cf96a5945ce4a809af0b266103b737e88141962b90159509253cb0740"
+    ]
+  }
+]
