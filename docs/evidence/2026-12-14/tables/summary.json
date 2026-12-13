@@ -1,0 +1,143 @@
+{
+  "both": {
+    "comparisons": 612,
+    "previous": {
+      "duplicate": 32,
+      "failed": 22,
+      "held": 274,
+      "ready": 284
+    },
+    "current": {
+      "duplicate": 32,
+      "failed": 22,
+      "held": 278,
+      "ready": 280
+    },
+    "previous_versus_experiment": 9,
+    "previous_unsafe_by_reader": {
+      "gemini-3.8-flash": 6,
+      "gpt-6-luna": 0,
+      "gpt-6.1-terra": 0,
+      "gpt-6.2-sol": 0,
+      "gpt-6.3-astra": 0,
+      "qwen3-vl:4b": 4,
+      "yomitoku-0.16.3": 0
+    },
+    "current_unsafe_by_reader": {
+      "gemini-3.8-flash": 2,
+      "gpt-6-luna": 0,
+      "gpt-6.1-terra": 0,
+      "gpt-6.2-sol": 0,
+      "gpt-6.3-astra": 0,
+      "qwen3-vl:4b": 4,
+      "yomitoku-0.16.3": 0
+    },
+    "luna_originals": 24,
+    "previous_luna_matches": 24,
+    "current_luna_matches": 24,
+    "duplicate_link_changes": 0,
+    "status_changes": 4,
+    "previous_saved_mismatches": 1,
+    "current_saved_mismatches": 0,
+    "issues_changed": 24,
+    "payload_changes": 0,
+    "previous_unsafe": 10,
+    "current_unsafe": 6,
+    "new_unsafe": 0,
+    "versus_experiment": 13
+  },
+  "01_first": {
+    "comparisons": 306,
+    "previous": {
+      "duplicate": 16,
+      "failed": 11,
+      "held": 137,
+      "ready": 142
+    },
+    "current": {
+      "duplicate": 16,
+      "failed": 11,
+      "held": 139,
+      "ready": 140
+    },
+    "previous_versus_experiment": 4,
+    "previous_unsafe_by_reader": {
+      "gemini-3.8-flash": 2,
+      "gpt-6-luna": 0,
+      "gpt-6.1-terra": 0,
+      "gpt-6.2-sol": 0,
+      "gpt-6.3-astra": 0,
+      "qwen3-vl:4b": 2,
+      "yomitoku-0.16.3": 0
+    },
+    "current_unsafe_by_reader": {
+      "gemini-3.8-flash": 0,
+      "gpt-6-luna": 0,
+      "gpt-6.1-terra": 0,
+      "gpt-6.2-sol": 0,
+      "gpt-6.3-astra": 0,
+      "qwen3-vl:4b": 2,
+      "yomitoku-0.16.3": 0
+    },
+    "luna_originals": 12,
+    "previous_luna_matches": 12,
+    "current_luna_matches": 12,
+    "duplicate_link_changes": 0,
+    "status_changes": 2,
+    "previous_saved_mismatches": 0,
+    "current_saved_mismatches": 0,
+    "issues_changed": 12,
+    "payload_changes": 0,
+    "previous_unsafe": 4,
+    "current_unsafe": 2,
+    "new_unsafe": 0,
+    "versus_experiment": 6
+  },
+  "07_first": {
+    "comparisons": 306,
+    "previous": {
+      "duplicate": 16,
+      "failed": 11,
+      "held": 137,
+      "ready": 142
+    },
+    "current": {
+      "duplicate": 16,
+      "failed": 11,
+      "held": 139,
+      "ready": 140
+    },
+    "previous_versus_experiment": 5,
+    "previous_unsafe_by_reader": {
+      "gemini-3.8-flash": 4,
+      "gpt-6-luna": 0,
+      "gpt-6.1-terra": 0,
+      "gpt-6.2-sol": 0,
+      "gpt-6.3-astra": 0,
+      "qwen3-vl:4b": 2,
+      "yomitoku-0.16.3": 0
+    },
+    "current_unsafe_by_reader": {
+      "gemini-3.8-flash": 2,
+      "gpt-6-luna": 0,
+      "gpt-6.1-terra": 0,
+      "gpt-6.2-sol": 0,
+      "gpt-6.3-astra": 0,
+      "qwen3-vl:4b": 2,
+      "yomitoku-0.16.3": 0
+    },
+    "luna_originals": 12,
+    "previous_luna_matches": 12,
+    "current_luna_matches": 12,
+    "duplicate_link_changes": 0,
+    "status_changes": 2,
+    "previous_saved_mismatches": 1,
+    "current_saved_mismatches": 0,
+    "issues_changed": 12,
+    "payload_changes": 0,
+    "previous_unsafe": 6,
+    "current_unsafe": 4,
+    "new_unsafe": 0,
+    "versus_experiment": 7
+  }
+}

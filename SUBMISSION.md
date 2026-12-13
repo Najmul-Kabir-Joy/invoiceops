@@ -67,7 +67,7 @@ The reader transcribes and flags uncertainty. Code checks supplier, dates, lines
 | Qwen3-VL 4B | 343 | 347 | 262 | 216.84 s | Local |
 | YomiToku | 302 | 325 | 276 | 4.48 s | Local |
 
-**[Offline replay](docs/evidence/2026-12-13/Delivery.md).** The delivered checks preserved Luna’s original-file decisions without running extraction, rereading or registration. I asked whether a second reader improved reliability. These comparisons reuse first-pass image readings and estimate sequential request times. “Unsafe ready” counts incorrect proposals, including files that should have been held or marked duplicate.
+**[December 14 replay](docs/evidence/2026-12-14/README.md).** The checks at `1f74867` preserved Luna’s original-file decisions. The strategies below reuse first-pass images and estimate sequential request times. “Unsafe ready” counts incorrect proposals, including missed holds and duplicates. The replay made no model calls or registrations.
 
 | Strategy | Extra reads | Ready | Unsafe ready | Median | USD / 12 |
 |---|---:|---:|---:|---:|---:|
@@ -78,13 +78,13 @@ The reader transcribes and flags uncertainty. Code checks supplier, dates, lines
 
 I’d keep one reader. Both policies increased estimated wait time without changing decisions. Selective verification skipped 02, which Luna held after misreading the supplier identifier. Neither policy could release a hold. Luna had no unsafe proposals here, so Terra’s ability to catch one remains untested.
 
-Qwen’s trials stopped early. Four first reads failed and one incorrect description passed checks. Gemini Flash returned seven readings and three service errors, too few results to rank it. Its two successful native PDF readings omitted 30 units. Both passed with 29 wrong units after defaults.
+Qwen stopped early with four first-pass failures and one incorrect description that passed checks. Gemini Flash returned seven readings and three errors. Its two native PDF successes omitted 30 units. Defaults left 29 wrong. Both passed on `caecf94` and now require review. Across 306 readings in two orders, these four changes reduced unsafe proposals from ten to six. No payload changed.
 
 **A case where the AI got it wrong**
 
 On 08, Luna suggested a bank account change and missed 至急 (urgent). The red note appears to say “change to 3/15.” Its target is unclear. Keep the printed date and ask accounting before changing anything.
 
-[Full comparison](docs/evidence/2026-12-13/Findings.md) · [Dashboard (open locally in a browser)](docs/evidence/2026-12-13/Results.html) · [Reproduce offline](docs/evidence/2026-12-13/Methods.md)
+[Live comparison](docs/evidence/2026-12-13/Findings.md) · [Replay dashboard](docs/evidence/2026-12-14/Results.html) · [Reproduce both versions](docs/evidence/2026-12-14/README.md#reproduce-from-this-delivery)
 
 ## 6. Integrating with the accounting system
 

@@ -13,15 +13,18 @@ and `test/remediation.test.ts` check what reached the ledger after edits, compet
 
 ## Experimental evidence
 
-[Submission](SUBMISSION.md) · [Study report](docs/evidence/2026-12-13/Findings.md) · [Dashboard (open locally)](docs/evidence/2026-12-13/Results.html) · [Delivery replay](docs/evidence/2026-12-13/Delivery.md) · [Reference review](docs/evidence/2026-12-13/study/Reference-review.md)
+[Submission](SUBMISSION.md) · [Current comparison](docs/evidence/2026-12-14/README.md) · [Replay dashboard (open locally)](docs/evidence/2026-12-14/Results.html) · [Live study](docs/evidence/2026-12-13/Findings.md) · [Reference review](docs/evidence/2026-12-13/study/Reference-review.md)
 
 **Live study, December 13.** On an earlier build, GPT-6 Luna read all 12 original files with one conditional reread.
 Seven were ready, four held and one a duplicate. The files represent 11 distinct invoices.
 AI agents prepared and reviewed the reference. No person verified it. The study made no accounting posts.
 Gemini and Qwen trials were incomplete.
 
-**Offline replay.** The delivered checks reproduced Luna's original-file decisions using saved first readings.
-The replay did not run extraction, conditional rereads or registration. On the first matched image pass,
+**Offline replay, December 14.** Compared with `caecf94`, the checks at `1f74867` held two more
+Gemini PDF readings for missing units in both intake orders. Of 612 paired decisions, 608 stayed
+the same. Unsafe ready proposals fell from ten to six. No payload changed. These are repeated
+comparisons on the same 12 files. The replay used saved first readings without new model calls,
+conditional rereads or registration. Luna kept all 12 original-file decisions. On the first matched image pass,
 Luna alone made six files ready, with no incorrect proposals among them. Adding Terra to all 12 files
 or to seven selected files changed no decisions. A second reader could only block readiness.
 
@@ -38,19 +41,26 @@ The December 13 study supersedes the [December 11 Luna and Sol comparison](docs/
 for model selection. The earlier runs included mock registrations and used a different 460-field measure.
 Use the [December 13 reference review](docs/evidence/2026-12-13/study/Reference-review.md) for the unresolved amendment on 08.
 
-**Check without provider access.** After installing dependencies with `npm ci`, run the following command from the project root to reproduce the original tables and the delivery decisions. It cannot send invoices, access provider credentials or write to the running app.
+**Reproduce both versions.** From the extracted project root, install the locked dependencies once.
+The Python step runs offline, verifies both source inventories and reproduces the study and both
+delivery replays. No Git history, credentials or running app are needed.
 
 ```sh
-python3 -B docs/evidence/2026-12-13/reproduction/regenerate.py
+npm ci
+python3 -B docs/evidence/2026-12-14/reproduction/regenerate.py
 ```
 
-See [reproduction details](docs/evidence/2026-12-13/Methods.md), [cost and token totals](docs/evidence/2026-12-13/tables/coverage.csv), [monthly estimates](docs/evidence/2026-12-13/tables/monthly-from-live.csv) and the [review workload](docs/evidence/2026-12-13/tables/review-burden.csv).
+The [archived instructions](docs/evidence/2026-12-13/Methods.md) apply only to the
+[matching December 13 source](docs/evidence/2026-12-14/README.md#reproduce-the-historical-delivery). Seven files
+changed afterwards. Running that older script directly on this version will correctly fail its integrity check.
+
+See the [historical dashboard](docs/evidence/2026-12-13/Results.html), [cost and token totals](docs/evidence/2026-12-13/tables/coverage.csv), [monthly estimates](docs/evidence/2026-12-13/tables/monthly-from-live.csv) and [review workload](docs/evidence/2026-12-13/tables/review-burden.csv).
 
 ## Prerequisites
 
 - **Node.js 22.18 or newer** (tested on 24.13). The app runs TypeScript directly with Node's
   built-in type stripping and uses Node's built-in SQLite; nothing is compiled.
-- **Python 3.9 or newer**, only to run the bundled accounting API (`accounting_api.py`).
+- **Python 3.9 or newer** for the bundled accounting API (`accounting_api.py`) and evidence replay.
 - An **OpenAI API key** for reading invoices. Without one the app starts and works, but a valid
   uploaded file ends as "failed: model key not configured".
 
