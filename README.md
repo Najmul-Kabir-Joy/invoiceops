@@ -5,19 +5,38 @@ review them beside the original, and registers them in the accounting system thr
 In the review UI, a person confirms each selection. The separate evidence tool can post a
 pre-authorized batch with `--register`. The app never adjusts amounts to make them balance.
 
-**Quick evaluation.** From the extracted ZIP run `npm start`. Open <http://localhost:3100>.
-See [screenshots](docs/demo/README.md) for a historical live example. For a repeatable check
+**Quick evaluation.** Run `npm start` from the repository root or the extracted ZIP. Open <http://localhost:3100>.
+The [demo](docs/demo/README.md) shows the current confirmation screen with fixed readings and an earlier live run. For a repeatable check
 without model charges, run `npm test` after installation. It exercises the real bundled
 accounting API with fixed readings. The tests in `test/approval.test.ts` and `test/remediation.test.ts` check what
 reached the ledger after edits, competing confirmations and corrected reissues.
 
 ## Experimental evidence
 
-[Submission](SUBMISSION.md) · [Full comparison](docs/evidence/2026-12-13/Findings.md) · [Offline dashboard](docs/evidence/2026-12-13/Results.html) · [Delivery replay](docs/evidence/2026-12-13/Delivery.md) · [Reference review](docs/evidence/2026-12-13/study/Reference-review.md)
+[Submission](SUBMISSION.md) · [Study report](docs/evidence/2026-12-13/Findings.md) · [Dashboard (open locally)](docs/evidence/2026-12-13/Results.html) · [Delivery replay](docs/evidence/2026-12-13/Delivery.md) · [Reference review](docs/evidence/2026-12-13/study/Reference-review.md)
 
-The supplied build still defaults to GPT-6 Luna. The original-file control gave seven ready, four held and one duplicate. For a supervised production pilot I would test a single Terra reader first. On matched images Terra and Sol both matched 462 normalized cells and 354 critical cells. Sol preserved four more literal strings. Terra cost about half as much. Mandatory review remains essential. No measured reduction in unsafe readiness justified a second GPT reader on every file.
+**Live study, December 13.** On an earlier build, GPT-6 Luna read all 12 original files with one conditional reread.
+Seven were ready, four held and one a duplicate. The files represent 11 distinct invoices.
+AI agents prepared and reviewed the reference. No person verified it. The study made no accounting posts.
+Gemini and Qwen trials were incomplete.
 
-The dashboard opens locally after extraction. It separates measured reads, earlier decisions, the delivery replay and projected fees. The live comparison used an earlier build and a reference independently cross-model-reviewed without human verification. Its 462 printed cells differ from the historical 460-field measure. No new invoices were posted during comparison. Gemini and Qwen have incomplete trials.
+**Offline replay.** The delivered checks reproduced Luna's original-file decisions using saved first readings.
+The replay did not run extraction, conditional rereads or registration. On the first matched image pass,
+Luna alone made six files ready, with no incorrect proposals among them. Adding Terra to all 12 files
+or to seven selected files changed no decisions. A second reader could only block readiness.
+
+**Pilot decision.** Keep Luna and review each original. Test Terra next on unseen originals.
+On matched images Terra and Sol agreed with all 462 normalized reference cells across three passes.
+Sol preserved four more literal strings per pass and one more note detail across the three passes.
+At the observed mix, Sol's first-pass fees project to about $6.15 more per 1,000 invoices than Terra's.
+Reviewer time and corrections remain unmeasured.
+
+**Historical material.** The [December 11 scope](docs/phase-1-scope.md) and [build record](docs/build-record.md)
+preserve the original plan and decisions as they evolved. The [current workflow](#using-it) and
+[implementation notes](docs/architecture.md#review-consistency-and-recovery-2026-12-13) describe the delivered behavior.
+The December 13 study supersedes the [December 11 Luna and Sol comparison](docs/evidence/model-comparison.md)
+for model selection. The earlier runs included mock registrations and used a different 460-field measure.
+Use the [December 13 reference review](docs/evidence/2026-12-13/study/Reference-review.md) for the unresolved amendment on 08.
 
 **Check without provider access.** After installing dependencies with `npm ci`, run the following command from the project root to reproduce the original tables and the delivery decisions. It cannot send invoices, access provider credentials or write to the running app.
 
@@ -70,7 +89,7 @@ already running is left alone.
 | Variable | Default | Meaning |
 |---|---|---|
 | `OPENAI_API_KEY` | (none) | Model key. |
-| `OPENAI_MODEL` | `gpt-6-luna` | Model used to read invoices: one that accepts PDF and image input and structured outputs. See the [earlier Luna and Sol results](docs/evidence/model-comparison.md) and the [seven-reader comparison](docs/evidence/2026-12-13/Findings.md). |
+| `OPENAI_MODEL` | `gpt-6-luna` | Choose a model that accepts PDF and image input and structured outputs. See the [December 13 comparison](docs/evidence/2026-12-13/Findings.md). |
 | `OPENAI_REASONING_EFFORT` | `medium` | Sent to the model as `reasoning.effort` (for example `low`, `medium`, `high`). Leave it empty or set `none` to leave the setting out, which a model without reasoning needs: set this when you switch `OPENAI_MODEL` to such a model, or it rejects every request. |
 | `ACCOUNTING_API_URL` | `http://localhost:8080` | Accounting API address (from the brief). |
 | `ACCOUNTING_API_KEY` | `demo-key-1234` | Accounting API key (from the brief). |
@@ -295,7 +314,7 @@ This is a working demonstration for one person on one computer. Before live use 
 - The model is asked to flag text addressed to an AI. A reported unclear field holds the invoice. Detection can fail. Threats, tests and remaining risks:
   `docs/security.md`.
 
-**Delivery.** Use the reviewed source ZIP. To reproduce it, include only the intended
+**Delivery.** Share the reviewed Git revision or a source ZIP of that revision. For a ZIP, include only the intended
 source, samples, documents, demo, tests, lockfile and hidden project files including
 `.env.example`, `.gitignore` and `.agents/skills/`. Exclude local settings, `.env`, data,
 version-control metadata and installed dependencies. A Git archive includes only committed

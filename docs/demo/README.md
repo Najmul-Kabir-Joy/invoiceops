@@ -19,7 +19,11 @@ skipped the request and returned the latest version for comparison. The Python m
 had zero records. The operator should correct the number against the original before making
 a fresh decision. The reading here was a test fixture.
 
-## Earlier live demonstration · screenshots 01–10
+## Historical live demonstration · December 11 · screenshots 01–10
+
+These images show an earlier build. Screenshot 06 predates the issue and due dates in
+[the current confirmation](12-confirmation-dates-stub.png). The separate
+[December 13 study](../evidence/2026-12-13/Findings.md) made no registrations.
 
 Taken on 2026-12-11 from a real run: the 12 sample invoices read by OpenAI's `gpt-6-luna`
 (13 model calls: 12 readings and one second look), checked by the app, and registered in the
@@ -31,18 +35,18 @@ the screens shown.
 
 | # | File | What it shows |
 |---|---|---|
-| 1 | `01-list-after-processing.png` | The list after reading: 7 ready, 4 held, 1 duplicate, with the reason for each. |
-| 2 | `02-review-02-ready-26-lines.png` | Invoice 02 (a two-page text PDF with 26 lines) ready, the original in the browser's PDF viewer beside the extracted fields. |
-| 3 | `03-review-08-handwriting.png` | Invoice 08 held for handwriting. The whole page is visible, including the red note beside the due date. The hold shows the model's reading as a guess and tells the reviewer to read the note on the document. |
-| 4 | `04-review-09-printed-vs-calculated.png` | Invoice 09 held: printed subtotal + printed tax = 147,496 against the printed total 147,497, shown as printed against calculated. |
-| 5 | `05-review-10-supplier-not-in-accounting.png` | Invoice 10 held: the supplier is not in the accounting system's partner master. |
-| 6 | `06-confirmation-step.png` | The in-page confirmation listing the 7 selected invoices (supplier, number, total) with Confirm and Cancel. Nothing is sent before Confirm. |
-| 7 | `07-list-after-registration.png` | The list after confirming: 7 registered with accounting IDs ACC-0001 to ACC-0007; the held invoices and the duplicate untouched. |
-| 8 | `08-duplicate-07.png` | Invoice 07, a scan of invoice 01, marked duplicate of document #1 and never sent. |
-| 9 | `09-accounting-api-list.png` | The accounting API's own list: the `curl` command and the API's reply, unchanged, shown on a plain local page (the browser cannot send the API's key header). The first three records fit on screen; the reply holds all 7. |
-| 10 | `10-review-pdf-marks.png` | Taken later on 2026-12-11, from one more real run on `gpt-6-luna` (1 call): `test-inputs/annotated-01.pdf`, invoice 01 with a typed comment, a drawing and a sticky note added in a viewer, held for the marks and listed near the top of the review screen, including the sticky note's hidden text 至急. The browser's PDF viewer shows the comment, the stroke and the note icon. |
+| 1 | [01-list-after-processing.png](01-list-after-processing.png) | The list after reading: 7 ready, 4 held, 1 duplicate, with the reason for each. |
+| 2 | [02-review-02-ready-26-lines.png](02-review-02-ready-26-lines.png) | Invoice 02 (a two-page text PDF with 26 lines) ready, the original in the browser's PDF viewer beside the extracted fields. |
+| 3 | [03-review-08-handwriting.png](03-review-08-handwriting.png) | Invoice 08 held for handwriting. The whole page is visible, including the red note beside the due date. The hold shows the model's reading as a guess and tells the reviewer to read the note on the document. |
+| 4 | [04-review-09-printed-vs-calculated.png](04-review-09-printed-vs-calculated.png) | Invoice 09 held: printed subtotal + printed tax = 147,496 against the printed total 147,497, shown as printed against calculated. |
+| 5 | [05-review-10-supplier-not-in-accounting.png](05-review-10-supplier-not-in-accounting.png) | Invoice 10 held: the supplier is not in the accounting system's partner master. |
+| 6 | [06-confirmation-step.png](06-confirmation-step.png) | The in-page confirmation listing the 7 selected invoices (supplier, number, total) with Confirm and Cancel. Nothing is sent before Confirm. |
+| 7 | [07-list-after-registration.png](07-list-after-registration.png) | The list after confirming: 7 registered with accounting IDs ACC-0001 to ACC-0007; the held invoices and the duplicate untouched. |
+| 8 | [08-duplicate-07.png](08-duplicate-07.png) | Invoice 07, a scan of invoice 01, marked duplicate of document #1 and never sent. |
+| 9 | [09-accounting-api-list.png](09-accounting-api-list.png) | The accounting API's own list: the `curl` command and the API's reply, unchanged, shown on a plain local page (the browser cannot send the API's key header). The first three records fit on screen; the reply holds all 7. |
+| 10 | [10-review-pdf-marks.png](10-review-pdf-marks.png) | Taken later on 2026-12-11, from one more real run on `gpt-6-luna` (1 call): `test-inputs/annotated-01.pdf`, invoice 01 with a typed comment, a drawing and a sticky note added in a viewer, held for the marks and listed near the top of the review screen, including the sticky note's hidden text 至急. The browser's PDF viewer shows the comment, the stroke and the note icon. |
 
-## Differences from the first real run (the evidence run)
+## Historical differences between the two December 11 Luna runs
 
 The outcomes per invoice are the same as in the evidence run. Two readings differed:
 
