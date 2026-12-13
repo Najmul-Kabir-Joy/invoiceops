@@ -1,0 +1,4 @@
+# Preserve the supplied brief, API and samples byte for byte on every checkout.
+/TAKE_HOME.md -text
+/accounting_api.py -text
+/invoices/** binary

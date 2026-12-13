@@ -1,0 +1,55 @@
+# Secrets and local machine settings
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets/
+.aws/
+.ssh/
+
+# Uploaded invoices, local databases and runtime output
+data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+logs/
+*.log
+*.log.*
+*.pid
+
+# Dependencies, caches and generated output
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+coverage/
+.nyc_output/
+dist/
+build/
+*.tsbuildinfo
+*.zip
+*.bundle
+*.tar.gz
+*.tmp
+
+# Editor and operating system files
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+.claude/
+.codex/
