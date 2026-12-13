@@ -1,14 +1,20 @@
 # Demo screenshots
 
-## Current confirmation · 2026-12-13 · test stub
+## Current demo · 2026-12-14 · test stub
+
+Chrome uploaded the 12 supplied files using fixed readings. The test deliberately omitted the
+8% tax row on invoice 03, then restored it in the review form with a reason. Seven invoices
+were ready, four were held and one was a duplicate.
+
+**Connections** shows the reader and the local accounting API. The **TEST STUB** label stays
+visible when the dropdown closes.
+
+![The invoice list with Connections open, showing fixed readings and a connected accounting API](13-connections-stub.png)
+
+The confirmation lists both dates for each of the seven selected invoices. The mock ledger
+was empty at this point. Confirming registered seven invoices with 43 lines totaling ¥3,278,815.
 
 ![Seven selected invoices with issue and due dates before any posting](12-confirmation-dates-stub.png)
-
-Chrome uploaded the 12 supplied files to a fresh test instance with fixed readings. The test
-deliberately omitted one printed tax group on 03, then restored it in the review form with a
-reason. Seven rows were ready, four held and one duplicate. At this point the ledger was empty.
-Confirming produced seven mock records for 43 lines totaling ¥3,278,815. The dates shown here
-were added after the earlier live demonstration in screenshot 06.
 
 ## Earlier revision check · 2026-12-13 · test stub
 
