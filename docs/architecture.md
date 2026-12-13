@@ -102,6 +102,13 @@ case to `test/security.test.ts`.
 
 ## Screens
 
+The header in `public/index.html` keeps its Connections button and dropdown outside the list and
+review renders. In `public/app.js`, `showSetup` reads `/api/status` on navigation. It keeps replay,
+test and problem notices visible and puts the full model label and accounting URL in the dropdown.
+Escape returns focus to the button. Clicking or focusing elsewhere dismisses the dropdown.
+The [navbar verifier](evidence/2026-12-14-navbar/README.md) checks the screen files separately
+from the historical replay's pinned copies.
+
 Escape every value with `esc()` in `public/app.js`. No inline scripts, styles or event handlers
 (the CSP in `src/app.ts` blocks them). No native `alert`, `confirm` or `prompt`: use the in-page
 confirmation. A render that awaits the server takes a ticket (`startRender`) and draws only if it

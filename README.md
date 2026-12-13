@@ -42,15 +42,17 @@ for model selection. The earlier runs included mock registrations and used a dif
 Use the [December 13 reference review](docs/evidence/2026-12-13/study/Reference-review.md) for the unresolved amendment on 08.
 
 **Reproduce both versions.** From the extracted project root, install the locked dependencies once.
-The Python step runs offline, verifies both source inventories and reproduces the study and both
-delivery replays. No Git history, credentials or running app are needed.
+The [navbar delivery verifier](docs/evidence/2026-12-14-navbar/README.md) checks all 30 source files,
+then restores the three original screen files in a temporary folder for the published replay.
+The Python step runs offline without Git history, credentials or a running app.
 
 ```sh
 npm ci
-python3 -B docs/evidence/2026-12-14/reproduction/regenerate.py
+python3 -B docs/evidence/2026-12-14-navbar/regenerate.py
 ```
 
-The [archived instructions](docs/evidence/2026-12-13/Methods.md) apply only to the
+The [December 14 instructions](docs/evidence/2026-12-14/README.md) require the original screens at
+`1f74867`. The [December 13 instructions](docs/evidence/2026-12-13/Methods.md) apply only to the
 [matching December 13 source](docs/evidence/2026-12-14/README.md#reproduce-the-historical-delivery). Seven files
 changed afterwards. Running that older script directly on this version will correctly fail its integrity check.
 
@@ -128,6 +130,10 @@ read again ("Read again" on its page). The daily ceiling counts the call once, r
 `.env` is git-ignored. Never commit a key.
 
 ## Using it
+
+Open **Connections** in the header to see the model, accounting API address and connection status.
+Press Escape or click outside to close the dropdown. Setup problems stay visible. **Offline replay** identifies recorded
+readings when using a replay adapter. The test server displays **TEST STUB** for hand-written data.
 
 1. **Upload** PDFs, JPEGs or PNGs on the list screen. Each file is stored unchanged with its
    SHA-256 fingerprint; the same file uploaded twice is recognised and not added again.

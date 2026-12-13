@@ -8,8 +8,18 @@
 </head>
 <body>
   <header>
-    <a href="#/" class="brand">InvoiceOps</a>
-    <div id="setup"></div>
+    <div class="navbar">
+      <a href="#/" class="brand">
+        <svg aria-hidden="true" width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M3 2h16v20l-4-2-4 2-4-2-4 2Z"/>
+          <path d="M7 7h8M7 11h8M7 15h4"/>
+        </svg>
+        InvoiceOps
+      </a>
+      <div id="notice" role="status"></div>
+      <button type="button" id="connections" aria-expanded="false" aria-controls="setup">Connections</button>
+    </div>
+    <dl id="setup" hidden></dl>
   </header>
   <main id="view"></main>
   <script src="/app.js"></script>

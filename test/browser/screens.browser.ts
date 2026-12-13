@@ -80,8 +80,8 @@ class Page {
     await this.send('Page.navigate', { url });
     await this.waitFor(ready, url);
   }
-  async key(key: 'Tab' | 'Enter' | 'Backspace') {
-    const code = { Tab: 9, Enter: 13, Backspace: 8 }[key];
+  async key(key: 'Tab' | 'Enter' | 'Backspace' | 'Escape') {
+    const code = { Tab: 9, Enter: 13, Backspace: 8, Escape: 27 }[key];
     const base = { key, code: key, windowsVirtualKeyCode: code, nativeVirtualKeyCode: code };
     await this.send('Input.dispatchKeyEvent', {
       type: key === 'Enter' ? 'keyDown' : 'rawKeyDown',
@@ -165,6 +165,69 @@ describe('screens in a browser (QA D01-D03)', { skip: CHROME ? false : 'Google C
 
   // Hash navigation can leave the previous invoice's form visible until the fetch completes.
   const rendered = (id: number) => `document.querySelector('.toolbar strong')?.textContent.startsWith('#${id} ')`;
+
+  test('Connections keeps replay visible and exposes the model and accounting URL by keyboard', async () => {
+    const label = 'OFFLINE REPLAY · recorded readings (no live AI)';
+    const demo = await startTestApp({ ...createStubExtractor(), label });
+    try {
+      await page.send('Emulation.setDeviceMetricsOverride', { width: 320, height: 760, mobile: false, deviceScaleFactor: 1 });
+      await page.goto(demo.baseUrl, "document.querySelector('#setup dd')");
+      const header = () => page.eval<string>("document.querySelector('header').innerText");
+      assert.match(await header(), /Offline replay/);
+      assert.doesNotMatch(await header(), /recorded readings|Accounting API|http:/);
+      assert.equal(await page.eval("document.querySelector('#connections').getAttribute('aria-expanded')"), 'false');
+      await page.eval("document.querySelector('.brand').focus()");
+      await page.key('Tab');
+      assert.equal(await page.eval('document.activeElement.id'), 'connections');
+      assert.notEqual(await page.eval('getComputedStyle(document.activeElement).outlineStyle'), 'none');
+      const contentTop = () => page.eval<number>("document.querySelector('main').getBoundingClientRect().top");
+      const before = await contentTop();
+      await page.key('Enter');
+      assert.equal(await contentTop(), before, 'the dropdown must not push the page down');
+      assert.equal(await page.eval("document.querySelector('#connections').getAttribute('aria-expanded')"), 'true');
+      assert.ok((await header()).includes(label));
+      assert.ok((await header()).includes(demo.apiUrl));
+      assert.equal(await page.eval('document.documentElement.scrollWidth <= innerWidth'), true);
+      await page.key('Escape');
+      assert.equal(await page.eval('document.activeElement.id'), 'connections');
+      assert.doesNotMatch(await header(), /http:/);
+      await page.key('Enter');
+      assert.ok((await header()).includes(demo.apiUrl));
+      await page.eval("document.querySelector('main').click()");
+      assert.equal(await page.eval("document.querySelector('#setup').hidden"), true);
+      await page.key('Enter');
+      assert.ok((await header()).includes(demo.apiUrl));
+      await page.key('Tab');
+      assert.doesNotMatch(await header(), /http:/);
+      assert.match(await header(), /Offline replay/);
+    } finally {
+      await page.send('Emulation.clearDeviceMetricsOverride');
+      await demo.close();
+    }
+  });
+
+  test('The header distinguishes the test stub from a configured model and flags connection problems', async () => {
+    await page.goto(t.baseUrl, "document.querySelector('#setup dd')");
+    assert.match(await page.eval("document.querySelector('header').innerText"), /TEST STUB/);
+    let problem: string | null = null;
+    const other = await startTestApp({ ...createStubExtractor(), label: 'openai/example', missingConfiguration: () => problem });
+    try {
+      await page.goto(other.baseUrl, "document.querySelector('#setup dd')");
+      assert.doesNotMatch(await page.eval("document.querySelector('header').innerText"), /openai|Offline replay|TEST STUB|http:/);
+      problem = 'Check the model setting <b>example</b>';
+      other.app.accounting.healthy = async () => false;
+      await page.eval("location.hash = '#/'");
+      await page.waitFor("document.querySelector('#notice').innerText.includes('Accounting unavailable')", 'accounting warning');
+      assert.match(await page.eval("document.querySelector('header').innerText"), /Model setup needed/);
+      await page.eval("document.querySelector('#connections').click()");
+      const details = await page.eval<string>("document.querySelector('#setup').innerText");
+      assert.ok(details.includes(problem));
+      assert.ok(details.includes(other.apiUrl));
+      assert.match(details, /Unreachable/);
+    } finally {
+      await other.close();
+    }
+  });
 
   test('D02: Tab reaches a link to each invoice; Enter opens its review; the focus is visible; row clicks still work', async () => {
     await page.goto(`${t.baseUrl}/#/`, "document.querySelectorAll('a.open').length === 5");

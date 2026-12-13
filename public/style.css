@@ -13,35 +13,99 @@ body {
   background: #f5f6f8;
 }
 header {
+  position: relative;
+  background: #1d2739;
+  color: #fff;
+}
+.navbar {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 10px 20px;
-  background: #1d2330;
-  color: #fff;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 8px 20px;
 }
-header .brand {
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: inherit;
+  font-weight: 650;
+  font-size: 18px;
+  letter-spacing: -0.4px;
   text-decoration: none;
 }
-#setup {
-  display: flex;
-  gap: 12px;
+.brand svg {
+  color: #a7ccff;
+}
+#notice:not(:empty) {
+  border-inline-start: 1px solid #536178;
+  padding-inline-start: 16px;
+  color: #ffda96;
   font-size: 13px;
-  flex-wrap: wrap;
+  font-weight: 600;
 }
-.pill {
-  padding: 2px 8px;
+#connections {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: #e1e8f4;
+  font-size: 14px;
+  font-weight: 500;
+}
+#connections::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#connections[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+#connections:hover,
+#connections[aria-expanded="true"] {
+  background: #324158;
+  color: #fff;
+}
+.navbar :focus-visible {
+  outline: 2px solid #bcdcff;
+  outline-offset: 3px;
+}
+#setup {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 6px);
+  right: 20px;
+  width: min(340px, 100% - 24px);
+  max-height: 70vh;
+  overflow: auto;
+  margin: 0;
+  padding: 14px 16px;
+  background: #fff;
+  color: #1d2330;
+  border: 1px solid #d5d9e0;
   border-radius: 10px;
-  background: #2f3747;
+  box-shadow: 0 6px 20px #1d27391f;
+  font-size: 13px;
+  overflow-wrap: anywhere;
 }
-.pill.bad {
-  background: #b3261e;
+#setup > div + div {
+  margin-top: 12px;
+  border-top: 1px solid #e3e6eb;
+  padding-top: 12px;
 }
-.pill.ok {
-  background: #2e6b3a;
+#setup dt {
+  font-weight: 600;
+  color: #506078;
+}
+#setup dd {
+  margin: 2px 0 0;
 }
 main {
   padding: 16px 20px;
@@ -340,9 +404,17 @@ textarea:focus-visible {
 }
 
 @media (max-width: 600px) {
-  header {
-    flex-wrap: wrap;
-    gap: 6px;
+  .navbar {
+    padding-inline: 12px;
+  }
+  #setup {
+    right: 12px;
+  }
+  #notice:not(:empty) {
+    order: 1;
+    width: 100%;
+    border: 0;
+    padding: 0;
   }
   main {
     padding: 10px;
@@ -355,7 +427,6 @@ textarea:focus-visible {
   }
   .panel,
   .toolbar,
-  #setup,
   .message {
     overflow-wrap: anywhere;
   }
