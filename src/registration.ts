@@ -6,6 +6,7 @@ import type { AccountingClient, InvoicePayload } from './accounting.ts';
 import type { Issue } from './checks.ts';
 import type { Status, Store } from './db.ts';
 import type { Pipeline } from './pipeline.ts';
+import { redact } from './redact.ts';
 
 export interface RegistrationResult {
   id: number;
@@ -135,16 +136,11 @@ export class Registrar {
     const body = answer.body;
     if (body?.success && body.data?.accounting_id) {
       const differences = compareResponse(payload, body.data);
-      const accountingId = String(body.data.accounting_id);
-      const issues: Issue[] = differences.length
-        ? [
-            {
-              code: 'RESPONSE_DIFFERS',
-              severity: 'hold',
-              message: `Registered, but the accounting system's record differs from what was sent: ${differences.join('; ')}. Check the record in the accounting system.`,
-            },
-          ]
-        : [];
+      const accountingId = redact(String(body.data.accounting_id));
+      const warning = differences.length
+        ? `Receipt differs from the request. ${differences.join('; ')}. Check the record in accounting. Do not resend.`
+        : '';
+      const issues: Issue[] = warning ? [{ code: 'RESPONSE_DIFFERS', severity: 'hold', message: warning }] : [];
       // The successful attempt and the document's registered status in one transaction (B1).
       this.store.completeRegistration(
         registrationId,
@@ -164,7 +160,7 @@ export class Registrar {
           accountingId,
         },
       );
-      return { id, outcome: 'registered', message: `Registered as ${accountingId}.`, accountingId };
+      return { id, outcome: 'registered', message: `Registered as ${accountingId}. ${warning}`.trimEnd(), accountingId };
     }
 
     const code: string | undefined = body?.error?.code;
@@ -232,5 +228,5 @@ function compareResponse(sent: InvoicePayload, record: Record<string, unknown>):
   };
   return Object.entries(expected)
     .filter(([key, value]) => record[key] !== value)
-    .map(([key, value]) => `${key}: sent ${value}, stored ${record[key]}`);
+    .map(([key, value]) => redact(`${key}: sent ${value}, stored ${record[key]}`));
 }

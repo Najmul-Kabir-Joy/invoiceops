@@ -233,13 +233,20 @@ describe('QA D06: tax rates written with a word or a label', () => {
     const t = await startTestApp(createStubExtractor({ overrides }));
     try {
       const a = await upload(t.baseUrl, words);
-      const b = await upload(t.baseUrl, unreadable);
       await t.app.pipeline.idle();
       const da = await getJson(`${t.baseUrl}/api/documents/${a.id}`);
       assert.equal(da.status, 'ready', da.reason);
       assert.equal(da.draft.taxRows[0].rate, 10);
+      // These two variants share supplier, total and issue date. After the second
+      // upload both need a duplicate decision, independently of rate parsing.
+      const b = await upload(t.baseUrl, unreadable);
+      await t.app.pipeline.idle();
+      const refreshed = await getJson(`${t.baseUrl}/api/documents/${a.id}`);
+      assert.equal(refreshed.status, 'held');
+      assert.ok(holdsOf(refreshed).includes('POSSIBLE_DUPLICATE'));
       const db = await getJson(`${t.baseUrl}/api/documents/${b.id}`);
       assert.equal(db.status, 'held');
+      assert.ok(holdsOf(db).includes('POSSIBLE_DUPLICATE'));
       assert.ok(holdsOf(db).includes('UNREADABLE_VALUE'), holdsOf(db).join());
     } finally {
       await t.close();

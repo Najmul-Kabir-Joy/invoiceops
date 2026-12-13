@@ -366,6 +366,7 @@ function formHtml(draft, d, editable, partners) {
     possibleDuplicate: `I have confirmed this is a different invoice from each of the ${d.issues.filter((i) => i.code === 'POSSIBLE_DUPLICATE').length} similar record(s) listed above.`,
     readings: 'I have checked the values read differently against the document.',
     pdfMarks: 'I have looked at the marks on the original; the reason below says what they mean for this invoice.',
+    units: 'I checked each flagged unit against the original and confirm 式 for the unchanged lines. I have explained why below.',
     pages: 'I have checked every page of the original against the fields and lines.',
     textLayer: `I have compared ${(d.issues.find((i) => i.code === 'TEXT_LAYER_MISMATCH')?.values ?? []).join('; ')} with the document: the reading is right and the PDF's own text differs.`,
   };
@@ -411,7 +412,7 @@ function formHtml(draft, d, editable, partners) {
         editable
           ? `
         <h3><label for="f-reason">Reason</label></h3>
-        <textarea name="reason" id="f-reason" rows="2" placeholder="Required for every change except a line's description or unit, and to clear a hold above."></textarea>
+        <textarea name="reason" id="f-reason" rows="2" placeholder="Required for holds and corrections, including a flagged unit. Optional for ordinary wording and unit edits."></textarea>
         <div class="toolbar"><button class="primary" id="save">Save and check again</button><span class="small">Saving keeps every earlier version.</span></div>`
           : ''
       }
@@ -441,7 +442,7 @@ function lineRowHtml(l, editable, origin = '', n = Number(origin) + 1) {
   return `<tr data-origin="${origin}">
     <td>${field('description', l.description, null, editable, a('description'))}</td>
     <td>${field('quantity', l.quantity.value, l.quantity.printed, editable, a('quantity'))}</td>
-    <td>${field('unit', l.unit, null, editable, a('unit'))}${l.unitFilledByRule ? '<div class="printed">not printed; 式 by rule</div>' : ''}</td>
+    <td>${field('unit', l.unit, null, editable, a('unit'))}${l.unitFilledByRule ? '<div class="printed">No unit read. 式 suggested</div>' : ''}</td>
     <td>${field('unitPrice', l.unitPrice.value, l.unitPrice.printed, editable, a('unitPrice'))}</td>
     <td>${field('taxRate', l.taxRate, l.taxRatePrinted, editable, a('taxRate'))}${l.taxRateFilledByRule ? '<div class="printed">invoice rate, by rule</div>' : ''}</td>
     <td>${field('amount', l.amount.value, l.amount.printed, editable, a('amount'))}</td>
@@ -468,7 +469,7 @@ function wireForm(d) {
     quantity: { printed: null, value: null },
     unitPrice: { printed: null, value: null },
     amount: { printed: null, value: null },
-    unit: '式',
+    unit: '',
     unitFilledByRule: false,
     taxRatePrinted: null,
     taxRate: null,

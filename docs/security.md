@@ -196,3 +196,12 @@ and decimal boundaries. A matching value elsewhere in a document can still misle
 A revised row layout invalidates affected PDF row acknowledgements. Printed values, conversion
 errors and reviewer edits follow validated row origins. A person can still explain a mistaken
 edit or omit a line, so inspect the saved version before approving it.
+
+A possible local match refreshes both editable documents. A prior decision covers only the
+compared records. A reviewer must explicitly accept a suggested unit on a priced or quantified
+line. The server uses the saved line and the written reason, ignoring client review flags.
+A contradictory page count requires a separate review. Matching counts cannot prove coverage.
+
+The batch result reports receipt differences using the same comparison saved in the history.
+The app masks credential-like text and escapes the result for display. A successful posting
+remains final even when the amounts or identifiers returned by accounting differ.

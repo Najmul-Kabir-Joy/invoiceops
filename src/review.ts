@@ -1,7 +1,8 @@
 // Saving a reviewer's changes (scope item 6). Each save is a new version; earlier versions,
 // including the model's first reading, are never changed. Saving re-runs every check.
 
-import type { Amount, DateField, Draft, DraftLine, TaxRow } from './convert.ts';
+import { type Issue, needsUnitReview } from './checks.ts';
+import { type Amount, type DateField, type Draft, type DraftLine, LUMP_SUM_UNIT, type TaxRow } from './convert.ts';
 import type { Store } from './db.ts';
 import { normKey, parseEditedNumber } from './normalise.ts';
 import type { Pipeline } from './pipeline.ts';
@@ -12,7 +13,7 @@ export interface ReviewInput {
   /** Written reason. Required for amounts, dates, the supplier, and clearing a person-only hold. */
   reason: string;
   /** Holds the reviewer clears with this save. */
-  acknowledge: ('handwriting' | 'unclear' | 'possibleDuplicate' | 'readings' | 'textLayer' | 'pdfMarks' | 'pages')[];
+  acknowledge: NonNullable<Issue['clearWith']>[];
   /** Supplier chosen from the partner master, or null to use automatic matching. */
   partnerCode: string | null;
 }
@@ -32,7 +33,7 @@ export function saveReview(store: Store, pipeline: Pipeline, id: number, input: 
   return pipeline.withLock(id, () => saveLocked(store, pipeline, id, input));
 }
 
-// Changes that need no written reason: wording that affects neither payment nor matching.
+// Ordinary wording and unit edits are exempt. A flagged unit has its own review below.
 // Everything else does, including the invoice number (the duplicate key), the registration
 // number and printed supplier name (they decide the supplier), and the currency.
 const NO_REASON_NEEDED = /^lines\[\d+\]\.(description|unit)$/;
@@ -68,16 +69,34 @@ async function saveLocked(store: Store, pipeline: Pipeline, id: number, input: R
     next.partnerOverride = chosen ? { partnerCode: chosen, reason } : null;
   }
 
-  const similar = (JSON.parse(doc.issues) as { code: string; matchKey?: string }[]).filter(
-    (i) => i.code === 'POSSIBLE_DUPLICATE' && i.matchKey,
-  );
+  const issues = JSON.parse(doc.issues) as Issue[];
+  const similar = issues.filter((i) => i.code === 'POSSIBLE_DUPLICATE' && i.matchKey);
+  // A unit decision comes from the saved source row, never from client metadata.
+  // A change to that row requires a fresh decision on the new values.
+  const approveUnits = input.acknowledge?.includes('units') && issues.some((i) => i.clearWith === 'units');
+  next.lines.forEach((line, i) => {
+    const prior = rows.lines.before[i];
+    if (!prior?.unitFilledByRule) return;
+    if (changes.some((path) => path.startsWith(`lines[${i}].`))) {
+      if (needsUnitReview(prior) && line.unit !== prior.unit && !reason)
+        throw new ReviewError('A written reason is required to correct a suggested unit.');
+      return;
+    }
+    if (prior.unitReviewReason) line.unitReviewReason = prior.unitReviewReason;
+    else if (approveUnits && needsUnitReview(prior)) {
+      line.unitReviewReason = reason;
+      changes.push(`cleared:units[${i}]`);
+    }
+  });
   if (changes.some((c) => ['supplier', 'supplierName', 'registrationNumber', 'invoiceNumber', 'total', 'issueDate'].includes(c))) {
     delete next.reviewedMatches;
     delete next.acknowledgements.possibleDuplicate;
   }
   // A PDF-text acknowledgement covers exactly the values the open hold lists, and says so.
-  const textIssue = (JSON.parse(doc.issues) as { code: string; values?: string[] }[]).find((i) => i.code === 'TEXT_LAYER_MISMATCH');
+  const textIssue = issues.find((i) => i.code === 'TEXT_LAYER_MISMATCH');
   for (const key of input.acknowledge ?? []) {
+    if (key === 'units') continue;
+    if (key === 'pages' && !issues.some((i) => i.clearWith === 'pages')) continue;
     if (key === 'textLayer') {
       if (!textIssue?.values?.length) continue;
       next.textLayerAcknowledged = [...new Set([...(previous.textLayerAcknowledged ?? []), ...textIssue.values])];
@@ -115,7 +134,7 @@ async function saveLocked(store: Store, pipeline: Pipeline, id: number, input: R
   }
   next.reviewerEdited = [...new Set([...next.reviewerEdited, ...changes.filter((c) => !c.startsWith('cleared:'))])];
   store.saveReviewVersion(id, next, reason || null, changes);
-  return pipeline.evaluate(id, { persist: true });
+  return pipeline.evaluate(id, { persist: true, previousIssues: issues });
 }
 
 // Every row-dependent decision uses the same mapping. Older clients without origins
@@ -173,8 +192,8 @@ function mergeValues(prev: Draft, edited: Draft, rows: RowMapping): Draft {
       quantity: amount(before?.quantity, line.quantity),
       unitPrice: amount(before?.unitPrice, line.unitPrice),
       amount: amount(before?.amount, line.amount),
-      unit,
-      unitFilledByRule: !!before?.unitFilledByRule && unit === before.unit,
+      unit: !before && !unit ? LUMP_SUM_UNIT : unit,
+      unitFilledByRule: before ? before.unitFilledByRule && unit === before.unit : !unit,
       taxRatePrinted: before?.taxRatePrinted ?? null,
       taxRate,
       taxRateFilledByRule: !!before?.taxRateFilledByRule && taxRate === before.taxRate,

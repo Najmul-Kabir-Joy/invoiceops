@@ -668,3 +668,22 @@ validation was performed for this follow-up.
 | M80 | The first selection notice also appeared in the detail template, where it had no list state. | The new Chrome test timed out opening a single invoice. Limit the notice to the list and test both confirmation views. |
 
 This work used fixed readings and the unmodified Python mock. No model or reference runs were performed.
+
+## Accounting review follow-up, 2026-12-13
+
+| # | Proposed decision | Reason |
+|---|---|---|
+| D60 | **Proposed.** Compare all effective line fields, currency, totals, dates and tax groups locally. Include line count in accounting comparisons. | A corrected reissue can preserve the total. Accounting exposes only a summary. |
+| D61 | **Proposed.** Keep the visible 式 default for lump sums. Require a reason to confirm or correct a suggested unit when quantity or price is present. | A count or price can depend on the missing unit. Preserve genuine blanks. |
+| D62 | **Proposed.** Refresh both sides of a possible match, including former matches after edits. | The reviewer needs the warning before selecting invoices. |
+| D63 | **Proposed.** Require review of any contradiction between intake and reported page counts. | Overcounts and impossible image counts cast doubt on the reading too. |
+| D64 | **Proposed.** Show accounting IDs and receipt differences together in the existing batch results. | A successful posting needs investigation if the receipt differs. Retrying risks a second posting. |
+
+| # | Mistake | Reproduction and correction |
+|---|---|---|
+| M81 | Equal amounts masked different lines. | Changed quantity and offset price, then varied individual fields. Compare both drafts, including unresolved values, and check the summary line count. |
+| M82 | A missing unit on a priced line passed silently. | Removed the unit on a non-sample line. Tie acceptance to the unchanged saved line and a written reason. |
+| M83 | Only the later possible duplicate was held. | Uploaded two different numbers with the same supplier, date and total. Refresh both rows, drain busy peers on failure and keep polling through the refresh. The tax test now checks readiness before adding its matching file. |
+| M84 | The check ignored excessive PDF counts and image contradictions. | Reversed two permissive expectations and tested negative, zero and excessive image counts. Compare counts for equality. |
+| M85 | The batch showed success alone despite a stored mismatch. | Changed the returned amount by one yen. Show the differences and the ID together and keep the posting final. |
+| M86 | A browser test could inspect the previous unsaved form during navigation. | The clean run saw the previous edit on a ready invoice. Wait for the requested document number and the required controls before testing the form. |

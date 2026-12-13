@@ -80,6 +80,7 @@ export class Pipeline {
   private running = 0;
   private idleWaiters: (() => void)[] = [];
   private readonly locks = new Map<number, Promise<void>>();
+  private readonly peerRefreshPending = new Set<number>();
   private readonly store: Store;
   private readonly extractor: Extractor;
   private readonly accounting: AccountingClient;
@@ -200,9 +201,20 @@ export class Pipeline {
     try {
       return await operation();
     } finally {
-      release();
-      if (this.locks.get(id) === mine) this.locks.delete(id);
+      try {
+        // Drain requests even when the original operation was rejected. Never
+        // wait on another busy lock, and never let a failed refresh keep ours.
+        while (this.peerRefreshPending.delete(id)) await this.refreshPeer(id);
+      } finally {
+        release();
+        if (this.locks.get(id) === mine) this.locks.delete(id);
+      }
     }
+  }
+
+  private async refreshPeer(id: number) {
+    const peer = this.store.document(id);
+    if (peer && ['ready', 'duplicate', 'held'].includes(peer.status)) await this.evaluate(id, { persist: true, refreshPeers: false });
   }
 
   // ---------- processing ----------
@@ -309,7 +321,10 @@ export class Pipeline {
    * Runs every check and the duplicate guard on the latest saved version and decides the status.
    * With persist=false nothing is written (used right before sending a registration).
    */
-  async evaluate(id: number, options: { persist: boolean; allowSecondLook?: boolean; refreshPeers?: boolean }): Promise<Evaluation> {
+  async evaluate(
+    id: number,
+    options: { persist: boolean; allowSecondLook?: boolean; refreshPeers?: boolean; previousIssues?: Issue[] },
+  ): Promise<Evaluation> {
     const doc = this.store.document(id);
     const version = this.store.latestVersion(id);
     if (!doc || !version) throw new Error(`Document ${id} has no saved reading to check.`);
@@ -345,7 +360,8 @@ export class Pipeline {
         taxCodes,
         textLayer: doc.kind === 'text_pdf' ? doc.text_layer : null,
         pdfMarks: doc.pdf_marks ? JSON.parse(doc.pdf_marks) : [],
-        pages: doc.kind === 'image' ? null : doc.pages,
+        pages: doc.pages,
+        isImage: doc.kind === 'image',
         pageCountSeen: this.pageCountSeen(first?.model_output),
       });
       const partnerCode = result.supplier.kind === 'matched' ? result.supplier.partner.partner_code : null;
@@ -357,6 +373,7 @@ export class Pipeline {
           partnerCode,
           this.otherDocuments(doc, partners, draft, partnerCode),
           !!doc.pdf_marks && doc.pdf_marks !== '[]',
+          doc.pages,
         ),
         ...(payload ? accountingDuplicates(payload, records) : []),
       ];
@@ -409,22 +426,24 @@ export class Pipeline {
     }
 
     if (options.persist) {
+      // Refresh the old peers too when a correction removes a match.
+      if (options.refreshPeers !== false) {
+        const previous: Issue[] = options.previousIssues ?? JSON.parse(doc.issues);
+        const peers = new Set([...previous, ...evaluation.issues].map((issue) => issue.relatedId));
+        for (const peer of peers) {
+          if (!peer || peer === id) continue;
+          if (this.locks.has(peer)) this.peerRefreshPending.add(peer);
+          else await this.withLock(peer, () => this.refreshPeer(peer));
+        }
+      }
+      // Keep the incoming row processing until its peers are checked. Otherwise
+      // the list can stop polling while the earlier row still looks ready.
       this.store.updateDocument(id, {
         ...fields,
         status: evaluation.status,
         reason: evaluation.reason,
         issues: JSON.stringify(evaluation.issues),
       });
-      // Show the conflict on both copies, including one already held for its
-      // own discrepancy. Refresh only direct peers and never wait on a busy lock.
-      if (options.refreshPeers !== false) {
-        for (const { relatedId } of evaluation.issues) {
-          if (!relatedId || this.locks.has(relatedId)) continue;
-          const peer = this.store.document(relatedId);
-          if (peer && ['ready', 'duplicate', 'held'].includes(peer.status))
-            await this.withLock(relatedId, () => this.evaluate(relatedId, { persist: true, refreshPeers: false }));
-        }
-      }
     }
     return evaluation;
   }
@@ -459,6 +478,7 @@ export class Pipeline {
         id: other.id,
         fileName: other.file_name,
         hasMarks: !!other.pdf_marks && other.pdf_marks !== '[]',
+        pages: other.pages,
         earlier,
         draft,
         partnerCode: other.partner_code ?? (match.kind === 'matched' ? match.partner.partner_code : null),

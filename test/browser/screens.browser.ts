@@ -163,6 +163,9 @@ describe('screens in a browser (QA D01-D03)', { skip: CHROME ? false : 'Google C
     await t?.close();
   });
 
+  // Hash navigation can leave the previous invoice's form visible until the fetch completes.
+  const rendered = (id: number) => `document.querySelector('.toolbar strong')?.textContent.startsWith('#${id} ')`;
+
   test('D02: Tab reaches a link to each invoice; Enter opens its review; the focus is visible; row clicks still work', async () => {
     await page.goto(`${t.baseUrl}/#/`, "document.querySelectorAll('a.open').length === 5");
     let reached: { href: string; outline: string } | null = null;
@@ -193,7 +196,7 @@ describe('screens in a browser (QA D01-D03)', { skip: CHROME ? false : 'Google C
     for (const id of [ids['invoice_09.pdf'], ids['invoice_01.pdf']]) {
       await page.goto(
         `${t.baseUrl}/#/doc/${id}`,
-        "document.querySelector('#lines tbody tr') && document.querySelector('#taxRows tbody tr')",
+        `${rendered(id)} && document.querySelector('#lines tbody tr') && document.querySelector('#taxRows tbody tr')`,
       );
       assert.deepEqual(await page.unnamedControls(), [], `review #${id}`);
     }
@@ -213,7 +216,7 @@ describe('screens in a browser (QA D01-D03)', { skip: CHROME ? false : 'Google C
 
   test('D01: an unsaved edit disables registration until it is saved or undone', async () => {
     const id = ids['invoice_05.jpg'];
-    await page.goto(`${t.baseUrl}/#/doc/${id}`, "document.getElementById('f-invoiceNumber')");
+    await page.goto(`${t.baseUrl}/#/doc/${id}`, `${rendered(id)} && document.getElementById('f-invoiceNumber')`);
     const state = () =>
       page.eval(`({ disabled: document.getElementById('registerOne').disabled, note: !document.getElementById('unsaved').hidden })`);
     assert.deepEqual(await state(), { disabled: false, note: false }, 'a ready invoice can be registered');
@@ -442,6 +445,64 @@ describe('screens in a browser (QA D01-D03)', { skip: CHROME ? false : 'Google C
       assert.equal((await s.app.accounting.invoices()).length, 1);
     } finally {
       unblock();
+      await s.close();
+    }
+  });
+  test('The batch result shows a differing receipt beside its ID and leaves both postings final', async () => {
+    const s = await startTestApp(createStubExtractor());
+    try {
+      await upload(s.baseUrl, 'test-inputs/outside-layout-01.png');
+      await upload(s.baseUrl, path.join(SAMPLES, 'invoice_11.jpg'));
+      await s.app.pipeline.idle();
+      const real = s.app.accounting.register.bind(s.app.accounting);
+      let calls = 0;
+      s.app.accounting.register = async (payload) => {
+        const reply = await real(payload);
+        if (++calls === 1 && reply.answered && reply.body.data) {
+          reply.body.data.total_amount = payload.total_amount + 1;
+          reply.body.data.due_date = '<b>changed</b>';
+        }
+        return reply;
+      };
+      await page.goto(`${s.baseUrl}/#/`, "document.querySelectorAll('tr .s-ready').length===2");
+      await page.eval(
+        "document.querySelector('#selectReady').click();document.querySelector('#register').click();document.querySelector('#confirmRegister').click()",
+      );
+      await page.waitFor("document.querySelectorAll('tr .s-registered').length===2", 'batch registered');
+      const text = await page.eval("document.querySelector('#results').innerText");
+      assert.match(text, /#1: registered.*ACC-0001.*total_amount: sent 111474, stored 111475/);
+      assert.match(text, /due_date.*<b>changed<\/b>/);
+      assert.match(text, /check.*accounting/i);
+      assert.equal(await page.eval("document.querySelectorAll('#results b').length"), 0);
+      assert.match(text, /#2: registered.*ACC-0002\./);
+      assert.equal(calls, 2);
+      assert.equal((await s.app.accounting.invoices()).length, 2);
+    } finally {
+      await s.close();
+    }
+  });
+  test('An operator can approve a missing unit on a priced line with a reason', async () => {
+    const stub = createStubExtractor();
+    const s = await startTestApp({
+      ...stub,
+      async extract(input) {
+        const call = await stub.extract(input);
+        (call.output as { lines: { unit: string | null }[] }).lines[1].unit = null;
+        return { ...call, rawText: JSON.stringify(call.output) };
+      },
+    });
+    try {
+      await upload(s.baseUrl, 'test-inputs/outside-layout-01.png');
+      await s.app.pipeline.idle();
+      await page.goto(`${s.baseUrl}/#/doc/1`, "document.querySelector('#registerOne')");
+      assert.equal(await page.eval("document.querySelector('#registerOne').disabled"), true);
+      assert.match(await page.eval("document.querySelector('input[value=units]').parentElement.innerText"), /式/);
+      await page.eval(
+        "document.querySelector('input[value=units]').click();document.querySelector('#f-reason').value='Confirmed this is a lump sum with the reviewer';document.querySelector('#save').click()",
+      );
+      await page.waitFor("document.querySelector('.toolbar .s-ready')", 'reasoned unit decision');
+      assert.equal((await s.app.accounting.invoices()).length, 0);
+    } finally {
       await s.close();
     }
   });

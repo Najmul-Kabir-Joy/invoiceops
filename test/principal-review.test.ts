@@ -1,4 +1,4 @@
-// Principal review M3: the model's page_count_seen is compared with the PDF's real page count.
+// Principal review M3: the model's page_count_seen is compared with the intake count for PDFs and images.
 // (B1 is in test/crash-recovery.test.ts, M1 in test/units.test.ts.)
 
 import assert from 'node:assert/strict';
@@ -15,7 +15,7 @@ const fixtures = loadFixtures();
 const readingOf = (f: string) => structuredClone(fixtures.get(sha(readFileSync(path.join(SAMPLES, f))))!.output);
 const holdsOf = (d: any) => d.issues.filter((i: any) => i.severity !== 'info').map((i: any) => i.code);
 
-describe('M3: a model that read fewer pages than the PDF has is held', () => {
+describe('M3: the reported count must match the PDF or single image', () => {
   let t: TestApp;
   const dir = mkdtempSync(path.join(os.tmpdir(), 'iops-m3-'));
   const overrides = new Map<string, Fixture>();
@@ -85,8 +85,8 @@ describe('M3: a model that read fewer pages than the PDF has is held', () => {
     }
   });
 
-  test('more pages reported than exist, and images, are not held for pages', async () => {
-    assert.ok(!holdsOf(await run(morePages)).includes('PAGES_NOT_READ'));
-    assert.ok(!holdsOf(await run(image)).includes('PAGES_NOT_READ'));
+  test('an overreported PDF and an image reported as zero pages both need explicit review', async () => {
+    assert.ok(holdsOf(await run(morePages)).includes('PAGES_NOT_READ'));
+    assert.ok(holdsOf(await run(image)).includes('PAGES_NOT_READ'));
   });
 });

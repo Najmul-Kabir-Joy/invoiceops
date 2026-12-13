@@ -117,6 +117,7 @@ describe('B2: the accounting system answers success, but its record differs from
     assert.equal(d.accountingId, r.accountingId);
     assert.match(d.reason, /The response differs from what was sent; see issues\./);
     const issue = d.issues.find((i: any) => i.code === 'RESPONSE_DIFFERS');
+    assert.ok(issue, 'The receipt discrepancy must also remain in document history');
     assert.equal(issue.severity, 'hold');
     assert.match(issue.message, new RegExp(`total_amount: sent ${sentTotal}, stored ${sentTotal + 1}`));
     // The attempt stores the reply as received and the list of differences.
@@ -124,6 +125,9 @@ describe('B2: the accounting system answers success, but its record differs from
     assert.equal(attempt.outcome, 'registered');
     assert.equal(attempt.response.data.total_amount, sentTotal + 1);
     assert.deepEqual(attempt.comparison, [`total_amount: sent ${sentTotal}, stored ${sentTotal + 1}`]);
+    assert.ok(r.message.includes(r.accountingId));
+    assert.ok(r.message.includes(attempt.comparison[0]));
+    assert.match(r.message, /check.*accounting/i);
     // Final: never sent again.
     assert.equal((await confirmSelection(t.baseUrl, [id])).body[0].outcome, 'skipped');
   });

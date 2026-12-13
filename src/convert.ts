@@ -21,6 +21,8 @@ export interface DraftLine {
   unit: string | null;
   /** True when no unit was printed and 式 was entered because the API requires a unit. */
   unitFilledByRule: boolean;
+  /** Written acceptance of a suggested unit for this exact line. */
+  unitReviewReason?: string;
   taxRatePrinted: string | null;
   /** Percentage, e.g. 10. */
   taxRate: number | null;

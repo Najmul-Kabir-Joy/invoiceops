@@ -118,6 +118,8 @@ The test files are named after review rounds; this is where each domain is teste
 | One invoice end to end | `test/end-to-end.test.ts` |
 | Review screen, second look | `test/review.test.ts`, `test/qa-fixes.test.ts`, `test/lead-review.test.ts` |
 | Supplier choice, JPY amounts, fractions; a full-width currency code | `test/leadqa-fixes.test.ts`, `test/harness-followups.test.ts` |
+| Copy equivalence, peer refresh, inferred units and image counts | `test/accounting-review.test.ts` |
+| Receipt differences in batch results and unit approvals | `test/harness-followups.test.ts`, `test/browser/screens.browser.ts` |
 | Pages read, tax rounding mutation | `test/principal-review.test.ts`, `test/units.test.ts` |
 | PDF marks | `test/pdf-marks.test.ts` |
 | Prompt injection, escaping | `test/prompt-injection.test.ts`, `test/lead-review.test.ts` |
@@ -177,13 +179,18 @@ optimistic concurrency check. Local access still requires trust.
   code, number or total at preflight also requires fresh confirmation. An authorization failure on
   a prerequisite read or the write stops the remaining batch. The browser supplies revisions
   from its confirmation. The evidence client supplies its pre-authorized ready set.
-- Duplicate comparisons use both earlier and later local records. Only copies matching dates,
-  line amounts, rates and tax rows with no unresolved notes, readings or conflicting headlines
-  use first-completed precedence before a send. On conflict, recheck direct editable peers
-  under their own locks, with further peer refresh disabled. A busy peer
-  is checked independently at send time. Reviewed similarities carry a digest of the candidate
-  identifiers, amount, date and individual compared record. Old unscoped acknowledgements cannot
-  clear newly evaluated matches. No database schema migration is needed.
+- `accountingFields` compares normalized currency, dates, amounts, sorted tax groups and
+  every field on ordered lines. The local similarity decision hashes both sets of fields
+  and both identities. Accounting returns only a summary, including line count.
+- A save carries the previous issues across the version change. Refresh both old and new
+  direct peers before publishing the incoming status so the list keeps polling. A busy
+  peer drains its pending check under its own lock, including after a rejected operation.
+  Peer checks never recurse. Final statuses and fresh registration checks still apply.
+- `needsUnitReview` and `pageCountMismatch` apply to the invoice and matching copies.
+  A unit reason follows the unchanged saved line through its origin. A page decision
+  covers the first reading and the intake count. Neither requires a migration.
+- A successful receipt comparison feeds both the saved issue and the escaped batch message.
+  A discrepancy leaves the successful registration final.
 - Supplier evidence includes the immutable first draft. Changing the registration number on
   a scan requires independent name or alias support. Text PDFs are checked against the stored
   text. For amounts and dates, the retained printed string can differ from the edited value.

@@ -1,14 +1,14 @@
 // Duplicate guard (scope item 4), run after every check and again immediately before sending.
 //  1. Same file fingerprint: handled at upload; the second upload returns the first document.
-//  2. Same supplier and normalised number: duplicate if dates and amounts agree, conflict otherwise.
+//  2. Same supplier and normalised number: duplicate if the accounting fields agree, conflict otherwise.
 //  3. Same supplier, total and issue date with a different number: held for a person.
-//  4. The accounting system's own list: "already registered" if amounts and dates agree,
+//  4. The accounting system's own list: "already registered" if the returned summary agrees,
 //     "conflict" if they differ. The API matches on exact text only, so a trailing space or
 //     full-width digits would get past it; this check folds those first.
 
 import { createHash } from 'node:crypto';
 import type { AccountingRecord, InvoicePayload } from './accounting.ts';
-import { headlineMismatch, type Issue } from './checks.ts';
+import { headlineMismatch, type Issue, needsUnitReview, pageCountMismatch } from './checks.ts';
 import type { Draft } from './convert.ts';
 import { normInvoiceNumber, normKey, normRegistrationNumber, yen } from './normalise.ts';
 
@@ -37,6 +37,7 @@ export interface OtherDocument {
   fileName: string;
   earlier: boolean;
   hasMarks: boolean;
+  pages: number | null;
   draft: Draft;
   partnerCode: string | null;
 }
@@ -45,21 +46,27 @@ function matchKey(...evidence: unknown[]): string {
   return createHash('sha256').update(JSON.stringify(evidence)).digest('hex');
 }
 
-function amountsAndDates(d: Draft) {
+// Compare the values used for accounting, independent of formatting and
+// review history. Keep line order. Tax groups have no meaningful row order.
+function accountingFields(d: Draft) {
   return [
+    d.currency,
     d.issueDate.value,
     d.dueDate.value,
     d.subtotal.value,
     d.total.value,
     d.taxRows.map((r) => [r.rate, r.base.value, r.tax.value]).sort(),
-    d.lines.map((l) => [l.amount.value, l.taxRate]),
+    d.lines.map((l) => [l.description, l.quantity.value, l.unit, l.unitPrice.value, l.amount.value, l.taxRate]),
   ];
 }
 
-function pendingNotes(draft: Draft, hasMarks: boolean): boolean {
+function pendingNotes(draft: Draft, hasMarks: boolean, pages: number | null): boolean {
   const ack = draft.acknowledgements;
   return (
     (hasMarks && !ack.pdfMarks) ||
+    (pageCountMismatch(pages, draft.pageCountSeen) && !ack.pages) ||
+    draft.lines.some(needsUnitReview) ||
+    draft.conversionProblems.length > 0 ||
     (draft.handwriting.length > 0 && !ack.handwriting) ||
     (draft.unclearFields.length > 0 && !ack.unclear) ||
     (draft.readingsDiffer.length > 0 && !ack.readings)
@@ -67,10 +74,17 @@ function pendingNotes(draft: Draft, hasMarks: boolean): boolean {
 }
 
 /** Only matching copies with no unresolved notes use finish order. */
-export function inAppDuplicates(d: Draft, partner: string | null, others: OtherDocument[], hasMarks: boolean): Issue[] {
+export function inAppDuplicates(
+  d: Draft,
+  partner: string | null,
+  others: OtherDocument[],
+  hasMarks: boolean,
+  pages: number | null,
+): Issue[] {
   const issues: Issue[] = [];
   const key = duplicateKey(d, partner),
     similar = similarKey(d, partner);
+  const fields = accountingFields(d);
   for (const o of others) {
     const otherKey = duplicateKey(o.draft, o.partnerCode);
     const name = `document #${o.id} (${o.fileName})`;
@@ -82,19 +96,19 @@ export function inAppDuplicates(d: Draft, partner: string | null, others: OtherD
           relatedId: o.id,
           message: `Same supplier and invoice number as ${name}. A headline amount disagrees with its total. Compare both originals and resolve the discrepancy before registration.`,
         });
-      } else if (JSON.stringify(amountsAndDates(d)) !== JSON.stringify(amountsAndDates(o.draft))) {
+      } else if (JSON.stringify(fields) !== JSON.stringify(accountingFields(o.draft))) {
         issues.push({
           code: 'LOCAL_CONFLICT',
           severity: 'hold',
           relatedId: o.id,
-          message: `Same supplier and invoice number as ${name}, but dates or amounts differ. Possible corrected reissue. Compare both originals and resolve the difference before registration.`,
+          message: `Same supplier and invoice number as ${name}, but dates, currency, tax or line details differ. Possible corrected reissue. Compare both originals and resolve the difference before registration.`,
         });
-      } else if (pendingNotes(d, hasMarks) || pendingNotes(o.draft, o.hasMarks)) {
+      } else if (pendingNotes(d, hasMarks, pages) || pendingNotes(o.draft, o.hasMarks, o.pages)) {
         issues.push({
           code: 'LOCAL_CONFLICT',
           severity: 'hold',
           relatedId: o.id,
-          message: `This invoice and ${name} have matching numbers and amounts, but at least one copy has unresolved marks or readings. Review the flagged copy, then check the other again.`,
+          message: `This invoice and ${name} have matching numbers and amounts, but at least one copy has unresolved marks, units or readings. Review the flagged copy, then check the other again.`,
         });
       } else if (o.earlier) {
         issues.push({
@@ -108,7 +122,8 @@ export function inAppDuplicates(d: Draft, partner: string | null, others: OtherD
         code: 'POSSIBLE_DUPLICATE',
         severity: 'hold',
         clearWith: 'possibleDuplicate',
-        matchKey: matchKey(key, similar, o.id, otherKey, amountsAndDates(o.draft)),
+        relatedId: o.id,
+        matchKey: matchKey(key, fields, o.id, otherKey, accountingFields(o.draft)),
         message: `Same supplier, total and issue date as ${name} ("${o.draft.invoiceNumber}"). Confirm these are two different invoices.`,
       });
     }
@@ -130,7 +145,10 @@ export function applyDuplicateReview(draft: Draft, issues: Issue[]) {
 }
 
 export function accountingDuplicates(
-  payload: Pick<InvoicePayload, 'partner_code' | 'invoice_number' | 'issue_date' | 'due_date' | 'subtotal' | 'tax_amount' | 'total_amount'>,
+  payload: Pick<
+    InvoicePayload,
+    'partner_code' | 'invoice_number' | 'issue_date' | 'due_date' | 'subtotal' | 'tax_amount' | 'total_amount' | 'lines'
+  >,
   records: AccountingRecord[],
 ): Issue[] {
   const number = normInvoiceNumber(payload.invoice_number);
@@ -148,13 +166,15 @@ export function accountingDuplicates(
         });
       continue;
     }
-    const fields = ['issue_date', 'due_date', 'subtotal', 'tax_amount', 'total_amount'] as const;
-    const differences = fields.filter((f) => record[f] !== payload[f]);
+    // GET /invoices returns a summary, so line count is the only line-level evidence.
+    const summary = { ...payload, line_count: payload.lines.length };
+    const fields = ['issue_date', 'due_date', 'subtotal', 'tax_amount', 'total_amount', 'line_count'] as const;
+    const differences = fields.filter((f) => record[f] !== summary[f]);
     if (!differences.length) {
       issues.push({
         code: 'ALREADY_IN_ACCOUNTING',
         severity: 'duplicate',
-        message: `Already registered in the accounting system as ${record.accounting_id} with the same amounts and dates.`,
+        message: `Already registered in the accounting system as ${record.accounting_id} with the same dates, amounts and line count.`,
       });
       continue;
     }
@@ -163,7 +183,7 @@ export function accountingDuplicates(
       code: 'ACCOUNTING_CONFLICT',
       severity: 'hold',
       message: `The accounting system already has invoice number "${record.invoice_number}" for this supplier (${record.accounting_id}), with different values. It may be a corrected reissue or a mistake; a person must decide.`,
-      printed: differences.map((f) => `${f} ${show(payload[f])}`).join(', '),
+      printed: differences.map((f) => `${f} ${show(summary[f])}`).join(', '),
       calculated: `in accounting: ${differences.map((f) => `${f} ${show(record[f])}`).join(', ')}`,
     });
   }

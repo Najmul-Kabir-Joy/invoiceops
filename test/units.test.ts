@@ -265,6 +265,7 @@ describe('duplicate keys', () => {
     const sent = {
       partner_code: 'P-1',
       invoice_number: 'a-1 ',
+      lines: [{ description: 'Service', quantity: null, unit: '式', unit_price: null, amount: 10000, tax_code: 'T10' }],
       issue_date: '2026-01-05',
       due_date: '2026-02-05',
       subtotal: 10000,

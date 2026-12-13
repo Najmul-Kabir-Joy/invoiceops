@@ -7,7 +7,7 @@
 // to make an invoice ready.
 
 import type { Partner, TaxCode } from './accounting.ts';
-import type { Amount, Draft } from './convert.ts';
+import type { Amount, Draft, DraftLine } from './convert.ts';
 import { isRealIsoDate, normKey, normRegistrationNumber, parseAmount, yen } from './normalise.ts';
 import type { PdfMark } from './pdf.ts';
 import { matchSupplier, type SupplierMatch } from './supplier.ts';
@@ -23,7 +23,7 @@ export interface Issue {
   /** Arithmetic (checks 3-7) and text-layer (check 8) failures can trigger a second look. */
   area?: 'arithmetic' | 'text';
   /** Holds that only a person can clear, with a written reason. */
-  clearWith?: 'handwriting' | 'unclear' | 'possibleDuplicate' | 'readings' | 'textLayer' | 'pdfMarks' | 'pages';
+  clearWith?: 'handwriting' | 'unclear' | 'possibleDuplicate' | 'readings' | 'textLayer' | 'pdfMarks' | 'pages' | 'units';
   /** For a PDF-text hold: the values not found, which an acknowledgement must name. */
   values?: string[];
   matchKey?: string;
@@ -38,8 +38,9 @@ export interface CheckContext {
   textLayer: string | null;
   /** Annotations found on a PDF's pages at intake (none for images). */
   pdfMarks?: PdfMark[];
-  /** The PDF's real page count, counted at intake (null for images). */
+  /** Counted at intake. Each uploaded image is one page. */
   pages?: number | null;
+  isImage?: boolean;
   /** How many pages the model said it read, from its first reading (principal review M3). */
   pageCountSeen?: number | null;
 }
@@ -53,6 +54,18 @@ export interface CheckResult {
 
 export function headlineMismatch(d: Draft): boolean {
   return d.headlineTotal.value != null && d.total.value != null && d.headlineTotal.value !== d.total.value;
+}
+
+// A genuine lump sum has neither quantity nor unit price. A printed but
+// unreadable value, a zero or a later edit is evidence against that assumption.
+export function needsUnitReview(line: DraftLine): boolean {
+  return (
+    line.unitFilledByRule && !line.unitReviewReason && [line.quantity, line.unitPrice].some((a) => a.value != null || !!a.printed?.trim())
+  );
+}
+
+export function pageCountMismatch(pages: number | null | undefined, seen: number | null | undefined): boolean {
+  return pages != null && seen != null && seen !== pages;
 }
 
 export function runChecks(d: Draft, ctx: CheckContext): CheckResult {
@@ -286,16 +299,19 @@ export function runChecks(d: Draft, ctx: CheckContext): CheckResult {
       );
   }
 
-  // Pages: the model reports how many pages it read. Fewer than the PDF has means lines or totals on
-  // the other pages may be missing, which the arithmetic would not notice if what was read adds up.
-  // Agreement is weak evidence only: it is the model's own report.
-  if (ctx.pages != null && ctx.pageCountSeen != null && ctx.pageCountSeen < ctx.pages) {
-    const what = `The PDF has ${ctx.pages} pages, but the model reported reading ${ctx.pageCountSeen}`;
+  // Agreement alone cannot prove coverage. A contradiction always needs a person.
+  const seen = ctx.pageCountSeen ?? d.pageCountSeen;
+  if (pageCountMismatch(ctx.pages, seen)) {
+    const source = ctx.isImage ? 'The image has 1 page' : `The PDF has ${ctx.pages} page${ctx.pages === 1 ? '' : 's'}`;
+    const what = `${source}, but the model reported reading ${seen}`;
     if (d.acknowledgements.pages) info('PAGES_REVIEWED', `${what}; every page checked by a person: ${d.acknowledgements.pages}`);
-    else
-      hold('PAGES_NOT_READ', `${what}. Lines or totals on the other pages may be missing: check every page against the fields and lines.`, {
-        clearWith: 'pages',
-      });
+    else {
+      const advice =
+        seen != null && seen > 0 && ctx.pages != null && seen < ctx.pages
+          ? 'Lines or totals on the other pages may be missing: check every page against the fields and lines.'
+          : 'The page count is inconsistent. Compare every page with the draft for missing or extra entries.';
+      hold('PAGES_NOT_READ', `${what}. ${advice}`, { clearWith: 'pages' });
+    }
   }
 
   // Second look read some values differently: both readings are shown and a person decides.
@@ -387,8 +403,15 @@ export function runChecks(d: Draft, ctx: CheckContext): CheckResult {
 
   // Rules applied by code, shown so nobody mistakes them for something printed.
   d.lines.forEach((l, i) => {
-    if (l.unitFilledByRule)
-      info('UNIT_FILLED_BY_RULE', `Line ${i + 1}: no unit printed; 式 entered by rule because the accounting system requires a unit.`);
+    if (!l.unitFilledByRule) return;
+    if (needsUnitReview(l))
+      hold(
+        'UNIT_REVIEW_REQUIRED',
+        `Line ${i + 1} has a quantity or unit price but no unit was read. Check the original and enter the unit or explain why 式 is correct.`,
+        { clearWith: 'units' },
+      );
+    else if (l.unitReviewReason) info('UNIT_REVIEWED', `Line ${i + 1} uses 式 after review. ${l.unitReviewReason}`);
+    else info('UNIT_FILLED_BY_RULE', `Line ${i + 1} has no unit, quantity or unit price. 式 is the default for a lump sum.`);
   });
   if (d.lines.some((l) => l.taxRateFilledByRule)) {
     info('TAX_RATE_FILLED_BY_RULE', 'Lines show no tax rate of their own; the single rate printed on the invoice was applied to them.');

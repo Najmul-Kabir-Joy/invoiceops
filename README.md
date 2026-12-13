@@ -8,8 +8,8 @@ pre-authorized batch with `--register`. The app never adjusts amounts to make th
 **Quick evaluation.** Run `npm start` from the repository root or the extracted ZIP. Open <http://localhost:3100>.
 The [demo](docs/demo/README.md) shows the current confirmation screen with fixed readings and an earlier live run. For a repeatable check
 without model charges, run `npm test` after installation. It exercises the real bundled
-accounting API with fixed readings. The tests in `test/approval.test.ts` and `test/remediation.test.ts` check what
-reached the ledger after edits, competing confirmations and corrected reissues.
+accounting API with fixed readings. The tests in `test/approval.test.ts`, `test/accounting-review.test.ts`
+and `test/remediation.test.ts` check what reached the ledger after edits, competing confirmations and corrected reissues.
 
 ## Experimental evidence
 
@@ -133,10 +133,9 @@ read again ("Read again" on its page). The daily ceiling counts the call once, r
    (one the invoice's registration number, or failing that its printed name, supports),
    or clear a hold that only a person can clear (handwriting, marks added to a PDF, unclear
    fields, a possible duplicate, two readings that differ, PDF text that differs from a correct
-   reading). A written reason is required for every change except a
-   line's description or unit: amounts, dates, the invoice number, the registration number, the
-   printed supplier name, the supplier choice and the currency all need one, as does clearing a
-   hold. Saving keeps every earlier version and runs every check again. A registered invoice, or
+   reading). Record a reason when clearing a hold or changing any field except an ordinary
+   description or unit. A correction to a flagged unit also requires a reason.
+   Saving keeps every earlier version and runs every check again. A registered invoice, or
    one whose registration is unknown, can no longer be edited or re-checked.
 4. **Register** one invoice from its review screen, or select ready invoices on the list and
    press "Register selected". A confirmation step on the page lists each invoice (supplier,
@@ -146,8 +145,9 @@ read again ("Read again" on its page). The daily ceiling counts the call once, r
    own list, immediately before sending. Changes disable registration and recheck until
    saved or undone. Stale approvals are skipped. A stale save leaves the form intact for
    comparison with a fresh copy. A read or write authorization failure stops the selection.
-   Review the results before trying the remaining rows. The
-   accounting system's reply and the invoice's new status are saved together, in one database
+   Review each batch result. If a successful receipt differs, the result names the accounting
+   ID and shows each value sent and returned. Check the record with accounting. Do not resend.
+   The accounting system's reply and the invoice's new status are saved together, in one database
    transaction: after a crash or restart, an invoice the accounting system confirmed is shown as
    registered, and one whose sending was interrupted is "registration unknown" and is never sent
    again. Check with accounting using supplier, invoice number, dates, total and the attempt
@@ -191,9 +191,13 @@ retry is labelled as history.
   are shown on the review screen. If the reading is right and the PDF's text is what differs
   (letter-spaced digits, OCR errors), a person can clear the hold with a written reason; the
   acknowledgement names the values it covers, and any other value that goes missing is held again.
-- Pages: the model reports how many pages it read. If that is fewer than the PDF has, the invoice
-  is held (PAGES_NOT_READ) until a person has checked every page, since the arithmetic would not
-  notice lines missing from an unread page. Agreement is weak evidence only: it is the model's word.
+- The reported page count must equal the PDF page count or one for an image. Check the entire
+  original for missing or extra entries and record a reason for any mismatch. A matching count
+  alone cannot establish that the reader saw every line.
+- When no unit is read, the app shows 式. On a lump sum with both quantity and unit price
+  blank, those fields stay blank and the default is informational. If either field has a
+  value, including zero, check the unit on the original. Enter the correct unit or explicitly
+  confirm 式 for the flagged lines with a reason. Editing a reviewed line reopens the check.
 - Marks added to a PDF in a viewer (typed comments, drawings, sticky notes, stamps, highlights,
   form fields and the like) are read from the file at intake, independently of the model, and the
   invoice is held for a person; web links and pop-ups are ignored. Each mark is listed on the
@@ -235,14 +239,15 @@ retry is labelled as history.
   blocks another copy. A successful attempt still counts after the mock loses its list.
   A known rejection permits a new decision after correction and fresh checks. This guarantee
   covers one retained local database. Other accounting clients can race the final request.
-  For unsent copies, matching dates and amounts give precedence to the first completed
-  extraction. A headline that contradicts the total on either copy holds both. Different
-  dates or amounts block both local copies as possible reissues. Compare the originals and
-  consult accounting if neither contains a transcription error. The app cannot cancel a
-  registered invoice. Unresolved marks, handwriting, unclear fields or conflicting readings on
-  either copy require review before posting. Resolve the flagged copy and recheck its peer.
-  Different numbers with the same supplier, total and issue date require
-  a recorded decision on the listed local and accounting matches. New matches reopen review.
+  For unsent copies, the first completed reading takes precedence only when the currency,
+  dates, totals, tax groups and ordered lines agree. The comparison includes descriptions,
+  quantities, units, unit prices, amounts and tax rates. A conflicting headline or unresolved
+  evidence on either copy also blocks posting. Compare both originals and consult accounting
+  about genuine reissues. The accounting list exposes dates, amounts and line count but no
+  individual lines. A matching summary cannot establish that line details agree.
+  Different numbers with the same supplier, total and issue date require a recorded decision
+  for each affected invoice. Both local rows refresh when the match appears or disappears.
+  A new match or a change to the local details being compared requires a fresh decision.
 - A masked invoice identifier or line is held for manual review. A valid business identifier
   that resembles a credential can trigger this protection. A placeholder cannot be posted.
 - Dates must be real and year zero is invalid. Only a recognized Japanese weekday suffix is
