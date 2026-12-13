@@ -1,0 +1,369 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    14px / 1.45 system-ui,
+    -apple-system,
+    "Hiragino Sans",
+    "Noto Sans JP",
+    sans-serif;
+  color: #1d2330;
+  background: #f5f6f8;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  background: #1d2330;
+  color: #fff;
+}
+header .brand {
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+#setup {
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.pill {
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #2f3747;
+}
+.pill.bad {
+  background: #b3261e;
+}
+.pill.ok {
+  background: #2e6b3a;
+}
+main {
+  padding: 16px 20px;
+}
+h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+h3 {
+  margin: 16px 0 6px;
+  font-size: 15px;
+}
+button {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid #a9b0bd;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+button.primary {
+  background: #1f5fbf;
+  border-color: #1f5fbf;
+  color: #fff;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.drop {
+  border: 2px dashed #a9b0bd;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fff;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.drop.over {
+  border-color: #1f5fbf;
+  background: #eef4ff;
+}
+.counts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 12px;
+}
+.count {
+  background: #fff;
+  border: 1px solid #d5d9e0;
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: #fff;
+}
+th,
+td {
+  border-bottom: 1px solid #e3e6eb;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #eef0f3;
+  font-weight: 600;
+  font-size: 13px;
+}
+td.num,
+th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+tr.clickable:hover {
+  background: #f2f6fd;
+  cursor: pointer;
+}
+.status {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.s-ready {
+  background: #d8f0dc;
+  color: #1e5a2a;
+}
+.s-held {
+  background: #ffe9c7;
+  color: #7a4a00;
+}
+.s-duplicate {
+  background: #e6e0f5;
+  color: #4b3587;
+}
+.s-registered {
+  background: #d6e6ff;
+  color: #173f7a;
+}
+.s-registration_unknown {
+  background: #ffd6d6;
+  color: #8a1c1c;
+}
+.s-failed {
+  background: #f3d3d3;
+  color: #7d1f1f;
+}
+.s-processing {
+  background: #e5e7eb;
+  color: #374151;
+}
+.reason {
+  color: #4b5563;
+  font-size: 13px;
+  max-width: 520px;
+}
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 8px 0;
+  flex-wrap: wrap;
+}
+.message {
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin: 8px 0;
+  background: #fff;
+  border: 1px solid #d5d9e0;
+  white-space: pre-wrap;
+}
+.message.warn {
+  border-color: #b26a00;
+  background: #fff8e6;
+  color: #5c3700;
+}
+.message.error {
+  border-color: #b3261e;
+  color: #8a1c1c;
+}
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+/* The original stays in view while the fields scroll. An image is fitted inside the frame both
+   ways, so the whole page (including handwriting at its edges) is visible at once; the
+   full-size link above it is for detail. */
+.original {
+  width: 100%;
+  height: calc(100vh - 100px);
+  border: 1px solid #d5d9e0;
+  background: #fff;
+  position: sticky;
+  top: 8px;
+}
+div.original {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+}
+.original img {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+  object-position: top center;
+}
+/* Narrow windows: the original above the fields, one column. */
+@media (max-width: 900px) {
+  .review {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .original {
+    position: static;
+    height: 75vh;
+  }
+}
+.scroll-x {
+  overflow-x: auto;
+}
+.confirm {
+  border-color: #1f5fbf;
+  margin: 8px 0;
+}
+.confirm table {
+  margin: 8px 0;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #d5d9e0;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.issue {
+  border-left: 4px solid #a9b0bd;
+  padding: 6px 10px;
+  margin: 6px 0;
+  background: #fafbfc;
+}
+.issue.hold {
+  border-color: #d97706;
+}
+.issue.duplicate {
+  border-color: #6d4fc2;
+}
+.issue.info {
+  border-color: #9ca3af;
+  color: #4b5563;
+}
+.issue .code {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  color: #6b7280;
+}
+.issue .vs {
+  font-size: 13px;
+  margin-top: 2px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 6px 10px;
+  align-items: center;
+}
+.grid label {
+  font-weight: 600;
+  font-size: 13px;
+}
+input[type="text"],
+select,
+textarea {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid #a9b0bd;
+  border-radius: 4px;
+  width: 100%;
+}
+td input[type="text"] {
+  min-width: 56px;
+}
+.printed {
+  font-size: 12px;
+  color: #6b7280;
+}
+.lines td {
+  padding: 3px 4px;
+}
+.lines input {
+  padding: 2px 4px;
+}
+.small {
+  font-size: 12px;
+  color: #6b7280;
+}
+.ack {
+  margin: 6px 0;
+}
+details {
+  margin: 6px 0;
+}
+pre {
+  background: #f3f4f6;
+  padding: 8px;
+  overflow: auto;
+  max-height: 300px;
+  font-size: 12px;
+}
+.marks {
+  border-left: 4px solid #d97706;
+  background: #fff7ea;
+  padding: 6px 10px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.marks ul {
+  margin: 4px 0 0 18px;
+  padding: 0;
+}
+.spaced {
+  margin-top: 12px;
+}
+/* A visible focus ring for keyboard users (QA D02). Last, so no later rule overrides it. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  main {
+    padding: 10px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .toolbar {
+    flex-wrap: wrap;
+  }
+  .panel,
+  .toolbar,
+  #setup,
+  .message {
+    overflow-wrap: anywhere;
+  }
+  .confirm,
+  details {
+    overflow-x: auto;
+  }
+  input[type="file"] {
+    max-width: 100%;
+  }
+}

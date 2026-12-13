@@ -1,0 +1,44 @@
+{
+  "note": "Hand-written stand-in for a model reading, for tests only. Values as printed on the page.",
+  "sha256": "e23134068c7d25e5ff08b3637b539fae94cff4cba4b3a11121326887173b9e41",
+  "output": {
+    "is_invoice": true,
+    "supplier_name": "有限会社佐藤商店",
+    "registration_number": "T2020002000202",
+    "invoice_number": "SATO-260205",
+    "issue_date": "令和8年2月5日",
+    "due_date": "令和8年3月31日",
+    "currency": "JPY",
+    "headline_total": "125,070",
+    "lines": [
+      {
+        "description": "清掃用品一式",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "tax_rate": null,
+        "amount": "34,500"
+      },
+      {
+        "description": "トイレットペーパー",
+        "quantity": "40",
+        "unit": "箱",
+        "unit_price": "1,980",
+        "tax_rate": null,
+        "amount": "79,200"
+      }
+    ],
+    "subtotal": "113,700",
+    "tax_rows": [
+      {
+        "rate": "10%",
+        "base": "113,700",
+        "tax": "11,370"
+      }
+    ],
+    "total": "125,070",
+    "handwriting": [],
+    "unclear_fields": [],
+    "page_count_seen": 1
+  }
+}

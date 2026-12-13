@@ -1,0 +1,52 @@
+{
+  "note": "Hand-written stand-in for a model reading of test-inputs/outside-layout-01.png, for tests only.",
+  "sha256": "2398a1c08906888ea0d612a3aca1ca6949e7bad9a5ac87c50285b9b33ac9fe87",
+  "output": {
+    "is_invoice": true,
+    "supplier_name": "みらいITソリューションズ株式会社",
+    "registration_number": "T5050005000505",
+    "invoice_number": "MIT-2026-031",
+    "issue_date": "令和8年3月2日",
+    "due_date": "2026/04/30",
+    "currency": "JPY",
+    "headline_total": "¥111,474-",
+    "lines": [
+      {
+        "description": "クラウド利用料（3月分）",
+        "quantity": "1",
+        "unit": "式",
+        "unit_price": "80,000",
+        "tax_rate": "10%",
+        "amount": "80,000"
+      },
+      {
+        "description": "追加ストレージ",
+        "quantity": "2",
+        "unit": "TB",
+        "unit_price": "4,500",
+        "tax_rate": "10%",
+        "amount": "9,000"
+      },
+      {
+        "description": "出張費（実費）",
+        "quantity": null,
+        "unit": null,
+        "unit_price": null,
+        "tax_rate": "10%",
+        "amount": "12,340"
+      }
+    ],
+    "subtotal": "101,340",
+    "tax_rows": [
+      {
+        "rate": "10%",
+        "base": "101,340",
+        "tax": "10,134"
+      }
+    ],
+    "total": "111,474",
+    "handwriting": [],
+    "unclear_fields": [],
+    "page_count_seen": 1
+  }
+}

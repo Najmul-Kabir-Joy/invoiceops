@@ -2,3 +2,6 @@
 /TAKE_HOME.md -text
 /accounting_api.py -text
 /invoices/** binary
+
+# PDF test fixtures can contain text streams with significant whitespace.
+/test-inputs/**/*.pdf binary

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    // Our own code and configuration only; generated test inputs, docs and the supplied API are left as they are.
+    "includes": ["src/**", "public/**", "test/**", "tools/**", "scripts/**", "*.json", "*.jsonc", "!package-lock.json"]
+  },
+  "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 140 },
+  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } },
+  "assist": { "enabled": true, "actions": { "source": { "organizeImports": "on" } } },
+  "overrides": [
+    {
+      "includes": ["test/**", "tools/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            // Tests and the evidence tool read the app's JSON responses; a wrong assumption about their shape fails loudly.
+            "noExplicitAny": "off"
+          },
+          "style": {
+            // Same reason: a value the test expects to exist is asserted by the test itself.
+            "noNonNullAssertion": "off"
+          }
+        }
+      }
+    }
+  ]
+}

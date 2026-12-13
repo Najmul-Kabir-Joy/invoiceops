@@ -1,0 +1,3 @@
+# Keep secrets and local data out of Cursor's index and context.
+.env
+data/

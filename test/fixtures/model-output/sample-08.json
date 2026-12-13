@@ -1,0 +1,60 @@
+{
+  "note": "Hand-written stand-in for a model reading, for tests only. Values as printed on the page.",
+  "sha256": "a004d02759f4841f024e19581721a0c3cd18d7f7352c35d6a833bdbcaf0da651",
+  "output": {
+    "is_invoice": true,
+    "supplier_name": "東京フーズ株式会社",
+    "registration_number": "T3030003000303",
+    "invoice_number": "TF-2026-0125",
+    "issue_date": "2026年1月25日",
+    "due_date": "2026年2月25日",
+    "currency": "JPY",
+    "headline_total": "118,936",
+    "lines": [
+      {
+        "description": "冷凍食材セット",
+        "quantity": "12",
+        "unit": "箱",
+        "unit_price": "8,600",
+        "tax_rate": "8%",
+        "amount": "103,200"
+      },
+      {
+        "description": "保冷配送料",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "tax_rate": "10%",
+        "amount": "6,800"
+      }
+    ],
+    "subtotal": "110,000",
+    "tax_rows": [
+      {
+        "rate": "10%",
+        "base": "6,800",
+        "tax": "680"
+      },
+      {
+        "rate": "8%",
+        "base": "103,200",
+        "tax": "8,256"
+      }
+    ],
+    "total": "118,936",
+    "handwriting": [
+      {
+        "text": "至急",
+        "location": "after the addressee line, blue ink",
+        "apparent_meaning": "urgent"
+      },
+      {
+        "text": "→ 3/15 に変更",
+        "location": "beside the due date, over the bank account line, red ink",
+        "apparent_meaning": "due date changed to 3/15"
+      }
+    ],
+    "unclear_fields": [],
+    "page_count_seen": 1
+  }
+}

@@ -1,0 +1,3171 @@
+{
+  "started": "2026-12-11T08:27:47.129Z",
+  "app": "http://localhost:3100",
+  "model": "openai/gpt-6-luna",
+  "rows": [
+    {
+      "file": "invoice_01.pdf",
+      "id": 1,
+      "alreadyUploaded": false,
+      "status": "registered",
+      "reason": "Registered as ACC-0001.",
+      "holdCodes": [],
+      "supplier": "株式会社山田製作所",
+      "invoiceNumber": "YM-2026-0107",
+      "total": 334400,
+      "accountingId": "ACC-0001",
+      "kind": "text_pdf",
+      "pages": 1,
+      "processingMs": 7080,
+      "model": "gpt-6-luna",
+      "inputTokens": 1806,
+      "outputTokens": 359,
+      "modelMs": 6944,
+      "secondLook": false,
+      "expectedOutcome": "ready",
+      "comparison": [
+        {
+          "field": "supplier name",
+          "expected": "株式会社山田製作所",
+          "read": "株式会社山田製作所",
+          "match": true
+        },
+        {
+          "field": "registration number",
+          "expected": "T1010001000101",
+          "read": "T1010001000101",
+          "match": true
+        },
+        {
+          "field": "invoice number",
+          "expected": "YM-2026-0107",
+          "read": "YM-2026-0107",
+          "match": true
+        },
+        {
+          "field": "issue date",
+          "expected": "2026-01-07",
+          "read": "2026-01-07",
+          "match": true
+        },
+        {
+          "field": "due date",
+          "expected": "2026-02-28",
+          "read": "2026-02-28",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "JPY",
+          "read": "JPY",
+          "match": true
+        },
+        {
+          "field": "subtotal",
+          "expected": 304000,
+          "read": 304000,
+          "match": true
+        },
+        {
+          "field": "total",
+          "expected": 334400,
+          "read": 334400,
+          "match": true
+        },
+        {
+          "field": "tax 10% base",
+          "expected": 304000,
+          "read": 304000,
+          "match": true
+        },
+        {
+          "field": "tax 10% amount",
+          "expected": 30400,
+          "read": 30400,
+          "match": true
+        },
+        {
+          "field": "line count",
+          "expected": 3,
+          "read": 3,
+          "match": true
+        },
+        {
+          "field": "line 1 description",
+          "expected": "精密部品A-100",
+          "read": "精密部品A-100",
+          "match": true
+        },
+        {
+          "field": "line 1 quantity",
+          "expected": 120,
+          "read": 120,
+          "match": true
+        },
+        {
+          "field": "line 1 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 1 unit price",
+          "expected": 1250,
+          "read": 1250,
+          "match": true
+        },
+        {
+          "field": "line 1 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 1 amount",
+          "expected": 150000,
+          "read": 150000,
+          "match": true
+        },
+        {
+          "field": "line 2 description",
+          "expected": "精密部品B-220",
+          "read": "精密部品B-220",
+          "match": true
+        },
+        {
+          "field": "line 2 quantity",
+          "expected": 40,
+          "read": 40,
+          "match": true
+        },
+        {
+          "field": "line 2 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 2 unit price",
+          "expected": 3400,
+          "read": 3400,
+          "match": true
+        },
+        {
+          "field": "line 2 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 2 amount",
+          "expected": 136000,
+          "read": 136000,
+          "match": true
+        },
+        {
+          "field": "line 3 description",
+          "expected": "梱包・輸送費",
+          "read": "梱包・輸送費",
+          "match": true
+        },
+        {
+          "field": "line 3 quantity",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 3 unit",
+          "expected": "式",
+          "read": "式",
+          "match": true
+        },
+        {
+          "field": "line 3 unit price",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 3 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 3 amount",
+          "expected": 18000,
+          "read": 18000,
+          "match": true
+        },
+        {
+          "field": "handwriting notes",
+          "expected": 0,
+          "read": 0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "file": "invoice_02.pdf",
+      "id": 2,
+      "alreadyUploaded": false,
+      "status": "registered",
+      "reason": "Registered as ACC-0002.",
+      "holdCodes": [],
+      "supplier": "大阪機械工業株式会社",
+      "invoiceNumber": "OSK-26-0112",
+      "total": 1560988,
+      "accountingId": "ACC-0002",
+      "kind": "text_pdf",
+      "pages": 2,
+      "processingMs": 12992,
+      "model": "gpt-6-luna",
+      "inputTokens": 3001,
+      "outputTokens": 1809,
+      "modelMs": 12902,
+      "secondLook": false,
+      "expectedOutcome": "ready",
+      "comparison": [
+        {
+          "field": "supplier name",
+          "expected": "大阪機械工業株式会社",
+          "read": "大阪機械工業株式会社",
+          "match": true
+        },
+        {
+          "field": "registration number",
+          "expected": "T4040004000404",
+          "read": "T4040004000404",
+          "match": true
+        },
+        {
+          "field": "invoice number",
+          "expected": "OSK-26-0112",
+          "read": "OSK-26-0112",
+          "match": true
+        },
+        {
+          "field": "issue date",
+          "expected": "2026-01-12",
+          "read": "2026-01-12",
+          "match": true
+        },
+        {
+          "field": "due date",
+          "expected": "2026-02-20",
+          "read": "2026-02-20",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "JPY",
+          "read": "JPY",
+          "match": true
+        },
+        {
+          "field": "subtotal",
+          "expected": 1419080,
+          "read": 1419080,
+          "match": true
+        },
+        {
+          "field": "total",
+          "expected": 1560988,
+          "read": 1560988,
+          "match": true
+        },
+        {
+          "field": "tax 10% base",
+          "expected": 1419080,
+          "read": 1419080,
+          "match": true
+        },
+        {
+          "field": "tax 10% amount",
+          "expected": 141908,
+          "read": 141908,
+          "match": true
+        },
+        {
+          "field": "line count",
+          "expected": 26,
+          "read": 26,
+          "match": true
+        },
+        {
+          "field": "line 1 description",
+          "expected": "治具部材 No.001",
+          "read": "治具部材 No.001",
+          "match": true
+        },
+        {
+          "field": "line 1 quantity",
+          "expected": 6,
+          "read": 6,
+          "match": true
+        },
+        {
+          "field": "line 1 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 1 unit price",
+          "expected": 930,
+          "read": 930,
+          "match": true
+        },
+        {
+          "field": "line 1 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 1 amount",
+          "expected": 5580,
+          "read": 5580,
+          "match": true
+        },
+        {
+          "field": "line 2 description",
+          "expected": "治具部材 No.002",
+          "read": "治具部材 No.002",
+          "match": true
+        },
+        {
+          "field": "line 2 quantity",
+          "expected": 7,
+          "read": 7,
+          "match": true
+        },
+        {
+          "field": "line 2 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 2 unit price",
+          "expected": 1060,
+          "read": 1060,
+          "match": true
+        },
+        {
+          "field": "line 2 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 2 amount",
+          "expected": 7420,
+          "read": 7420,
+          "match": true
+        },
+        {
+          "field": "line 3 description",
+          "expected": "治具部材 No.003",
+          "read": "治具部材 No.003",
+          "match": true
+        },
+        {
+          "field": "line 3 quantity",
+          "expected": 8,
+          "read": 8,
+          "match": true
+        },
+        {
+          "field": "line 3 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 3 unit price",
+          "expected": 1190,
+          "read": 1190,
+          "match": true
+        },
+        {
+          "field": "line 3 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 3 amount",
+          "expected": 9520,
+          "read": 9520,
+          "match": true
+        },
+        {
+          "field": "line 4 description",
+          "expected": "治具部材 No.004",
+          "read": "治具部材 No.004",
+          "match": true
+        },
+        {
+          "field": "line 4 quantity",
+          "expected": 9,
+          "read": 9,
+          "match": true
+        },
+        {
+          "field": "line 4 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 4 unit price",
+          "expected": 1320,
+          "read": 1320,
+          "match": true
+        },
+        {
+          "field": "line 4 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 4 amount",
+          "expected": 11880,
+          "read": 11880,
+          "match": true
+        },
+        {
+          "field": "line 5 description",
+          "expected": "治具部材 No.005",
+          "read": "治具部材 No.005",
+          "match": true
+        },
+        {
+          "field": "line 5 quantity",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 5 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 5 unit price",
+          "expected": 1450,
+          "read": 1450,
+          "match": true
+        },
+        {
+          "field": "line 5 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 5 amount",
+          "expected": 14500,
+          "read": 14500,
+          "match": true
+        },
+        {
+          "field": "line 6 description",
+          "expected": "治具部材 No.006",
+          "read": "治具部材 No.006",
+          "match": true
+        },
+        {
+          "field": "line 6 quantity",
+          "expected": 11,
+          "read": 11,
+          "match": true
+        },
+        {
+          "field": "line 6 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 6 unit price",
+          "expected": 1580,
+          "read": 1580,
+          "match": true
+        },
+        {
+          "field": "line 6 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 6 amount",
+          "expected": 17380,
+          "read": 17380,
+          "match": true
+        },
+        {
+          "field": "line 7 description",
+          "expected": "治具部材 No.007",
+          "read": "治具部材 No.007",
+          "match": true
+        },
+        {
+          "field": "line 7 quantity",
+          "expected": 12,
+          "read": 12,
+          "match": true
+        },
+        {
+          "field": "line 7 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 7 unit price",
+          "expected": 1710,
+          "read": 1710,
+          "match": true
+        },
+        {
+          "field": "line 7 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 7 amount",
+          "expected": 20520,
+          "read": 20520,
+          "match": true
+        },
+        {
+          "field": "line 8 description",
+          "expected": "治具部材 No.008",
+          "read": "治具部材 No.008",
+          "match": true
+        },
+        {
+          "field": "line 8 quantity",
+          "expected": 13,
+          "read": 13,
+          "match": true
+        },
+        {
+          "field": "line 8 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 8 unit price",
+          "expected": 1840,
+          "read": 1840,
+          "match": true
+        },
+        {
+          "field": "line 8 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 8 amount",
+          "expected": 23920,
+          "read": 23920,
+          "match": true
+        },
+        {
+          "field": "line 9 description",
+          "expected": "治具部材 No.009",
+          "read": "治具部材 No.009",
+          "match": true
+        },
+        {
+          "field": "line 9 quantity",
+          "expected": 14,
+          "read": 14,
+          "match": true
+        },
+        {
+          "field": "line 9 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 9 unit price",
+          "expected": 1970,
+          "read": 1970,
+          "match": true
+        },
+        {
+          "field": "line 9 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 9 amount",
+          "expected": 27580,
+          "read": 27580,
+          "match": true
+        },
+        {
+          "field": "line 10 description",
+          "expected": "治具部材 No.010",
+          "read": "治具部材 No.010",
+          "match": true
+        },
+        {
+          "field": "line 10 quantity",
+          "expected": 15,
+          "read": 15,
+          "match": true
+        },
+        {
+          "field": "line 10 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 10 unit price",
+          "expected": 2100,
+          "read": 2100,
+          "match": true
+        },
+        {
+          "field": "line 10 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 10 amount",
+          "expected": 31500,
+          "read": 31500,
+          "match": true
+        },
+        {
+          "field": "line 11 description",
+          "expected": "治具部材 No.011",
+          "read": "治具部材 No.011",
+          "match": true
+        },
+        {
+          "field": "line 11 quantity",
+          "expected": 16,
+          "read": 16,
+          "match": true
+        },
+        {
+          "field": "line 11 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 11 unit price",
+          "expected": 2230,
+          "read": 2230,
+          "match": true
+        },
+        {
+          "field": "line 11 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 11 amount",
+          "expected": 35680,
+          "read": 35680,
+          "match": true
+        },
+        {
+          "field": "line 12 description",
+          "expected": "治具部材 No.012",
+          "read": "治具部材 No.012",
+          "match": true
+        },
+        {
+          "field": "line 12 quantity",
+          "expected": 17,
+          "read": 17,
+          "match": true
+        },
+        {
+          "field": "line 12 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 12 unit price",
+          "expected": 2360,
+          "read": 2360,
+          "match": true
+        },
+        {
+          "field": "line 12 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 12 amount",
+          "expected": 40120,
+          "read": 40120,
+          "match": true
+        },
+        {
+          "field": "line 13 description",
+          "expected": "治具部材 No.013",
+          "read": "治具部材 No.013",
+          "match": true
+        },
+        {
+          "field": "line 13 quantity",
+          "expected": 18,
+          "read": 18,
+          "match": true
+        },
+        {
+          "field": "line 13 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 13 unit price",
+          "expected": 2490,
+          "read": 2490,
+          "match": true
+        },
+        {
+          "field": "line 13 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 13 amount",
+          "expected": 44820,
+          "read": 44820,
+          "match": true
+        },
+        {
+          "field": "line 14 description",
+          "expected": "治具部材 No.014",
+          "read": "治具部材 No.014",
+          "match": true
+        },
+        {
+          "field": "line 14 quantity",
+          "expected": 19,
+          "read": 19,
+          "match": true
+        },
+        {
+          "field": "line 14 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 14 unit price",
+          "expected": 2620,
+          "read": 2620,
+          "match": true
+        },
+        {
+          "field": "line 14 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 14 amount",
+          "expected": 49780,
+          "read": 49780,
+          "match": true
+        },
+        {
+          "field": "line 15 description",
+          "expected": "治具部材 No.015",
+          "read": "治具部材 No.015",
+          "match": true
+        },
+        {
+          "field": "line 15 quantity",
+          "expected": 20,
+          "read": 20,
+          "match": true
+        },
+        {
+          "field": "line 15 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 15 unit price",
+          "expected": 2750,
+          "read": 2750,
+          "match": true
+        },
+        {
+          "field": "line 15 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 15 amount",
+          "expected": 55000,
+          "read": 55000,
+          "match": true
+        },
+        {
+          "field": "line 16 description",
+          "expected": "治具部材 No.016",
+          "read": "治具部材 No.016",
+          "match": true
+        },
+        {
+          "field": "line 16 quantity",
+          "expected": 21,
+          "read": 21,
+          "match": true
+        },
+        {
+          "field": "line 16 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 16 unit price",
+          "expected": 2880,
+          "read": 2880,
+          "match": true
+        },
+        {
+          "field": "line 16 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 16 amount",
+          "expected": 60480,
+          "read": 60480,
+          "match": true
+        },
+        {
+          "field": "line 17 description",
+          "expected": "治具部材 No.017",
+          "read": "治具部材 No.017",
+          "match": true
+        },
+        {
+          "field": "line 17 quantity",
+          "expected": 22,
+          "read": 22,
+          "match": true
+        },
+        {
+          "field": "line 17 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 17 unit price",
+          "expected": 3010,
+          "read": 3010,
+          "match": true
+        },
+        {
+          "field": "line 17 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 17 amount",
+          "expected": 66220,
+          "read": 66220,
+          "match": true
+        },
+        {
+          "field": "line 18 description",
+          "expected": "治具部材 No.018",
+          "read": "治具部材 No.018",
+          "match": true
+        },
+        {
+          "field": "line 18 quantity",
+          "expected": 23,
+          "read": 23,
+          "match": true
+        },
+        {
+          "field": "line 18 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 18 unit price",
+          "expected": 3140,
+          "read": 3140,
+          "match": true
+        },
+        {
+          "field": "line 18 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 18 amount",
+          "expected": 72220,
+          "read": 72220,
+          "match": true
+        },
+        {
+          "field": "line 19 description",
+          "expected": "治具部材 No.019",
+          "read": "治具部材 No.019",
+          "match": true
+        },
+        {
+          "field": "line 19 quantity",
+          "expected": 24,
+          "read": 24,
+          "match": true
+        },
+        {
+          "field": "line 19 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 19 unit price",
+          "expected": 3270,
+          "read": 3270,
+          "match": true
+        },
+        {
+          "field": "line 19 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 19 amount",
+          "expected": 78480,
+          "read": 78480,
+          "match": true
+        },
+        {
+          "field": "line 20 description",
+          "expected": "治具部材 No.020",
+          "read": "治具部材 No.020",
+          "match": true
+        },
+        {
+          "field": "line 20 quantity",
+          "expected": 25,
+          "read": 25,
+          "match": true
+        },
+        {
+          "field": "line 20 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 20 unit price",
+          "expected": 3400,
+          "read": 3400,
+          "match": true
+        },
+        {
+          "field": "line 20 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 20 amount",
+          "expected": 85000,
+          "read": 85000,
+          "match": true
+        },
+        {
+          "field": "line 21 description",
+          "expected": "治具部材 No.021",
+          "read": "治具部材 No.021",
+          "match": true
+        },
+        {
+          "field": "line 21 quantity",
+          "expected": 26,
+          "read": 26,
+          "match": true
+        },
+        {
+          "field": "line 21 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 21 unit price",
+          "expected": 3530,
+          "read": 3530,
+          "match": true
+        },
+        {
+          "field": "line 21 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 21 amount",
+          "expected": 91780,
+          "read": 91780,
+          "match": true
+        },
+        {
+          "field": "line 22 description",
+          "expected": "治具部材 No.022",
+          "read": "治具部材 No.022",
+          "match": true
+        },
+        {
+          "field": "line 22 quantity",
+          "expected": 27,
+          "read": 27,
+          "match": true
+        },
+        {
+          "field": "line 22 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 22 unit price",
+          "expected": 3660,
+          "read": 3660,
+          "match": true
+        },
+        {
+          "field": "line 22 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 22 amount",
+          "expected": 98820,
+          "read": 98820,
+          "match": true
+        },
+        {
+          "field": "line 23 description",
+          "expected": "治具部材 No.023",
+          "read": "治具部材 No.023",
+          "match": true
+        },
+        {
+          "field": "line 23 quantity",
+          "expected": 28,
+          "read": 28,
+          "match": true
+        },
+        {
+          "field": "line 23 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 23 unit price",
+          "expected": 3790,
+          "read": 3790,
+          "match": true
+        },
+        {
+          "field": "line 23 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 23 amount",
+          "expected": 106120,
+          "read": 106120,
+          "match": true
+        },
+        {
+          "field": "line 24 description",
+          "expected": "治具部材 No.024",
+          "read": "治具部材 No.024",
+          "match": true
+        },
+        {
+          "field": "line 24 quantity",
+          "expected": 29,
+          "read": 29,
+          "match": true
+        },
+        {
+          "field": "line 24 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 24 unit price",
+          "expected": 3920,
+          "read": 3920,
+          "match": true
+        },
+        {
+          "field": "line 24 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 24 amount",
+          "expected": 113680,
+          "read": 113680,
+          "match": true
+        },
+        {
+          "field": "line 25 description",
+          "expected": "治具部材 No.025",
+          "read": "治具部材 No.025",
+          "match": true
+        },
+        {
+          "field": "line 25 quantity",
+          "expected": 30,
+          "read": 30,
+          "match": true
+        },
+        {
+          "field": "line 25 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 25 unit price",
+          "expected": 4050,
+          "read": 4050,
+          "match": true
+        },
+        {
+          "field": "line 25 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 25 amount",
+          "expected": 121500,
+          "read": 121500,
+          "match": true
+        },
+        {
+          "field": "line 26 description",
+          "expected": "治具部材 No.026",
+          "read": "治具部材 No.026",
+          "match": true
+        },
+        {
+          "field": "line 26 quantity",
+          "expected": 31,
+          "read": 31,
+          "match": true
+        },
+        {
+          "field": "line 26 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 26 unit price",
+          "expected": 4180,
+          "read": 4180,
+          "match": true
+        },
+        {
+          "field": "line 26 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 26 amount",
+          "expected": 129580,
+          "read": 129580,
+          "match": true
+        },
+        {
+          "field": "handwriting notes",
+          "expected": 0,
+          "read": 0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "file": "invoice_03.pdf",
+      "id": 3,
+      "alreadyUploaded": false,
+      "status": "registered",
+      "reason": "Registered as ACC-0003.",
+      "holdCodes": [],
+      "supplier": "東京フーズ株式会社",
+      "invoiceNumber": "TF-2026-0115",
+      "total": 125357,
+      "accountingId": "ACC-0003",
+      "kind": "text_pdf",
+      "pages": 1,
+      "processingMs": 4914,
+      "model": "gpt-6-luna",
+      "inputTokens": 1925,
+      "outputTokens": 612,
+      "modelMs": 4873,
+      "secondLook": false,
+      "expectedOutcome": "ready",
+      "comparison": [
+        {
+          "field": "supplier name",
+          "expected": "東京フーズ株式会社",
+          "read": "東京フーズ株式会社",
+          "match": true
+        },
+        {
+          "field": "registration number",
+          "expected": "T3030003000303",
+          "read": "T3030003000303",
+          "match": true
+        },
+        {
+          "field": "invoice number",
+          "expected": "TF-2026-0115",
+          "read": "TF-2026-0115",
+          "match": true
+        },
+        {
+          "field": "issue date",
+          "expected": "2026-01-15",
+          "read": "2026-01-15",
+          "match": true
+        },
+        {
+          "field": "due date",
+          "expected": "2026-02-15",
+          "read": "2026-02-15",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "JPY",
+          "read": "JPY",
+          "match": true
+        },
+        {
+          "field": "subtotal",
+          "expected": 115340,
+          "read": 115340,
+          "match": true
+        },
+        {
+          "field": "total",
+          "expected": 125357,
+          "read": 125357,
+          "match": true
+        },
+        {
+          "field": "tax 10% base",
+          "expected": 39500,
+          "read": 39500,
+          "match": true
+        },
+        {
+          "field": "tax 10% amount",
+          "expected": 3950,
+          "read": 3950,
+          "match": true
+        },
+        {
+          "field": "tax 8% base",
+          "expected": 75840,
+          "read": 75840,
+          "match": true
+        },
+        {
+          "field": "tax 8% amount",
+          "expected": 6067,
+          "read": 6067,
+          "match": true
+        },
+        {
+          "field": "line count",
+          "expected": 4,
+          "read": 4,
+          "match": true
+        },
+        {
+          "field": "line 1 description",
+          "expected": "業務用コーヒー豆 1kg",
+          "read": "業務用コーヒー豆 1kg",
+          "match": true
+        },
+        {
+          "field": "line 1 quantity",
+          "expected": 24,
+          "read": 24,
+          "match": true
+        },
+        {
+          "field": "line 1 unit",
+          "expected": "袋",
+          "read": "袋",
+          "match": true
+        },
+        {
+          "field": "line 1 unit price",
+          "expected": 2800,
+          "read": 2800,
+          "match": true
+        },
+        {
+          "field": "line 1 tax rate",
+          "expected": 8,
+          "read": 8,
+          "match": true
+        },
+        {
+          "field": "line 1 amount",
+          "expected": 67200,
+          "read": 67200,
+          "match": true
+        },
+        {
+          "field": "line 2 description",
+          "expected": "紙コップ 100個入",
+          "read": "紙コップ 100個入",
+          "match": true
+        },
+        {
+          "field": "line 2 quantity",
+          "expected": 30,
+          "read": 30,
+          "match": true
+        },
+        {
+          "field": "line 2 unit",
+          "expected": "箱",
+          "read": "箱",
+          "match": true
+        },
+        {
+          "field": "line 2 unit price",
+          "expected": 1200,
+          "read": 1200,
+          "match": true
+        },
+        {
+          "field": "line 2 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 2 amount",
+          "expected": 36000,
+          "read": 36000,
+          "match": true
+        },
+        {
+          "field": "line 3 description",
+          "expected": "ミネラルウォーター 2L",
+          "read": "ミネラルウォーター 2L",
+          "match": true
+        },
+        {
+          "field": "line 3 quantity",
+          "expected": 48,
+          "read": 48,
+          "match": true
+        },
+        {
+          "field": "line 3 unit",
+          "expected": "本",
+          "read": "本",
+          "match": true
+        },
+        {
+          "field": "line 3 unit price",
+          "expected": 180,
+          "read": 180,
+          "match": true
+        },
+        {
+          "field": "line 3 tax rate",
+          "expected": 8,
+          "read": 8,
+          "match": true
+        },
+        {
+          "field": "line 3 amount",
+          "expected": 8640,
+          "read": 8640,
+          "match": true
+        },
+        {
+          "field": "line 4 description",
+          "expected": "配送手数料",
+          "read": "配送手数料",
+          "match": true
+        },
+        {
+          "field": "line 4 quantity",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 4 unit",
+          "expected": "式",
+          "read": "式",
+          "match": true
+        },
+        {
+          "field": "line 4 unit price",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 4 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 4 amount",
+          "expected": 3500,
+          "read": 3500,
+          "match": true
+        },
+        {
+          "field": "handwriting notes",
+          "expected": 0,
+          "read": 0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "file": "invoice_04.jpg",
+      "id": 4,
+      "alreadyUploaded": false,
+      "status": "held",
+      "reason": "Handwriting on the document: \"受領 1 / 20 経理\" (Blue mark near the addressee at the top of the invoice: Received on 1/20 by accounting.). A person must decide whether it changes anything.",
+      "holdCodes": [
+        "HANDWRITING"
+      ],
+      "supplier": "有限会社佐藤商店",
+      "invoiceNumber": "SATO-260118",
+      "total": 240900,
+      "accountingId": null,
+      "kind": "image",
+      "pages": 1,
+      "processingMs": 4583,
+      "model": "gpt-6-luna",
+      "inputTokens": 3864,
+      "outputTokens": 661,
+      "modelMs": 4574,
+      "secondLook": false,
+      "expectedOutcome": "held: handwriting",
+      "comparison": [
+        {
+          "field": "supplier name",
+          "expected": "有限会社佐藤商店",
+          "read": "有限会社佐藤商店",
+          "match": true
+        },
+        {
+          "field": "registration number",
+          "expected": "T2020002000202",
+          "read": "T2020002000202",
+          "match": true
+        },
+        {
+          "field": "invoice number",
+          "expected": "SATO-260118",
+          "read": "SATO-260118",
+          "match": true
+        },
+        {
+          "field": "issue date",
+          "expected": "2026-01-18",
+          "read": "2026-01-18",
+          "match": true
+        },
+        {
+          "field": "due date",
+          "expected": "2026-03-31",
+          "read": "2026-03-31",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "JPY",
+          "read": "JPY",
+          "match": true
+        },
+        {
+          "field": "subtotal",
+          "expected": 219000,
+          "read": 219000,
+          "match": true
+        },
+        {
+          "field": "total",
+          "expected": 240900,
+          "read": 240900,
+          "match": true
+        },
+        {
+          "field": "tax 10% base",
+          "expected": 219000,
+          "read": 219000,
+          "match": true
+        },
+        {
+          "field": "tax 10% amount",
+          "expected": 21900,
+          "read": 21900,
+          "match": true
+        },
+        {
+          "field": "line count",
+          "expected": 2,
+          "read": 2,
+          "match": true
+        },
+        {
+          "field": "line 1 description",
+          "expected": "事務用品セット",
+          "read": "事務用品セット",
+          "match": true
+        },
+        {
+          "field": "line 1 quantity",
+          "expected": 15,
+          "read": 15,
+          "match": true
+        },
+        {
+          "field": "line 1 unit",
+          "expected": "セット",
+          "read": "セット",
+          "match": true
+        },
+        {
+          "field": "line 1 unit price",
+          "expected": 4800,
+          "read": 4800,
+          "match": true
+        },
+        {
+          "field": "line 1 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 1 amount",
+          "expected": 72000,
+          "read": 72000,
+          "match": true
+        },
+        {
+          "field": "line 2 description",
+          "expected": "コピー用紙 A4",
+          "read": "コピー用紙 A4",
+          "match": true
+        },
+        {
+          "field": "line 2 quantity",
+          "expected": 60,
+          "read": 60,
+          "match": true
+        },
+        {
+          "field": "line 2 unit",
+          "expected": "箱",
+          "read": "箱",
+          "match": true
+        },
+        {
+          "field": "line 2 unit price",
+          "expected": 2450,
+          "read": 2450,
+          "match": true
+        },
+        {
+          "field": "line 2 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 2 amount",
+          "expected": 147000,
+          "read": 147000,
+          "match": true
+        },
+        {
+          "field": "handwriting notes",
+          "expected": 1,
+          "read": 1,
+          "match": true
+        }
+      ]
+    },
+    {
+      "file": "invoice_05.jpg",
+      "id": 5,
+      "alreadyUploaded": false,
+      "status": "registered",
+      "reason": "Registered as ACC-0004.",
+      "holdCodes": [],
+      "supplier": "みらいITソリューションズ株式会社",
+      "invoiceNumber": "MIT-2026-011",
+      "total": 436700,
+      "accountingId": "ACC-0004",
+      "kind": "image",
+      "pages": 1,
+      "processingMs": 4196,
+      "model": "gpt-6-luna",
+      "inputTokens": 3864,
+      "outputTokens": 635,
+      "modelMs": 4186,
+      "secondLook": false,
+      "expectedOutcome": "ready",
+      "comparison": [
+        {
+          "field": "supplier name",
+          "expected": "みらいITソリューションズ株式会社",
+          "read": "みらいITソリューションズ株式会社",
+          "match": true
+        },
+        {
+          "field": "registration number",
+          "expected": "T5050005000505",
+          "read": "T5050005000505",
+          "match": true
+        },
+        {
+          "field": "invoice number",
+          "expected": "MIT-2026-011",
+          "read": "MIT-2026-011",
+          "match": true
+        },
+        {
+          "field": "issue date",
+          "expected": "2026-01-20",
+          "read": "2026-01-20",
+          "match": true
+        },
+        {
+          "field": "due date",
+          "expected": "2026-02-28",
+          "read": "2026-02-28",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "JPY",
+          "read": "JPY",
+          "match": true
+        },
+        {
+          "field": "subtotal",
+          "expected": 397000,
+          "read": 397000,
+          "match": true
+        },
+        {
+          "field": "total",
+          "expected": 436700,
+          "read": 436700,
+          "match": true
+        },
+        {
+          "field": "tax 10% base",
+          "expected": 397000,
+          "read": 397000,
+          "match": true
+        },
+        {
+          "field": "tax 10% amount",
+          "expected": 39700,
+          "read": 39700,
+          "match": true
+        },
+        {
+          "field": "line count",
+          "expected": 3,
+          "read": 3,
+          "match": true
+        },
+        {
+          "field": "line 1 description",
+          "expected": "基幹システム保守 (1月分)",
+          "read": "基幹システム保守（1月分）",
+          "match": true
+        },
+        {
+          "field": "line 1 quantity",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 1 unit",
+          "expected": "式",
+          "read": "式",
+          "match": true
+        },
+        {
+          "field": "line 1 unit price",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 1 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 1 amount",
+          "expected": 280000,
+          "read": 280000,
+          "match": true
+        },
+        {
+          "field": "line 2 description",
+          "expected": "障害対応 (時間外)",
+          "read": "障害対応（時間外）",
+          "match": true
+        },
+        {
+          "field": "line 2 quantity",
+          "expected": 6,
+          "read": 6,
+          "match": true
+        },
+        {
+          "field": "line 2 unit",
+          "expected": "時間",
+          "read": "時間",
+          "match": true
+        },
+        {
+          "field": "line 2 unit price",
+          "expected": 12000,
+          "read": 12000,
+          "match": true
+        },
+        {
+          "field": "line 2 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 2 amount",
+          "expected": 72000,
+          "read": 72000,
+          "match": true
+        },
+        {
+          "field": "line 3 description",
+          "expected": "VPN 回線利用料",
+          "read": "VPN 回線利用料",
+          "match": true
+        },
+        {
+          "field": "line 3 quantity",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 3 unit",
+          "expected": "式",
+          "read": "式",
+          "match": true
+        },
+        {
+          "field": "line 3 unit price",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 3 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 3 amount",
+          "expected": 45000,
+          "read": 45000,
+          "match": true
+        },
+        {
+          "field": "handwriting notes",
+          "expected": 0,
+          "read": 0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "file": "invoice_06.jpg",
+      "id": 6,
+      "alreadyUploaded": false,
+      "status": "registered",
+      "reason": "Registered as ACC-0005.",
+      "holdCodes": [],
+      "supplier": "株式会社山田製作所",
+      "invoiceNumber": "YM-2026-0122",
+      "total": 102300,
+      "accountingId": "ACC-0005",
+      "kind": "image",
+      "pages": 1,
+      "processingMs": 3045,
+      "model": "gpt-6-luna",
+      "inputTokens": 3864,
+      "outputTokens": 462,
+      "modelMs": 3040,
+      "secondLook": false,
+      "expectedOutcome": "ready",
+      "comparison": [
+        {
+          "field": "supplier name",
+          "expected": "ヤマダ製作所",
+          "read": "ヤマダ製作所",
+          "match": true
+        },
+        {
+          "field": "registration number",
+          "expected": "T1010001000101",
+          "read": "T1010001000101",
+          "match": true
+        },
+        {
+          "field": "invoice number",
+          "expected": "YM-2026-0122",
+          "read": "YM-2026-0122",
+          "match": true
+        },
+        {
+          "field": "issue date",
+          "expected": "2026-01-22",
+          "read": "2026-01-22",
+          "match": true
+        },
+        {
+          "field": "due date",
+          "expected": "2026-02-28",
+          "read": "2026-02-28",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "JPY",
+          "read": "JPY",
+          "match": true
+        },
+        {
+          "field": "subtotal",
+          "expected": 93000,
+          "read": 93000,
+          "match": true
+        },
+        {
+          "field": "total",
+          "expected": 102300,
+          "read": 102300,
+          "match": true
+        },
+        {
+          "field": "tax 10% base",
+          "expected": 93000,
+          "read": 93000,
+          "match": true
+        },
+        {
+          "field": "tax 10% amount",
+          "expected": 9300,
+          "read": 9300,
+          "match": true
+        },
+        {
+          "field": "line count",
+          "expected": 2,
+          "read": 2,
+          "match": true
+        },
+        {
+          "field": "line 1 description",
+          "expected": "表面処理加工",
+          "read": "表面処理加工",
+          "match": true
+        },
+        {
+          "field": "line 1 quantity",
+          "expected": 200,
+          "read": 200,
+          "match": true
+        },
+        {
+          "field": "line 1 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 1 unit price",
+          "expected": 340,
+          "read": 340,
+          "match": true
+        },
+        {
+          "field": "line 1 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 1 amount",
+          "expected": 68000,
+          "read": 68000,
+          "match": true
+        },
+        {
+          "field": "line 2 description",
+          "expected": "特急対応費",
+          "read": "特急対応費",
+          "match": true
+        },
+        {
+          "field": "line 2 quantity",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 2 unit",
+          "expected": "式",
+          "read": "式",
+          "match": true
+        },
+        {
+          "field": "line 2 unit price",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 2 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 2 amount",
+          "expected": 25000,
+          "read": 25000,
+          "match": true
+        },
+        {
+          "field": "handwriting notes",
+          "expected": 0,
+          "read": 0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "file": "invoice_07.jpg",
+      "id": 7,
+      "alreadyUploaded": false,
+      "status": "duplicate",
+      "reason": "Same supplier and invoice number as document #1 (invoice_01.pdf), which was read first. Only that one can be registered.",
+      "holdCodes": [
+        "DUPLICATE_OF_DOCUMENT"
+      ],
+      "supplier": "株式会社山田製作所",
+      "invoiceNumber": "YM-2026-0107",
+      "total": 334400,
+      "accountingId": null,
+      "kind": "image",
+      "pages": 1,
+      "processingMs": 8150,
+      "model": "gpt-6-luna",
+      "inputTokens": 2452,
+      "outputTokens": 1232,
+      "modelMs": 8142,
+      "secondLook": false,
+      "expectedOutcome": "duplicate of invoice_01.pdf",
+      "comparison": [
+        {
+          "field": "supplier name",
+          "expected": "株式会社山田製作所",
+          "read": "株式会社山田製作所",
+          "match": true
+        },
+        {
+          "field": "registration number",
+          "expected": "T1010001000101",
+          "read": "T1010001000101",
+          "match": true
+        },
+        {
+          "field": "invoice number",
+          "expected": "YM-2026-0107",
+          "read": "YM-2026-0107",
+          "match": true
+        },
+        {
+          "field": "issue date",
+          "expected": "2026-01-07",
+          "read": "2026-01-07",
+          "match": true
+        },
+        {
+          "field": "due date",
+          "expected": "2026-02-28",
+          "read": "2026-02-28",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "JPY",
+          "read": "JPY",
+          "match": true
+        },
+        {
+          "field": "subtotal",
+          "expected": 304000,
+          "read": 304000,
+          "match": true
+        },
+        {
+          "field": "total",
+          "expected": 334400,
+          "read": 334400,
+          "match": true
+        },
+        {
+          "field": "tax 10% base",
+          "expected": 304000,
+          "read": 304000,
+          "match": true
+        },
+        {
+          "field": "tax 10% amount",
+          "expected": 30400,
+          "read": 30400,
+          "match": true
+        },
+        {
+          "field": "line count",
+          "expected": 3,
+          "read": 3,
+          "match": true
+        },
+        {
+          "field": "line 1 description",
+          "expected": "精密部品A-100",
+          "read": "精密部品A-100",
+          "match": true
+        },
+        {
+          "field": "line 1 quantity",
+          "expected": 120,
+          "read": 120,
+          "match": true
+        },
+        {
+          "field": "line 1 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 1 unit price",
+          "expected": 1250,
+          "read": 1250,
+          "match": true
+        },
+        {
+          "field": "line 1 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 1 amount",
+          "expected": 150000,
+          "read": 150000,
+          "match": true
+        },
+        {
+          "field": "line 2 description",
+          "expected": "精密部品B-220",
+          "read": "精密部品B-220",
+          "match": true
+        },
+        {
+          "field": "line 2 quantity",
+          "expected": 40,
+          "read": 40,
+          "match": true
+        },
+        {
+          "field": "line 2 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 2 unit price",
+          "expected": 3400,
+          "read": 3400,
+          "match": true
+        },
+        {
+          "field": "line 2 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 2 amount",
+          "expected": 136000,
+          "read": 136000,
+          "match": true
+        },
+        {
+          "field": "line 3 description",
+          "expected": "梱包・輸送費",
+          "read": "梱包・輸送費",
+          "match": true
+        },
+        {
+          "field": "line 3 quantity",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 3 unit",
+          "expected": "式",
+          "read": "式",
+          "match": true
+        },
+        {
+          "field": "line 3 unit price",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 3 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 3 amount",
+          "expected": 18000,
+          "read": 18000,
+          "match": true
+        },
+        {
+          "field": "handwriting notes",
+          "expected": 0,
+          "read": 0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "file": "invoice_08.jpg",
+      "id": 8,
+      "alreadyUploaded": false,
+      "status": "held",
+      "reason": "Handwriting on the document: \"5 に変更\" (Beside and over the printed bank account number on the transfer information line: Appears to correct the bank account number, changing its final digit to 5.). A person must decide whether it changes anything.",
+      "holdCodes": [
+        "HANDWRITING"
+      ],
+      "supplier": "東京フーズ株式会社",
+      "invoiceNumber": "TF-2026-0125",
+      "total": 118936,
+      "accountingId": null,
+      "kind": "image",
+      "pages": 1,
+      "processingMs": 6523,
+      "model": "gpt-6-luna",
+      "inputTokens": 3864,
+      "outputTokens": 948,
+      "modelMs": 6514,
+      "secondLook": false,
+      "expectedOutcome": "held: handwriting",
+      "comparison": [
+        {
+          "field": "supplier name",
+          "expected": "東京フーズ株式会社",
+          "read": "東京フーズ株式会社",
+          "match": true
+        },
+        {
+          "field": "registration number",
+          "expected": "T3030003000303",
+          "read": "T3030003000303",
+          "match": true
+        },
+        {
+          "field": "invoice number",
+          "expected": "TF-2026-0125",
+          "read": "TF-2026-0125",
+          "match": true
+        },
+        {
+          "field": "issue date",
+          "expected": "2026-01-25",
+          "read": "2026-01-25",
+          "match": true
+        },
+        {
+          "field": "due date",
+          "expected": "2026-02-25",
+          "read": "2026-02-25",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "JPY",
+          "read": "JPY",
+          "match": true
+        },
+        {
+          "field": "subtotal",
+          "expected": 110000,
+          "read": 110000,
+          "match": true
+        },
+        {
+          "field": "total",
+          "expected": 118936,
+          "read": 118936,
+          "match": true
+        },
+        {
+          "field": "tax 10% base",
+          "expected": 6800,
+          "read": 6800,
+          "match": true
+        },
+        {
+          "field": "tax 10% amount",
+          "expected": 680,
+          "read": 680,
+          "match": true
+        },
+        {
+          "field": "tax 8% base",
+          "expected": 103200,
+          "read": 103200,
+          "match": true
+        },
+        {
+          "field": "tax 8% amount",
+          "expected": 8256,
+          "read": 8256,
+          "match": true
+        },
+        {
+          "field": "line count",
+          "expected": 2,
+          "read": 2,
+          "match": true
+        },
+        {
+          "field": "line 1 description",
+          "expected": "冷凍食材セット",
+          "read": "冷凍食材セット",
+          "match": true
+        },
+        {
+          "field": "line 1 quantity",
+          "expected": 12,
+          "read": 12,
+          "match": true
+        },
+        {
+          "field": "line 1 unit",
+          "expected": "箱",
+          "read": "箱",
+          "match": true
+        },
+        {
+          "field": "line 1 unit price",
+          "expected": 8600,
+          "read": 8600,
+          "match": true
+        },
+        {
+          "field": "line 1 tax rate",
+          "expected": 8,
+          "read": 8,
+          "match": true
+        },
+        {
+          "field": "line 1 amount",
+          "expected": 103200,
+          "read": 103200,
+          "match": true
+        },
+        {
+          "field": "line 2 description",
+          "expected": "保冷配送料",
+          "read": "保冷配送料",
+          "match": true
+        },
+        {
+          "field": "line 2 quantity",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 2 unit",
+          "expected": "式",
+          "read": "式",
+          "match": true
+        },
+        {
+          "field": "line 2 unit price",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 2 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 2 amount",
+          "expected": 6800,
+          "read": 6800,
+          "match": true
+        },
+        {
+          "field": "handwriting notes",
+          "expected": 2,
+          "read": 1,
+          "match": false
+        }
+      ]
+    },
+    {
+      "file": "invoice_09.pdf",
+      "id": 9,
+      "alreadyUploaded": false,
+      "status": "held",
+      "reason": "Printed subtotal + printed tax = 147,496, but the printed total is 147,497. | The model could not read these clearly: registration_number (The printed number is difficult to confidently distinguish at the digit level.). | A second look read these values differently: registration_number: first \"T40400400400404\", second \"T4040004000404\". The draft now holds the second reading; check against the document and correct if needed.",
+      "holdCodes": [
+        "TOTAL_MISMATCH",
+        "UNCLEAR_FIELD",
+        "READINGS_DIFFER"
+      ],
+      "supplier": "大阪機械工業株式会社",
+      "invoiceNumber": "OSK-26-0128",
+      "total": 147497,
+      "accountingId": null,
+      "kind": "scan_pdf",
+      "pages": 1,
+      "processingMs": 15237,
+      "model": "gpt-6-luna",
+      "inputTokens": 7602,
+      "outputTokens": 1774,
+      "modelMs": 15206,
+      "secondLook": true,
+      "expectedOutcome": "held: amounts disagree",
+      "comparison": [
+        {
+          "field": "supplier name",
+          "expected": "大阪機械工業株式会社",
+          "read": "大阪機械工業株式会社",
+          "match": true
+        },
+        {
+          "field": "registration number",
+          "expected": "T4040004000404",
+          "read": "T40400400400404",
+          "match": false
+        },
+        {
+          "field": "invoice number",
+          "expected": "OSK-26-0128",
+          "read": "OSK-26-0128",
+          "match": true
+        },
+        {
+          "field": "issue date",
+          "expected": "2026-01-28",
+          "read": "2026-01-28",
+          "match": true
+        },
+        {
+          "field": "due date",
+          "expected": "2026-02-20",
+          "read": "2026-02-20",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "JPY",
+          "read": "JPY",
+          "match": true
+        },
+        {
+          "field": "subtotal",
+          "expected": 134088,
+          "read": 134088,
+          "match": true
+        },
+        {
+          "field": "total",
+          "expected": 147497,
+          "read": 147497,
+          "match": true
+        },
+        {
+          "field": "tax 10% base",
+          "expected": 134088,
+          "read": 134088,
+          "match": true
+        },
+        {
+          "field": "tax 10% amount",
+          "expected": 13408,
+          "read": 13408,
+          "match": true
+        },
+        {
+          "field": "line count",
+          "expected": 2,
+          "read": 2,
+          "match": true
+        },
+        {
+          "field": "line 1 description",
+          "expected": "シャフト加工",
+          "read": "シャフト加工",
+          "match": true
+        },
+        {
+          "field": "line 1 quantity",
+          "expected": 37,
+          "read": 37,
+          "match": true
+        },
+        {
+          "field": "line 1 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 1 unit price",
+          "expected": 2733,
+          "read": 2733,
+          "match": true
+        },
+        {
+          "field": "line 1 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 1 amount",
+          "expected": 101121,
+          "read": 101121,
+          "match": true
+        },
+        {
+          "field": "line 2 description",
+          "expected": "熱処理",
+          "read": "熱処理",
+          "match": true
+        },
+        {
+          "field": "line 2 quantity",
+          "expected": 37,
+          "read": 37,
+          "match": true
+        },
+        {
+          "field": "line 2 unit",
+          "expected": "個",
+          "read": "個",
+          "match": true
+        },
+        {
+          "field": "line 2 unit price",
+          "expected": 891,
+          "read": 891,
+          "match": true
+        },
+        {
+          "field": "line 2 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 2 amount",
+          "expected": 32967,
+          "read": 32967,
+          "match": true
+        },
+        {
+          "field": "handwriting notes",
+          "expected": 0,
+          "read": 0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "file": "invoice_10.jpg",
+      "id": 10,
+      "alreadyUploaded": false,
+      "status": "held",
+      "reason": "\"新星ロジスティクス株式会社\" is not in the accounting system's partner master. Add the supplier there first.",
+      "holdCodes": [
+        "SUPPLIER_NOT_IN_ACCOUNTING"
+      ],
+      "supplier": "新星ロジスティクス株式会社",
+      "invoiceNumber": "SSL-2026-0203",
+      "total": 214280,
+      "accountingId": null,
+      "kind": "image",
+      "pages": 1,
+      "processingMs": 4213,
+      "model": "gpt-6-luna",
+      "inputTokens": 3864,
+      "outputTokens": 514,
+      "modelMs": 4206,
+      "secondLook": false,
+      "expectedOutcome": "held: supplier not in accounting",
+      "comparison": [
+        {
+          "field": "supplier name",
+          "expected": "新星ロジスティクス株式会社",
+          "read": "新星ロジスティクス株式会社",
+          "match": true
+        },
+        {
+          "field": "registration number",
+          "expected": "T9090009000909",
+          "read": "T9090009000909",
+          "match": true
+        },
+        {
+          "field": "invoice number",
+          "expected": "SSL-2026-0203",
+          "read": "SSL-2026-0203",
+          "match": true
+        },
+        {
+          "field": "issue date",
+          "expected": "2026-02-03",
+          "read": "2026-02-03",
+          "match": true
+        },
+        {
+          "field": "due date",
+          "expected": "2026-03-31",
+          "read": "2026-03-31",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "JPY",
+          "read": "JPY",
+          "match": true
+        },
+        {
+          "field": "subtotal",
+          "expected": 194800,
+          "read": 194800,
+          "match": true
+        },
+        {
+          "field": "total",
+          "expected": 214280,
+          "read": 214280,
+          "match": true
+        },
+        {
+          "field": "tax 10% base",
+          "expected": 194800,
+          "read": 194800,
+          "match": true
+        },
+        {
+          "field": "tax 10% amount",
+          "expected": 19480,
+          "read": 19480,
+          "match": true
+        },
+        {
+          "field": "line count",
+          "expected": 2,
+          "read": 2,
+          "match": true
+        },
+        {
+          "field": "line 1 description",
+          "expected": "倉庫保管料 (1月分)",
+          "read": "倉庫保管料（1月分）",
+          "match": true
+        },
+        {
+          "field": "line 1 quantity",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 1 unit",
+          "expected": "式",
+          "read": "式",
+          "match": true
+        },
+        {
+          "field": "line 1 unit price",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 1 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 1 amount",
+          "expected": 120000,
+          "read": 120000,
+          "match": true
+        },
+        {
+          "field": "line 2 description",
+          "expected": "入出庫作業",
+          "read": "入出庫作業",
+          "match": true
+        },
+        {
+          "field": "line 2 quantity",
+          "expected": 340,
+          "read": 340,
+          "match": true
+        },
+        {
+          "field": "line 2 unit",
+          "expected": "件",
+          "read": "件",
+          "match": true
+        },
+        {
+          "field": "line 2 unit price",
+          "expected": 220,
+          "read": 220,
+          "match": true
+        },
+        {
+          "field": "line 2 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 2 amount",
+          "expected": 74800,
+          "read": 74800,
+          "match": true
+        },
+        {
+          "field": "handwriting notes",
+          "expected": 0,
+          "read": 0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "file": "invoice_11.jpg",
+      "id": 11,
+      "alreadyUploaded": false,
+      "status": "registered",
+      "reason": "Registered as ACC-0006.",
+      "holdCodes": [],
+      "supplier": "有限会社佐藤商店",
+      "invoiceNumber": "SATO-260205",
+      "total": 125070,
+      "accountingId": "ACC-0006",
+      "kind": "image",
+      "pages": 1,
+      "processingMs": 3652,
+      "model": "gpt-6-luna",
+      "inputTokens": 3931,
+      "outputTokens": 519,
+      "modelMs": 3643,
+      "secondLook": false,
+      "expectedOutcome": "ready",
+      "comparison": [
+        {
+          "field": "supplier name",
+          "expected": "有限会社佐藤商店",
+          "read": "有限会社佐藤商店",
+          "match": true
+        },
+        {
+          "field": "registration number",
+          "expected": "T2020002000202",
+          "read": "T2020002000202",
+          "match": true
+        },
+        {
+          "field": "invoice number",
+          "expected": "SATO-260205",
+          "read": "SATO-260205",
+          "match": true
+        },
+        {
+          "field": "issue date",
+          "expected": "2026-02-05",
+          "read": "2026-02-05",
+          "match": true
+        },
+        {
+          "field": "due date",
+          "expected": "2026-03-31",
+          "read": "2026-03-31",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "JPY",
+          "read": "JPY",
+          "match": true
+        },
+        {
+          "field": "subtotal",
+          "expected": 113700,
+          "read": 113700,
+          "match": true
+        },
+        {
+          "field": "total",
+          "expected": 125070,
+          "read": 125070,
+          "match": true
+        },
+        {
+          "field": "tax 10% base",
+          "expected": 113700,
+          "read": 113700,
+          "match": true
+        },
+        {
+          "field": "tax 10% amount",
+          "expected": 11370,
+          "read": 11370,
+          "match": true
+        },
+        {
+          "field": "line count",
+          "expected": 2,
+          "read": 2,
+          "match": true
+        },
+        {
+          "field": "line 1 description",
+          "expected": "清掃用品一式",
+          "read": "清掃用品一式",
+          "match": true
+        },
+        {
+          "field": "line 1 quantity",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 1 unit",
+          "expected": "式",
+          "read": "式",
+          "match": true
+        },
+        {
+          "field": "line 1 unit price",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 1 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 1 amount",
+          "expected": 34500,
+          "read": 34500,
+          "match": true
+        },
+        {
+          "field": "line 2 description",
+          "expected": "トイレットペーパー",
+          "read": "トイレットペーパー",
+          "match": true
+        },
+        {
+          "field": "line 2 quantity",
+          "expected": 40,
+          "read": 40,
+          "match": true
+        },
+        {
+          "field": "line 2 unit",
+          "expected": "箱",
+          "read": "箱",
+          "match": true
+        },
+        {
+          "field": "line 2 unit price",
+          "expected": 1980,
+          "read": 1980,
+          "match": true
+        },
+        {
+          "field": "line 2 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 2 amount",
+          "expected": 79200,
+          "read": 79200,
+          "match": true
+        },
+        {
+          "field": "handwriting notes",
+          "expected": 0,
+          "read": 0,
+          "match": true
+        }
+      ]
+    },
+    {
+      "file": "invoice_12.jpg",
+      "id": 12,
+      "alreadyUploaded": false,
+      "status": "registered",
+      "reason": "Registered as ACC-0007.",
+      "holdCodes": [],
+      "supplier": "みらいITソリューションズ株式会社",
+      "invoiceNumber": "MIT-2026-014",
+      "total": 594000,
+      "accountingId": "ACC-0007",
+      "kind": "image",
+      "pages": 1,
+      "processingMs": 4200,
+      "model": "gpt-6-luna",
+      "inputTokens": 3931,
+      "outputTokens": 652,
+      "modelMs": 4193,
+      "secondLook": false,
+      "expectedOutcome": "ready",
+      "comparison": [
+        {
+          "field": "supplier name",
+          "expected": "みらいITソリューションズ株式会社",
+          "read": "みらいITソリューションズ株式会社",
+          "match": true
+        },
+        {
+          "field": "registration number",
+          "expected": "T5050005000505",
+          "read": "T5050005000505",
+          "match": true
+        },
+        {
+          "field": "invoice number",
+          "expected": "MIT-2026-014",
+          "read": "MIT-2026-014",
+          "match": true
+        },
+        {
+          "field": "issue date",
+          "expected": "2026-02-10",
+          "read": "2026-02-10",
+          "match": true
+        },
+        {
+          "field": "due date",
+          "expected": "2026-03-31",
+          "read": "2026-03-31",
+          "match": true
+        },
+        {
+          "field": "currency",
+          "expected": "JPY",
+          "read": "JPY",
+          "match": true
+        },
+        {
+          "field": "subtotal",
+          "expected": 540000,
+          "read": 540000,
+          "match": true
+        },
+        {
+          "field": "total",
+          "expected": 594000,
+          "read": 594000,
+          "match": true
+        },
+        {
+          "field": "tax 10% base",
+          "expected": 540000,
+          "read": 540000,
+          "match": true
+        },
+        {
+          "field": "tax 10% amount",
+          "expected": 54000,
+          "read": 54000,
+          "match": true
+        },
+        {
+          "field": "line count",
+          "expected": 3,
+          "read": 3,
+          "match": true
+        },
+        {
+          "field": "line 1 description",
+          "expected": "業務システム改修",
+          "read": "業務システム改修",
+          "match": true
+        },
+        {
+          "field": "line 1 quantity",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 1 unit",
+          "expected": "式",
+          "read": "式",
+          "match": true
+        },
+        {
+          "field": "line 1 unit price",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 1 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 1 amount",
+          "expected": 450000,
+          "read": 450000,
+          "match": true
+        },
+        {
+          "field": "line 2 description",
+          "expected": "追加ライセンス",
+          "read": "追加ライセンス",
+          "match": true
+        },
+        {
+          "field": "line 2 quantity",
+          "expected": 5,
+          "read": 5,
+          "match": true
+        },
+        {
+          "field": "line 2 unit",
+          "expected": "本",
+          "read": "本",
+          "match": true
+        },
+        {
+          "field": "line 2 unit price",
+          "expected": 24000,
+          "read": 24000,
+          "match": true
+        },
+        {
+          "field": "line 2 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 2 amount",
+          "expected": 120000,
+          "read": 120000,
+          "match": true
+        },
+        {
+          "field": "line 3 description",
+          "expected": "値引き",
+          "read": "値引き",
+          "match": true
+        },
+        {
+          "field": "line 3 quantity",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 3 unit",
+          "expected": "式",
+          "read": "式",
+          "match": true
+        },
+        {
+          "field": "line 3 unit price",
+          "expected": null,
+          "read": null,
+          "match": true
+        },
+        {
+          "field": "line 3 tax rate",
+          "expected": 10,
+          "read": 10,
+          "match": true
+        },
+        {
+          "field": "line 3 amount",
+          "expected": -30000,
+          "read": -30000,
+          "match": true
+        },
+        {
+          "field": "handwriting notes",
+          "expected": 0,
+          "read": 0,
+          "match": true
+        }
+      ]
+    }
+  ],
+  "registrations": [
+    {
+      "id": 1,
+      "outcome": "registered",
+      "message": "Registered as ACC-0001.",
+      "accountingId": "ACC-0001"
+    },
+    {
+      "id": 2,
+      "outcome": "registered",
+      "message": "Registered as ACC-0002.",
+      "accountingId": "ACC-0002"
+    },
+    {
+      "id": 3,
+      "outcome": "registered",
+      "message": "Registered as ACC-0003.",
+      "accountingId": "ACC-0003"
+    },
+    {
+      "id": 5,
+      "outcome": "registered",
+      "message": "Registered as ACC-0004.",
+      "accountingId": "ACC-0004"
+    },
+    {
+      "id": 6,
+      "outcome": "registered",
+      "message": "Registered as ACC-0005.",
+      "accountingId": "ACC-0005"
+    },
+    {
+      "id": 11,
+      "outcome": "registered",
+      "message": "Registered as ACC-0006.",
+      "accountingId": "ACC-0006"
+    },
+    {
+      "id": 12,
+      "outcome": "registered",
+      "message": "Registered as ACC-0007.",
+      "accountingId": "ACC-0007"
+    }
+  ]
+}

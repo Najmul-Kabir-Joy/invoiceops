@@ -1,0 +1,44 @@
+{
+  "note": "Hand-written stand-in for a model reading, for tests only. Values as printed on the page.",
+  "sha256": "678b89743f76d18ee21a2d6c046419411d2b10013ad1c2bf7abf211ecf57b310",
+  "output": {
+    "is_invoice": true,
+    "supplier_name": "新星ロジスティクス株式会社",
+    "registration_number": "T9090009000909",
+    "invoice_number": "SSL-2026-0203",
+    "issue_date": "2026年2月3日",
+    "due_date": "2026年3月31日",
+    "currency": "JPY",
+    "headline_total": "214,280",
+    "lines": [
+      {
+        "description": "倉庫保管料 (1月分)",
+        "quantity": null,
+        "unit": "式",
+        "unit_price": null,
+        "tax_rate": null,
+        "amount": "120,000"
+      },
+      {
+        "description": "入出庫作業",
+        "quantity": "340",
+        "unit": "件",
+        "unit_price": "220",
+        "tax_rate": null,
+        "amount": "74,800"
+      }
+    ],
+    "subtotal": "194,800",
+    "tax_rows": [
+      {
+        "rate": "10%",
+        "base": "194,800",
+        "tax": "19,480"
+      }
+    ],
+    "total": "214,280",
+    "handwriting": [],
+    "unclear_fields": [],
+    "page_count_seen": 1
+  }
+}

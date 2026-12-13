@@ -1,0 +1,30 @@
+{
+  "name": "invoiceops",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reads Japanese supplier invoices with an LLM, checks them, lets a person review them, and registers them in the accounting API.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "reset": "node scripts/reset.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "test:browser": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/browser/*.browser.ts\"",
+    "typecheck": "tsc --noEmit",
+    "evidence": "node --disable-warning=ExperimentalWarning tools/evidence-run.ts",
+    "lint": "biome check --formatter-enabled=false",
+    "format": "biome format --write",
+    "format:check": "biome format"
+  },
+  "dependencies": {
+    "openai": "^7.72.0",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}
