@@ -44,6 +44,25 @@ function startRender(address) {
   return () => ticket === renderTicket && currentAddress() === address;
 }
 
+const connections = document.getElementById('connections');
+const setup = document.getElementById('setup');
+function setConnectionsOpen(open) {
+  setup.hidden = !open;
+  connections.setAttribute('aria-expanded', String(open));
+}
+connections.addEventListener('click', () => setConnectionsOpen(setup.hidden));
+function dismissConnections(event) {
+  if (!setup.hidden && !connections.contains(event.target) && !setup.contains(event.target)) setConnectionsOpen(false);
+}
+document.addEventListener('click', dismissConnections);
+document.addEventListener('focusin', dismissConnections);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !setup.hidden) {
+    setConnectionsOpen(false);
+    connections.focus();
+  }
+});
+
 window.addEventListener('hashchange', route);
 route();
 
@@ -56,19 +75,21 @@ function route() {
 }
 
 async function showSetup() {
-  const el = document.getElementById('setup');
+  const notice = document.getElementById('notice');
   try {
-    const s = await api('/api/status');
-    el.innerHTML = [
-      s.model.problem
-        ? `<span class="pill bad" title="${esc(s.model.label)}">${esc(s.model.problem)}</span>`
-        : `<span class="pill ok">Model: ${esc(s.model.label)}</span>`,
-      s.accounting.reachable
-        ? `<span class="pill ok">Accounting API: ${esc(s.accounting.url)}</span>`
-        : `<span class="pill bad">Accounting API not reachable at ${esc(s.accounting.url)}</span>`,
-    ].join('');
+    const { model, accounting } = await api('/api/status');
+    const notices = [];
+    if (/^offline replay\b/i.test(model.label)) notices.push('Offline replay');
+    if (/^test stub\b/i.test(model.label)) notices.push('TEST STUB');
+    if (model.problem) notices.push('Model setup needed');
+    if (!accounting.reachable) notices.push('Accounting unavailable');
+    notice.textContent = notices.join(' · ');
+    setup.innerHTML = `
+      <div><dt>Model</dt><dd>${esc(model.label)}${model.problem ? ` · ${esc(model.problem)}` : ''}</dd></div>
+      <div><dt>Accounting API</dt><dd>${accounting.reachable ? 'Connected' : 'Unreachable'} · ${esc(accounting.url)}</dd></div>`;
   } catch {
-    el.innerHTML = `<span class="pill bad">App server not reachable</span>`;
+    notice.textContent = 'App server not reachable';
+    setup.innerHTML = '<div><dt>Connection status</dt><dd>Unavailable</dd></div>';
   }
 }
 
