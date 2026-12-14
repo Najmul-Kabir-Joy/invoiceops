@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1080" viewBox="0 0 1280 1080" role="img" aria-labelledby="title desc">
+  <title id="title">InvoiceOps processing and approval workflow</title>
+  <desc id="desc">Staff upload a PDF, JPEG or PNG. Only PDFs go through PDF.js. OpenAI transcribes the file. InvoiceOps checks the draft against accounting records and local drafts. An arithmetic or PDF text mismatch can trigger one reread. Duplicates stop. Staff resolve holds and the app checks the draft again. After human approval the app rechecks the saved revision, eligibility and duplicates before reserving and sending the invoice. The app stores the result locally. A missing reply requires reconciliation without resending.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 14 20" refX="12" refY="10" markerWidth="14" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2 2 12 10 2 18" fill="none" stroke="#546b7d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #a2d3ff; font-size: 25px; font-weight: bold }
+      .node { fill: #00294b; stroke: #1c4868; stroke-width: 2 }
+      .branch { fill: #001322; stroke: #175079; stroke-width: 2.2 }
+      .detail { font-size: 21px; font-weight: normal; fill: #d2eaff }
+      .line, .store { fill: none; stroke: #546b7d; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; marker-end: url(#arrow) }
+      .store { stroke-dasharray: 6 6 }
+      .edge { font-size: 20px; fill: #34536a }
+    </style>
+  </defs>
+  <rect width="1280" height="1080" fill="white"/>
+
+  <!-- Application writes. The separate accounting API never writes to the local store. -->
+  <path class="store" d="M69 279H30Q12 279 12 297V1001Q12 1019 30 1019H72"/>
+  <path class="store" d="M255 893V950"/>
+  <path class="store" d="M995 793H965Q947 793 947 811V1001Q947 1019 929 1019H510"/>
+
+  <!-- Upload and file preparation. Both paths send the original file for transcription. -->
+  <rect class="node" x="90" y="13" width="288" height="70" rx="20"/>
+  <text x="234" y="57">Accounting Staff</text>
+  <path class="line" d="M234 84V123"/>
+  <rect class="node" x="90" y="126" width="288" height="70" rx="20"/>
+  <text x="234" y="170">Web Application</text>
+  <path class="line" d="M234 197V236"/>
+  <rect class="node" x="69" y="239" width="330" height="84" rx="20"/>
+  <text x="234" y="274">Invoice Intake API</text>
+  <text x="234" y="303" class="detail">Check file type and size</text>
+  <path class="line" d="M133 324V369"/>
+  <path class="line" d="M337 324V369"/>
+  <rect class="node" x="37" y="372" width="192" height="86" rx="19"/>
+  <text x="133" y="407">PDF</text>
+  <text x="133" y="436" class="detail">Inspect via PDF.js</text>
+  <rect class="node" x="244" y="372" width="186" height="86" rx="19"/>
+  <text x="337" y="407">JPEG or PNG</text>
+  <text x="337" y="436" class="detail">Original image</text>
+  <path class="line" d="M133 459V504"/>
+  <path class="line" d="M337 459V504"/>
+  <rect class="node" x="37" y="507" width="393" height="72" rx="20"/>
+  <text x="233.5" y="552">AI Extraction · OpenAI</text>
+
+  <!-- The first draft is validated before any optional second reading. -->
+  <path class="line" d="M56 580V599Q56 611 44 611Q32 611 32 623V814Q32 832 50 832H70"/>
+  <path class="line" d="M151 771V580"/>
+  <rect class="branch" x="52" y="627" width="198" height="95" rx="31"/>
+  <text x="151" y="658" style="font-size:23px">One reread</text>
+  <text x="151" y="685" class="detail">if sums or PDF</text>
+  <text x="151" y="709" class="detail">text disagree</text>
+  <rect class="node" x="264" y="617" width="195" height="115" rx="19"/>
+  <text x="361.5" y="649" style="font-size:22px">Accounting API</text>
+  <text x="361.5" y="680" class="detail">Suppliers, tax</text>
+  <text x="361.5" y="706" class="detail">codes and ledger</text>
+  <path class="line" d="M361.5 733V769"/>
+  <rect class="node" x="73" y="772" width="365" height="121" rx="22"/>
+  <text x="255.5" y="809">Normalization &amp;</text>
+  <text x="255.5" y="840">Business Validation</text>
+  <text x="255.5" y="872" class="detail">Check totals and duplicates</text>
+  <path class="line" d="M439 799H459Q477 799 477 781V179Q477 161 495 161H710"/>
+
+  <!-- The status branches distinguish blocking issues from non-blocking warnings. -->
+  <rect class="branch" x="713" y="119" width="288" height="84" rx="21" stroke-dasharray="7 6"/>
+  <text x="857" y="170">Validation Result</text>
+  <path class="line" d="M759 204V226Q759 244 741 244H631Q613 244 613 262V285"/>
+  <path class="line" d="M857 204V285"/>
+  <path class="line" d="M955 204V226Q955 244 973 244H1112Q1130 244 1130 262V285"/>
+  <rect class="branch" x="540" y="288" width="146" height="48" rx="24"/>
+  <text x="613" y="320" style="font-size:23px">Duplicate</text>
+  <rect class="branch" x="807" y="288" width="100" height="48" rx="24"/>
+  <text x="857" y="320" style="font-size:23px">Held</text>
+  <rect class="branch" x="1076" y="288" width="108" height="48" rx="24"/>
+  <text x="1130" y="320" style="font-size:23px">Ready</text>
+  <path class="line" d="M613 337V388"/>
+  <path class="line" d="M857 337V388"/>
+  <path class="line" d="M1130 337V388"/>
+  <rect class="node" x="498" y="391" width="230" height="79" rx="20"/>
+  <text x="613" y="439" style="font-size:23px">Block Registration</text>
+  <rect class="node" x="744" y="391" width="226" height="79" rx="20"/>
+  <text x="857" y="439" style="font-size:23px">Exception Review</text>
+  <path class="line" d="M857 471V849Q857 867 839 867H440"/>
+  <rect class="branch" x="750" y="597" width="214" height="78" rx="32"/>
+  <text x="857" y="630" style="font-size:22px">Resolve and</text>
+  <text x="857" y="656" style="font-size:22px">Revalidate</text>
+
+  <!-- Only approval of an eligible revision can lead to a registration request. -->
+  <rect class="node" x="995" y="391" width="270" height="79" rx="20"/>
+  <text x="1130" y="439">Human Approval</text>
+  <path class="line" d="M1130 471V516"/>
+  <rect class="node" x="995" y="519" width="270" height="107" rx="20"/>
+  <text x="1130" y="554">Final Checks</text>
+  <text x="1130" y="583" class="detail">Revision, eligibility</text>
+  <text x="1130" y="608" class="detail">and duplicates</text>
+  <path class="line" d="M1130 627V743"/>
+  <rect class="branch" x="1041" y="661" width="178" height="48" rx="24"/>
+  <text x="1130" y="693" style="font-size:22px">Still eligible</text>
+  <rect class="node" x="995" y="746" width="270" height="94" rx="20"/>
+  <text x="1130" y="784" style="font-size:24px">Reserve &amp; Register</text>
+  <text x="1130" y="816" class="detail">Compare the receipt</text>
+  <path class="line" d="M1069 841V965"/>
+  <path class="line" d="M1191 967V842"/>
+  <text x="1025" y="910" class="edge">POST</text>
+  <text x="1140" y="910" class="edge">Reply</text>
+  <rect class="node" x="995" y="968" width="270" height="91" rx="21"/>
+  <text x="1130" y="1006">Existing</text>
+  <text x="1130" y="1036">Accounting API</text>
+
+  <!-- Shared local persistence. -->
+  <path class="node" d="M74 976C74 944 508 944 508 976V1040C508 1078 74 1078 74 1040Z"/>
+  <ellipse class="node" cx="291" cy="976" rx="217" ry="22"/>
+  <text x="291" y="1036">SQLite &amp; Local File Storage</text>
+</svg>

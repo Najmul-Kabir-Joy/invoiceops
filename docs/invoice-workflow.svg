@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="650" viewBox="0 0 1080 650" role="img" aria-labelledby="title desc">
+  <title id="title">InvoiceOps components and data flow</title>
+  <desc id="desc">Accounting staff upload invoices in a browser. The Node.js backend validates the file and sends it to OpenAI for transcription. TypeScript rules check the draft against the original, local drafts and the accounting API. An arithmetic or PDF text mismatch can trigger one reread. Duplicates are blocked and held drafts go back to staff for review and revalidation. Only a human-confirmed revision can be rechecked, reserved and sent to accounting. Originals stay on disk. SQLite stores versions, decisions and registration attempts.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#284d69"/>
+    </marker>
+    <marker id="reread" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#70429c"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #243f55; font-size: 20px }
+      .header { fill: #fff; font-size: 22px; font-weight: bold }
+      .label { font-weight: bold; font-size: 22px; fill: #103651 }
+      .wire { fill: none; stroke: #284d69; stroke-width: 2.5; marker-end: url(#arrow) }
+      .flow { font-weight: bold; font-size: 19px }
+      .panel { fill: #fff; stroke: #9db6c9; stroke-width: 1.6 }
+      .icon { stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; fill: none }
+    </style>
+  </defs>
+  <rect width="1080" height="650" fill="#fff"/>
+
+  <!-- The browser sends edits and approvals separately. Only ready revisions can be confirmed. -->
+  <rect x="4" y="4" width="250" height="554" rx="13" fill="#edf4fa" stroke="#9db6c9" stroke-width="2"/>
+  <path fill="#24547c" d="M4 52V17Q4 4 17 4H241Q254 4 254 17V52Z"/>
+  <g class="icon">
+    <rect x="23" y="16" width="28" height="23" rx="3"/>
+    <path d="M23 23H51M28 19.5H30M35 19.5H37"/>
+  </g>
+  <text x="148" y="36" class="header">Web application</text>
+  <rect x="17" y="65" width="224" height="102" rx="8" class="panel"/>
+  <text x="129" y="109" class="label">Accounting staff</text>
+  <text x="129" y="139">Upload PDF or scan</text>
+  <rect x="17" y="239" width="224" height="79" rx="8" fill="#fff5e1" stroke="#bf8527" stroke-width="1.7"/>
+  <text x="129" y="271" class="label" style="fill:#754309">Exception review</text>
+  <text x="129" y="298">Check the original</text>
+  <rect x="17" y="331" width="224" height="46" rx="8" fill="#fff0eb" stroke="#b76750" stroke-width="1.7"/>
+  <text x="129" y="361" class="label" style="fill:#8a3624">Duplicate notice</text>
+  <rect x="17" y="390" width="224" height="84" rx="8" fill="#e1f5ef" stroke="#288073" stroke-width="1.7"/>
+  <text x="129" y="424" class="label" style="fill:#09584c">Human approval</text>
+  <text x="129" y="453">Confirm saved draft</text>
+  <rect x="17" y="487" width="224" height="57" rx="8" class="panel"/>
+  <text x="129" y="523" class="label">Batch results</text>
+
+  <!-- These are modules in one process, not separate services. -->
+  <rect x="366" y="4" width="348" height="554" rx="13" fill="#eef4f7" stroke="#7d9caf" stroke-width="2"/>
+  <path fill="#123b54" d="M366 52V17Q366 4 379 4H701Q714 4 714 17V52Z"/>
+  <path class="icon" transform="translate(22 0)" d="M395 20 386 28 395 36M407 17 401 39M413 20 422 28 413 36"/>
+  <text x="564" y="36" class="header">Node.js backend</text>
+  <rect x="379" y="65" width="322" height="102" rx="8" class="panel"/>
+  <text x="540" y="95" class="label">Intake and extraction</text>
+  <text x="540" y="123">Check file type and size</text>
+  <text x="540" y="150">PDF.js reads text and marks</text>
+  <rect x="379" y="239" width="322" height="171" rx="8" class="panel"/>
+  <text x="540" y="269" class="label">Deterministic validation</text>
+  <path d="M398 282H682" stroke="#b3c9d6" stroke-width="1.5"/>
+  <text x="540" y="309">Normalize dates and amounts</text>
+  <text x="540" y="336">Check lines, tax and totals</text>
+  <text x="540" y="363">Match the supplier</text>
+  <text x="540" y="390">Detect duplicates</text>
+  <rect x="379" y="423" width="322" height="121" rx="8" class="panel"/>
+  <text x="540" y="451" class="label">Registration</text>
+  <text x="540" y="477">Recheck revision and ledger</text>
+  <text x="540" y="503">Reserve before sending</text>
+  <text x="540" y="529">Compare the receipt</text>
+
+  <!-- Only the reader is an AI service. The mock accounting API runs separately. -->
+  <rect x="826" y="4" width="250" height="179" rx="13" fill="#f4effc" stroke="#9978ba" stroke-width="2"/>
+  <path fill="#623b90" d="M826 52V17Q826 4 839 4H1063Q1076 4 1076 17V52Z"/>
+  <path class="icon" d="M863 14 876 21V36L863 43 850 36V21ZM850 21 863 28 876 21M863 28V43"/>
+  <text x="970" y="36" class="header">OpenAI API</text>
+  <text x="951" y="96" class="label" style="fill:#542a83">GPT-6 Luna</text>
+  <text x="951" y="126">AI transcription</text>
+  <text x="951" y="153">Structured output</text>
+
+  <rect x="826" y="239" width="250" height="319" rx="13" fill="#eaf5f3" stroke="#75a7a0" stroke-width="2"/>
+  <path fill="#11635f" d="M826 287V252Q826 239 839 239H1063Q1076 239 1076 252V287Z"/>
+  <path class="icon" d="M845 259 859 251 873 259ZM848 264V272M855 264V272M863 264V272M870 264V272M845 276H873"/>
+  <text x="968" y="271" class="header">Accounting API</text>
+  <text x="951" y="321" class="label" style="fill:#0b5550">Supplied mock</text>
+  <text x="951" y="352">Suppliers · tax codes</text>
+  <text x="951" y="379">Invoice ledger</text>
+  <path d="M845 407H1057" stroke="#91bcb7" stroke-width="1.6"/>
+  <text x="951" y="472" class="label" style="fill:#0b5550">POST /invoices</text>
+  <text x="951" y="502">Summary receipt</text>
+
+  <!-- Arrows label the data or the branch. The dashed control path is optional. -->
+  <path class="wire" d="M242 120H377"/>
+  <text x="310" y="110" class="flow">Upload</text>
+  <path class="wire" d="M702 94H824"/>
+  <text x="763" y="84" class="flow">Original</text>
+  <path class="wire" d="M825 151H703"/>
+  <text x="763" y="141" class="flow">Fields</text>
+  <path class="wire" d="M398 168V237"/>
+  <text x="435" y="210" class="flow">Draft</text>
+  <path d="M686 238V169" fill="none" stroke="#70429c" stroke-dasharray="6 4" stroke-width="2.5" marker-end="url(#reread)"/>
+  <text x="572" y="197" class="flow" style="fill:#623b90">One reread if sums</text>
+  <text x="572" y="220" class="flow" style="fill:#623b90">or PDF text disagree</text>
+  <path class="wire" d="M378 264H243"/>
+  <text x="310" y="254" class="flow">Held</text>
+  <path class="wire" d="M242 307H377"/>
+  <text x="310" y="297" class="flow">Edits</text>
+  <path class="wire" d="M378 362H243"/>
+  <text x="310" y="352" class="flow">Blocked</text>
+  <path class="wire" d="M378 402H243"/>
+  <text x="310" y="392" class="flow">Ready</text>
+  <path class="wire" d="M242 458H377"/>
+  <text x="310" y="448" class="flow">Approval</text>
+  <path class="wire" d="M378 526H243"/>
+  <text x="310" y="516" class="flow">Status</text>
+  <path class="wire" d="M702 315H824"/>
+  <text x="763" y="305" class="flow">GET</text>
+  <path class="wire" d="M825 369H703"/>
+  <text x="763" y="359" class="flow">Records</text>
+  <path class="wire" d="M702 459H824"/>
+  <text x="763" y="449" class="flow">Invoice</text>
+  <path class="wire" d="M825 526H703"/>
+  <text x="763" y="516" class="flow">Receipt</text>
+
+  <!-- Storage belongs to the backend as a whole. -->
+  <g transform="translate(0 82)">
+    <path class="wire" d="M540 478V505" marker-start="url(#arrow)"/>
+    <rect x="4" y="507" width="1072" height="57" rx="10" fill="#edf3f7" stroke="#9db6c9" stroke-width="2"/>
+    <g fill="none" stroke="#284d69" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M27 551V520H46L55 529V551ZM46 520V529H55M33 536H48M33 543H48"/>
+      <ellipse cx="412" cy="525" rx="16" ry="6"/>
+      <path d="M396 525V545C396 553 428 553 428 545V525M396 535C396 543 428 543 428 535"/>
+      <path d="M368 518V553" stroke="#a1b7c6"/>
+    </g>
+    <text x="207" y="543"><tspan font-weight="bold">Local disk</tspan> · Original invoices</text>
+    <text x="747" y="543"><tspan font-weight="bold">SQLite</tspan> · Draft versions, decisions and registration attempts</text>
+  </g>
+</svg>
