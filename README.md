@@ -2,7 +2,9 @@
 
 InvoiceOps turns Japanese supplier invoices into drafts for review. Accounting staff can compare each draft with the original, investigate mismatches and confirm a batch in the supplied accounting API. The pilot aims to reduce month-end typing and catch duplicate registrations. Staff time has yet to be measured.
 
-[Run the demo](#quick-start) · [Read the submission](SUBMISSION.md) · [Experimental results](#experimental-results)
+Run `npm start` to [process invoices with your own OpenAI API key](#read-new-invoices-with-openai) or `npm run demo` to [try the samples without a key](#try-the-samples-without-a-key).
+
+[Quick start](#quick-start) · [Read the submission](SUBMISSION.md) · [Experimental results](#experimental-results)
 
 ## Watch the demos
 
@@ -43,34 +45,34 @@ The app runs TypeScript directly on Node.js and stores drafts in SQLite. It uses
 
 ## Quick start
 
+Install **Node.js 22.18+** (including npm) and **Python 3.9+**. Open a terminal in the cloned or extracted folder containing `package.json` and choose **one** of the two modes below. Both commands install missing dependencies, so the first run may need internet access.
+
+### Read new invoices with OpenAI
+
+Copy [`.env.example`](.env.example) to `.env` if you don’t already have one. Set `OPENAI_API_KEY` to your own key and keep the file private. Live uploads send documents to OpenAI and may incur charges.
+
+```sh
+npm start
+```
+
+Open <http://localhost:3100>. This mode keeps your local drafts across restarts. It connects to the configured accounting API or starts the supplied mock on port **8080** by default.
+
+The defaults are `OPENAI_MODEL=gpt-6-luna` and `OPENAI_REASONING_EFFORT=medium`. For models without reasoning support, set `OPENAI_REASONING_EFFORT=none`. See [all settings and defaults](docs/architecture.md#settings).
+
 ### Try the samples without a key
 
-With **Node.js 22.18+** (including npm) and **Python 3.9+** installed, open a terminal in the extracted or cloned folder containing `package.json`. Run one command.
+The demo uses fixed readings for the supplied files and a fresh mock ledger. It requires no credentials, makes no AI calls and incurs no API charges.
 
 ```sh
 npm run demo
 ```
-
-The first run installs missing dependencies and may need internet access. The demo uses fixed readings for the supplied files. It requires no credentials, makes no AI calls and incurs no API charges.
 
 1. Open the **URL printed in the terminal**. Look for **DEMO · Fixed sample readings** in the header.
 2. Upload the 12 files from [`invoices/`](invoices/) in filename order. Expect **7 ready, 4 held and 1 duplicate**.
 3. Open **invoice_09.pdf** to inspect the ¥1 difference. Compare **invoice_07.jpg** with **invoice_01.pdf** to see why the app blocked the duplicate.
 4. Review the ready invoices, then choose **Select all ready** → **Register selected** → **Confirm registration** to record seven entries in the demo ledger.
 
-Press **Ctrl+C** in the same terminal to stop both services and discard the demo data. Each run starts with empty drafts and a fresh mock ledger on private local ports. Your live settings, files and ledger stay separate.
-
-### Read new invoices with OpenAI
-
-For live extraction, copy [`.env.example`](.env.example) to `.env` if needed, set `OPENAI_API_KEY` locally and run
-
-```sh
-npm start
-```
-
-Open <http://localhost:3100>. This mode uses persistent local storage. It connects to the configured accounting API or starts the supplied mock on port **8080** by default. Keep `.env` private. Live uploads send documents to OpenAI and may incur charges.
-
-The defaults are `OPENAI_MODEL=gpt-6-luna` and `OPENAI_REASONING_EFFORT=medium`. For models without reasoning support, set `OPENAI_REASONING_EFFORT=none`. The [configuration reference](docs/architecture.md#settings) covers ports, accounting credentials, storage, concurrency and daily call limits.
+Press **Ctrl+C** in the same terminal to stop both services and discard the demo data. Your live settings, files and ledger stay separate.
 
 ## Testing and verification
 
@@ -94,7 +96,7 @@ The study used **12 files representing 11 distinct invoices**. Replaying 306 rec
 
 ### Reproduce both versions offline
 
-After the demo has installed dependencies, or after `npm ci`, run this command from the project root. It works from the ZIP without Git, a running app, network access or a model key.
+After either startup command or `npm ci` has installed dependencies, run this command from the project root. It works from the ZIP without Git, a running app, network access or a model key.
 
 ```sh
 python3 -B docs/evidence/2026-12-14-navbar/regenerate.py
