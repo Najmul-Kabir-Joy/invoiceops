@@ -2,15 +2,21 @@
 
 InvoiceOps helps accounting teams spend less time retyping Japanese supplier invoices at month-end. It turns PDFs and scans into drafts and flags possible duplicates and mismatched totals. A reviewer checks each draft against the original before it reaches the ledger.
 
-**[Product walkthrough (2:59, English narration and captions)](https://github.com/Najmul-Kabir-Joy/invoiceops/releases/download/product-walkthrough-v2/InvoiceOps.mp4)** · [Human-recorded demo (Google Drive)](https://drive.google.com/file/d/1nR_t7cMLqm2FKQLiBTVERafojkiN2Aa-/view?usp=drive_link)
-
-The walkthrough shows the app at `ad0b8d8` replaying saved model responses offline. It includes simulated failures and synthetic narration. The screenshots below show the current navigation.
-
 [Read the submission](SUBMISSION.md) · [Quick start](#quick-start) · [Experimental results](#experimental-results)
 
-![Invoice queue showing seven ready invoices, four holds and one duplicate, with the Connections menu open](docs/demo/13-connections-stub.png)
+## Watch the demos
 
-The screenshots use fixed test readings. **Connections** shows the reader and accounting API in use. [Browse the screenshots](docs/demo/README.md)
+**Product walkthrough** · 2:59 · [Download the original MP4](https://github.com/Najmul-Kabir-Joy/invoiceops/releases/download/product-walkthrough-v2/InvoiceOps.mp4)
+
+See how a reviewer corrects a misread invoice and registers a batch. Unmute for synthetic English narration. English captions are included.
+
+https://github.com/user-attachments/assets/0109b653-5ea9-4c75-90bf-cc56a3f57755
+
+*Recorded on `ad0b8d8` with saved model responses replayed offline and simulated failures.*
+
+**Human-recorded demo** · 2:49 · [Watch the original on Google Drive](https://drive.google.com/file/d/1nR_t7cMLqm2FKQLiBTVERafojkiN2Aa-/view?usp=drive_link)
+
+https://github.com/user-attachments/assets/bf390acc-2595-44db-810f-b85ea3547912
 
 ## What is checked
 
@@ -26,13 +32,6 @@ The screenshots use fixed test readings. **Connections** shows the reader and ac
 1. **Upload** a PDF, JPEG or PNG. The model transcribes the invoice. Code checks the supplier, invoice number, dates, line items, tax by rate and totals.
 2. **Review** the draft beside the original. Saving a correction preserves the previous version and runs the checks again. **Ready** means the checks passed. A person still needs to approve it.
 3. **Confirm** one invoice or select a batch. Check the dates and totals, then choose **Confirm registration**. InvoiceOps rechecks the saved versions before sending them to the accounting API.
-
-<details>
-<summary>See the confirmation screen for seven invoices</summary>
-
-![Confirmation lists each supplier, invoice number, issue date, due date and total before registration](docs/demo/12-confirmation-dates-stub.png)
-
-</details>
 
 ### Technology stack
 
