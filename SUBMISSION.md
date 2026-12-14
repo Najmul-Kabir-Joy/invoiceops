@@ -3,7 +3,7 @@
 - Name: Najmul Kabir
 - Submission date (YYYY-MM-DD): 2026-12-14
 - **Hours actually spent:** Approximately 7-9 hours of active work, including understanding the requirements, planning, designing the solution, directing AI-assisted development, reviewing and testing the implementation, and preparing the submission. I initially allocated 12 hours for the assignment. AI agents also worked independently, and their execution time is not included in this estimate.
-- Repository / how to run it: Clone [InvoiceOps](https://github.com/Najmul-Kabir-Joy/invoiceops) or extract the ZIP. Run `npm start` with Node.js 22.18+ and Python 3.9+. Open <http://localhost:3100>. [Key setup](README.md#read-new-invoices-with-openai) · [Try the samples without a key](README.md#try-the-samples-without-a-key)
+- Repository / how to run it: Clone [InvoiceOps](https://github.com/Najmul-Kabir-Joy/invoiceops) or extract the ZIP. With Node.js 22.18+ and Python 3.9+, run **`npm run demo`** from the project root. Open the printed URL and upload the [12 samples](invoices/) in filename order. The demo installs dependencies, uses fixed readings and starts an empty mock ledger. No credentials or AI charges are involved. **Ctrl+C** stops both services and discards the demo data. [Demo steps](README.md#try-the-samples-without-a-key) · [Live extraction with `npm start`](README.md#read-new-invoices-with-openai)
 
 ## 1. Understanding the request
 

@@ -12,6 +12,15 @@ ROOT = HERE.parents[2]
 PUBLISHED = HERE.with_name('2026-12-14')
 INVENTORY = '4799daf4e30926fd85c49354d1fa541b464b1c783acd5595b7856f157870f22a'
 
+# Demo delivery, 14 December 2026. Pin both changes and verify the original bytes
+# again after removing just the two demo lines in memory. Never edit the checkout.
+DEMO = {
+    'package.json': ('b891dbb380df3563a4e1b45a6899c8435182a63646b2b537f229e4e1ede28c2b',
+                     b'    "demo": "node --disable-warning=ExperimentalWarning test/support/demo.ts",\n'),
+    'public/app.js': ('5e1ea2b2e235b3244a64e1e007251278a6b1ee95e6a76e42254db75214c5a864',
+                      "    if (/^demo\\b/i.test(model.label)) notices.push('DEMO · Fixed sample readings');\n".encode('utf8')),
+}
+
 
 def check(path, expected):
     if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
@@ -35,12 +44,19 @@ def main():
     if set(screens) != {name for name in sources if name.startswith('public/')}:
         raise ValueError('Expected exactly the three published screen paths')
     for name, digest in sources.items():
-        check(ROOT / name, screens.get(name, digest))
-    print('Verified 27 unchanged sources and 3 updated screens.', flush=True)
+        check(ROOT / name, DEMO[name][0] if name in DEMO else screens.get(name, digest))
+    print('Verified the demo command and label, plus the other 28 source files.', flush=True)
 
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
+        for name, (_, addition) in DEMO.items():
+            dest = stage / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes((ROOT / name).read_bytes().replace(addition, b'', 1))
+            check(dest, screens.get(name, sources[name]))
         for name, digest in sources.items():
+            if name == 'package.json':
+                continue  # Already restored and checked above.
             source = HERE / '1f74867' / (name + '.txt') if name in screens else ROOT / name
             check(source, digest)
             dest = stage / name

@@ -2,6 +2,12 @@
 
 InvoiceOps runs on one computer. Node.js executes TypeScript directly and stores drafts in SQLite. A browser displays the original alongside each draft. The model transcribes the document, application code checks the reading and a person decides whether to register it.
 
+## Demo and live startup
+
+`npm run demo` starts [the demo launcher](../test/support/demo.ts). It installs missing dependencies before importing the [test harness](../test/support/harness.ts) and [fixed reader](../test/support/stub-extractor.ts). The reader matches file bytes by SHA-256. Unknown files fail locally. Each session gets a temporary SQLite store and a new Python process serving the supplied accounting handler. Both servers bind to free ports on 127.0.0.1. Ctrl+C closes the servers and removes the temporary store.
+
+`npm start` uses the live reader and the settings below. The two modes share the review and registration code. [Demo isolation test](../test/demo.test.ts)
+
 ## From upload to receipt
 
 1. **Accept a file.** `scripts/start.mjs` starts the app and, if needed, the supplied mock through `scripts/serve_accounting_api.py`. The entry point in `src/main.ts` loads `src/config.ts` and selects the real reader. The HTTP server in `src/app.ts` checks requests before routing. The interface uses `public/index.html`, `public/app.js` and `public/style.css`.
@@ -26,7 +32,7 @@ Recovery restores successful registrations, treats unresolved attempts as **regi
 
 ## Settings
 
-Start with [the example configuration](../.env.example). Numeric settings must be positive integers. The app port must be at most 65535. The test server reads the shell environment directly and uses a temporary store and one worker.
+Start with [the example configuration](../.env.example). Numeric settings must be positive integers. The app port must be at most 65535. The one-command demo ignores the live settings and uses one worker.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
@@ -41,7 +47,7 @@ Start with [the example configuration](../.env.example). Numeric settings must b
 | `MODEL_CALLS_PER_DAY` | 500 | Logical calls per local calendar day, including second looks. SDK retries can add network requests. |
 | `ACCOUNTING_TIMEOUT_MS` | 10000 | Accounting request timeout in milliseconds. |
 | `DATA_DIR` | data | Dedicated directory for the local database and uploads. |
-| `STUB_PORT` | 3200 | Test server port. |
+| `STUB_PORT` | 3200 | Manual test server only (`test/support/serve-with-stub.ts`). The demo picks its own port. |
 | `CHROME_PATH` | Auto-detect | Chrome executable for browser tests. |
 
 ## Where to verify the behavior

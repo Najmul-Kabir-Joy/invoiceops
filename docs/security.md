@@ -2,6 +2,8 @@
 
 InvoiceOps is a local pilot for one trusted reviewer. Use the supplied examples on a dedicated computer and mock ledger. Anyone who can run a local client can call the app directly. There is no login, role separation or second approver.
 
+**For a keyless trial, run `npm run demo`.** The demo ignores `.env` and live app settings. It uses fixed sample readings and a new local mock ledger. Dependency installation may need internet access. No invoice goes to a model. Ctrl+C removes the temporary uploads and database. An abrupt process kill can leave temporary files behind, so use only the supplied samples.
+
 ## Before using real invoices
 
 - **Agree on cloud processing and retention.** A live reading sends the original file and available PDF text to OpenAI. A second look can send the document again. The accounting service receives the proposed invoice on registration. Restrict access to both services and the machine.

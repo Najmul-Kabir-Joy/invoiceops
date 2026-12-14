@@ -1,10 +1,12 @@
 // TEST ONLY. Starts the real accounting API and an app instance wired to the test stub.
 
-import { type ChildProcess, spawn } from 'node:child_process';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { type AddressInfo, createServer } from 'node:net';
+import type { AddressInfo } from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
+import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { type App, createApp } from '../../src/app.ts';
 import { loadConfig } from '../../src/config.ts';
@@ -13,42 +15,43 @@ import type { Extractor } from '../../src/extraction/extractor.ts';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const SAMPLES = path.join(ROOT, 'invoices');
 
-async function freePort(): Promise<number> {
-  return new Promise((resolve) => {
-    const s = createServer().listen(0, '127.0.0.1', () => {
-      const { port } = s.address() as AddressInfo;
-      s.close(() => resolve(port));
-    });
-  });
-}
-
-/**
- * Runs the bundled accounting_api.py unchanged, on a free port: Python imports the module and
- * serves its own Handler class. The file's behaviour is untouched; only the listening port
- * differs from its main(), so tests never collide with an API already running on 8080.
- */
-export async function startMockApi(): Promise<{ url: string; stop: () => void }> {
-  const port = await freePort();
+// Bind once in Python. The OS chooses the port, so concurrent demos cannot claim each other's ledger.
+export async function startMockApi(python = 'python3') {
   const code = [
-    'import sys',
-    `sys.path.insert(0, ${JSON.stringify(ROOT)})`,
+    'import signal, sys, threading',
     'import accounting_api as api',
     'from http.server import ThreadingHTTPServer',
-    `server = ThreadingHTTPServer(("127.0.0.1", ${port}), api.Handler)`,
-    'print("ready", flush=True)',
-    'server.serve_forever()',
+    'signal.signal(signal.SIGINT, signal.SIG_IGN)', // Node handles Ctrl+C.
+    'server = ThreadingHTTPServer(("127.0.0.1", 0), api.Handler)',
+    'threading.Thread(target=server.serve_forever, daemon=True).start()',
+    'print(server.server_port, flush=True)',
+    'sys.stdin.read()', // EOF also stops the mock if its parent disappears.
   ].join('\n');
-  const child: ChildProcess = spawn('python3', ['-c', code], {
-    env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
-    stdio: ['ignore', 'pipe', 'inherit'],
+  const child = spawn(python, ['-B', '-c', code], {
+    cwd: ROOT,
+    env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot },
+    stdio: ['pipe', 'pipe', 'inherit'],
   });
-  await new Promise<void>((resolve, reject) => {
-    child.stdout!.on('data', (d) => {
-      if (String(d).includes('ready')) resolve();
-    });
-    child.on('exit', (c) => reject(new Error(`mock API exited with ${c}`)));
-  });
-  return { url: `http://127.0.0.1:${port}`, stop: () => child.kill() };
+  const exited = new Promise<void>((resolve) => child.once('close', () => resolve()));
+  const stop = () => child.stdin.end();
+  const lines = createInterface({ input: child.stdout });
+  try {
+    const [line] = await Promise.race([
+      once(lines, 'line'),
+      once(child, 'exit').then(() => {
+        throw new Error('The mock accounting API did not start.');
+      }),
+    ]);
+    const port = Number(line);
+    if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid mock accounting API port.');
+    return { url: `http://127.0.0.1:${port}`, stop, exited };
+  } catch (error) {
+    stop();
+    throw error;
+  } finally {
+    lines.close();
+    child.stdout.resume();
+  }
 }
 
 export interface TestApp {
@@ -65,9 +68,17 @@ export async function startTestApp(
   const mock = options.apiUrl ? null : await startMockApi();
   const apiUrl = options.apiUrl ?? mock!.url;
   const dataDir = mkdtempSync(path.join(os.tmpdir(), 'invoiceops-test-'));
-  const config = { ...loadConfig({ ACCOUNTING_API_URL: apiUrl, DATA_DIR: dataDir, WORKERS: '1', ...options.env }) };
+  const config = loadConfig({ ACCOUNTING_API_URL: apiUrl, DATA_DIR: dataDir, WORKERS: '1', ...options.env });
   const app = createApp(config, extractor);
-  await new Promise<void>((resolve) => app.server.listen(0, '127.0.0.1', () => resolve()));
+  try {
+    app.server.listen(0, '127.0.0.1');
+    await once(app.server, 'listening');
+  } catch (error) {
+    app.store.close();
+    mock?.stop();
+    rmSync(dataDir, { recursive: true, force: true });
+    throw error;
+  }
   const { port } = app.server.address() as AddressInfo;
   return {
     app,
@@ -75,6 +86,7 @@ export async function startTestApp(
     baseUrl: `http://127.0.0.1:${port}`,
     close: async () => {
       await new Promise<void>((resolve) => app.server.close(() => resolve()));
+      await app.pipeline.idle();
       app.store.close();
       mock?.stop();
       rmSync(dataDir, { recursive: true, force: true });

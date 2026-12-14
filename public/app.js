@@ -79,6 +79,7 @@ async function showSetup() {
   try {
     const { model, accounting } = await api('/api/status');
     const notices = [];
+    if (/^demo\b/i.test(model.label)) notices.push('DEMO · Fixed sample readings');
     if (/^offline replay\b/i.test(model.label)) notices.push('Offline replay');
     if (/^test stub\b/i.test(model.label)) notices.push('TEST STUB');
     if (model.problem) notices.push('Model setup needed');

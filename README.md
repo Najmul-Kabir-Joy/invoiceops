@@ -2,7 +2,7 @@
 
 InvoiceOps turns Japanese supplier invoices into drafts for review. Accounting staff can compare each draft with the original, investigate mismatches and confirm a batch in the supplied accounting API. The pilot aims to reduce month-end typing and catch duplicate registrations. Staff time has yet to be measured.
 
-[Read the submission](SUBMISSION.md) · [Quick start](#quick-start) · [Experimental results](#experimental-results)
+[Run the demo](#quick-start) · [Read the submission](SUBMISSION.md) · [Experimental results](#experimental-results)
 
 ## Watch the demos
 
@@ -43,33 +43,32 @@ The app runs TypeScript directly on Node.js and stores drafts in SQLite. It uses
 
 ## Quick start
 
-Install **Node.js 22.18+** with npm and **Python 3.9+** (`python3`). Open a terminal in the cloned or extracted folder containing `package.json`. The first install may need internet access.
+### Try the samples without a key
+
+With **Node.js 22.18+** (including npm) and **Python 3.9+** installed, open a terminal in the extracted or cloned folder containing `package.json`. Run one command.
+
+```sh
+npm run demo
+```
+
+The first run installs missing dependencies and may need internet access. The demo uses fixed readings for the supplied files. It requires no credentials, makes no AI calls and incurs no API charges.
+
+1. Open the **URL printed in the terminal**. Look for **DEMO · Fixed sample readings** in the header.
+2. Upload the 12 files from [`invoices/`](invoices/) in filename order. Expect **7 ready, 4 held and 1 duplicate**.
+3. Open **invoice_09.pdf** to inspect the ¥1 difference. Compare **invoice_07.jpg** with **invoice_01.pdf** to see why the app blocked the duplicate.
+4. Review the ready invoices, then choose **Select all ready** → **Register selected** → **Confirm registration** to record seven entries in the demo ledger.
+
+Press **Ctrl+C** in the same terminal to stop both services and discard the demo data. Each run starts with empty drafts and a fresh mock ledger on private local ports. Your live settings, files and ledger stay separate.
+
+### Read new invoices with OpenAI
+
+For live extraction, copy [`.env.example`](.env.example) to `.env` if needed, set `OPENAI_API_KEY` locally and run
 
 ```sh
 npm start
 ```
 
-Open <http://localhost:3100>. Startup installs missing dependencies and starts the bundled accounting API on port **8080** unless one is already running. You can open the app without a key. Uploads on **3100** require an OpenAI key.
-
-### Try the samples without a key
-
-Start with **an empty, dedicated mock ledger**. Both app ports share it. If you already registered the samples or ran the brief’s registration example, expect different results. If port 8080 is already in use, check which service owns it before uploading or registering anything.
-
-1. Keep `npm start` running with the default settings. Open a second terminal in the same folder.
-2. Start the demo with fixed readings.
-
-   ```sh
-   node --disable-warning=ExperimentalWarning test/support/serve-with-stub.ts
-   ```
-
-3. Open <http://localhost:3200> and look for **TEST STUB**. Upload the 12 [sample files](invoices/) in filename order. Expect **7 ready, 4 held and 1 duplicate**.
-4. Open **invoice_09.pdf** to inspect the ¥1 difference. Compare **invoice_07.jpg** with the earlier PDF to see why the app blocked it.
-
-The stub has its own temporary draft store and accepts only files with matching test readings. Confirming the seven ready invoices creates seven mock records. Restarting the stub alone leaves those records in the shared ledger. Press **Ctrl+C** in the terminals you started when finished.
-
-### Read new invoices with OpenAI
-
-Copy [`.env.example`](.env.example) to `.env` if you don’t already have one. Set `OPENAI_API_KEY` locally, restart `npm start` and use **3100**. Keep `.env` private. Live uploads send documents to OpenAI and may incur charges.
+Open <http://localhost:3100>. This mode uses persistent local storage. It connects to the configured accounting API or starts the supplied mock on port **8080** by default. Keep `.env` private. Live uploads send documents to OpenAI and may incur charges.
 
 The defaults are `OPENAI_MODEL=gpt-6-luna` and `OPENAI_REASONING_EFFORT=medium`. For models without reasoning support, set `OPENAI_REASONING_EFFORT=none`. The [configuration reference](docs/architecture.md#settings) covers ports, accounting credentials, storage, concurrency and daily call limits.
 
@@ -95,7 +94,7 @@ The study used **12 files representing 11 distinct invoices**. Replaying 306 rec
 
 ### Reproduce both versions offline
 
-After `npm ci` or `npm start`, run this command from the project root. It works from the ZIP without Git, a running app, network access or a model key.
+After the demo has installed dependencies, or after `npm ci`, run this command from the project root. It works from the ZIP without Git, a running app, network access or a model key.
 
 ```sh
 python3 -B docs/evidence/2026-12-14-navbar/regenerate.py
@@ -106,6 +105,6 @@ Look for **All published and current tables verified.** Use [this delivery’s v
 ## Known limitations
 
 - Upload **one invoice per file**, up to 20 MiB and 20 PDF pages. Amounts must be whole yen. Scan errors and handwritten changes can escape detection.
-- The app keeps local data across restarts. The **mock ledger** loses its entries on restart.
+- Live mode keeps local drafts across restarts. The **mock ledger** loses its entries on restart.
 - For **Registration unknown**, check the ledger before taking further action. InvoiceOps never resends the invoice.
 - InvoiceOps is designed for **one reviewer on one computer**. There is no login, second approver or automated reconciliation. [Review security and data handling](docs/security.md)

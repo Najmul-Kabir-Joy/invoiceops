@@ -569,4 +569,17 @@ describe('screens in a browser (QA D01-D03)', { skip: CHROME ? false : 'Google C
       await s.close();
     }
   });
+
+  test('the keyless demo stays labelled with Connections closed', async () => {
+    const demo = await startTestApp({ ...createStubExtractor(), label: 'DEMO · Fixed sample readings · No AI calls or charges' });
+    try {
+      await page.goto(demo.baseUrl, "document.querySelector('#setup dd')");
+      assert.equal(await page.eval("document.querySelector('#setup').hidden"), true);
+      assert.match(await page.eval("document.querySelector('header').innerText"), /DEMO · Fixed sample readings/);
+      await page.eval("document.querySelector('#connections').click()");
+      assert.match(await page.eval("document.querySelector('#setup').innerText"), /No AI calls or charges/);
+    } finally {
+      await demo.close();
+    }
+  });
 });

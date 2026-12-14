@@ -38,3 +38,7 @@ The December 11 comparison counted handwritten notes without checking what they 
 | [L3–L9](../test/lead-review.test.ts) | Both reading prompts, provider request settings and retries, failed rereads, handwriting comparison and integer configuration. The daily limit follows the computer’s local date (L9). |
 | [QA D04–D06](../test/qa-fixes.test.ts) | Empty or mislabeled files, conflicting readings and tax rates written as words. |
 | [D-B01–D-B03](../test/leadqa-fixes.test.ts) | A manually selected supplier must agree with the document. The parser accepts JPY amounts, and a fractional-value warning identifies the saved value. |
+
+## Proposed · Isolate the keyless demo
+
+The manual test server shared the configured accounting ledger. A previous registration could therefore change the sample results. The [one-command demo](../test/support/demo.ts) starts a fresh ledger and temporary app store using the test harness. [The isolation test](../test/demo.test.ts) checks that a separate ledger is unchanged after registration and shutdown.
