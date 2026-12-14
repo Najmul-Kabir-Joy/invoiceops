@@ -1,24 +1,24 @@
 # Submission
 
 - Name: Najmul Kabir
-- Submission date (YYYY-MM-DD): 2026-12-13
-- Hours actually spent: About 8 personal hours, estimated retrospectively. This includes requirements, planning, directing agents, reviewing the implementation and experimental results, and preparing this submission. The [original budget](docs/phase-1-scope.md) was 12 hours. I excluded autonomous agent runtime, which I didn’t track separately.
-- Repository / how to run it: Clone [InvoiceOps](https://github.com/Najmul-Kabir-Joy/invoiceops) or extract the ZIP. With Node.js 22.18+ and Python 3.9+, run `npm start` and open <http://localhost:3100>. See [key setup](README.md#start) or the [demo without a key](docs/demo/README.md).
+- Submission date (YYYY-MM-DD): 2026-12-14
+- Hours actually spent: About 8 personal hours, estimated retrospectively. This includes requirements, planning, directing agents, reviewing the implementation and experimental results, and preparing this submission. I originally budgeted 12 hours. I excluded autonomous agent runtime, which I didn’t track separately.
+- Repository / how to run it: Clone [InvoiceOps](https://github.com/Najmul-Kabir-Joy/invoiceops) or extract the ZIP. With Node.js 22.18+ and Python 3.9+, run `npm start` and open <http://localhost:3100>. See [key setup](README.md#read-new-invoices-with-openai) or [try the samples without a key](README.md#try-the-samples-without-a-key).
 
 ## 1. Understanding the request
 
 Staff work overtime retyping invoices. A typo nearly caused a second payment. I wanted to cut month-end entry time and catch incorrect or duplicate registrations in the existing system.
 
-The API records invoices but cannot detect duplicate payments. Even a “ready” draft can contain a plausible scan error, so I required staff to check each original before confirming.
+The API records invoices and has no payment history. I focused on preventing duplicate registrations. A plausible scan error can pass every check, so the workflow asks staff to inspect the original before confirming.
 
 ## 2. What you would have asked the client
 
 | Client question | Pilot assumption | Why |
 |---|---|---|
-| Volume and staff time? | Assume 1,000 files a month and model review time using the sample mix. | Holds can erase savings. |
+| Volume and staff time? | Estimate review time for 1,000 files a month at the sample mix. | Holds can erase savings. |
 | Who approves? | One operator checks each original. | Test workload first. |
 | Who can amend an invoice? | Refer detected handwriting and PDF marks to accounting. | A note may omit its target. |
-| Adjust ¥1? | Correct misreads with a reason. Ask the supplier about real discrepancies. | Balancing can hide errors. |
+| What if totals differ by ¥1? | Correct misreads with a reason. Ask the supplier about real discrepancies. | Balancing can hide errors. |
 | Copy or reissue? | Hold conflicting dates, amounts or marks on matching invoices. | Either copy may be revised. |
 | Missing supplier or unit? | Resolve suppliers in accounting. Check any default 式 against the source. | The API requires both. |
 | Cloud processing? | Obtain approval and agree on retention first. | Invoices can reveal bank details. |
@@ -31,31 +31,31 @@ I prioritized a complete workflow from PDF, JPEG or PNG to a mock receipt. An ac
 
 **What you left out, and why**
 
-I chose to fix accounting defects before adding mailbox intake or multi-user approvals. The pilot assumes one invoice per file, whole yen and one local database. Unattended posting would remove the final human check.
+I spent the available time on wrong amounts, duplicate copies and lost replies. Mailbox intake could wait until one upload worked reliably. I kept one reviewer, one local database, one invoice per file and whole yen. I deferred multi-user approvals and unattended posting until accounting can measure the error rate on new invoices.
 
 ## 4. Design and technology choices
 
-I used my OpenAI account for structured PDF and image transcription. PDF.js checks text and annotations locally. Node runs TypeScript directly. SQLite tracks revisions and registration attempts without a separate database service.
+I used my OpenAI account so one reader could transcribe both PDFs and scans into a common schema. PDF.js reads text and annotations locally. TypeScript handles conversion and checks so the rules can be tested independently. Node runs the source directly, and SQLite keeps drafts and registration attempts together without another service.
 
-**Keep GPT-6 Luna for the pilot.** I asked agents to compare OpenAI models, Gemini, Qwen and Japanese OCR. In the December 13 study, only Luna ran on originals with conditional rereading. All 12 decisions matched the reference. YomiToku with the tested mapper produced no ready invoices.
+**Keep GPT-6 Luna for the pilot.** I asked agents to compare OpenAI models, Gemini, Qwen and Japanese OCR. In the December 13 study, only Luna ran on originals with conditional rereading. All 12 decisions matched the AI-reviewed reference. YomiToku with the tested mapper produced no ready invoices.
 
-**Test GPT-6.1 Terra next.** Luna misread a supplier identifier in two of three image passes. Terra and Sol matched every normalized field each time. Sol reproduced all three notes on every pass. Terra missed one arrow. Terra cost 51% less than Sol on the first pass, a projected saving of just $6.15 per 1,000 invoices at this mix. Astra cost more for the same decisions. Switching from Luna requires less reviewer effort and no increase in errors on unseen originals.
+**Test GPT-6.1 Terra next.** Luna misread a supplier identifier in two of three image passes. Terra and Sol matched every normalized field each time. Sol reproduced all three notes on every pass. Terra missed one arrow. Terra cost 51% less than Sol on the first pass, a projected saving of just $6.15 per 1,000 invoices at this mix. Astra cost more for the same decisions. I would switch only if a trial on unseen originals showed less reviewer effort without more errors.
 
 ## 5. How you used AI, and how you checked it
 
 **What you delegated to AI**
 
-I used Claude Code for implementation, tests and the initial reference. Codex helped audit the code, reproduce failures, run comparisons and draft this submission. I kept implementation and evaluation in separate sessions and required agents to preserve all supplied resources.
+I used Claude Code for implementation, tests and the initial reference. Codex helped audit the code, reproduce failures, run comparisons and draft this submission. I used separate sessions for implementation and evaluation. I instructed the agents to preserve the supplied files, reproduce defects against the mock and distinguish fixed test readings from live results.
 
 **How you verified the output**
 
-I reviewed the agents’ evidence and approved fixes. When a review used an old checkout, I required a rerun on the exact GitHub commit. An [earlier defect (M77)](docs/build-record.md#2026-12-13--review-of-the-second-delivery) kept edited invoices selected. In the agents’ [browser test](test/browser/screens.browser.ts#L381), one of two invoices changed after confirmation opened. Only the unchanged invoice reached the mock ledger.
+I reviewed the agents’ evidence and approved fixes. When a review used an old checkout, I required a rerun on the exact GitHub commit. [An earlier defect](docs/build-record.md#approval-of-a-changed-draft) kept edited invoices selected. In the [Chrome test for changed selections](test/browser/screens.browser.ts#L447-L503), one of two invoices changed after confirmation opened. Only the unchanged invoice reached the mock ledger.
 
 The reader transcribes and flags uncertainty. Code checks supplier, dates, lines, tax, totals and PDF text. Arithmetic or text mismatches can trigger one reread. Disagreement requires review.
 
 **December 13 live study.** An earlier build processed 12 files covering 11 distinct invoices and 13 pages. I don’t read Japanese, so I asked Claude to review the AI-generated [reference](docs/evidence/2026-12-13/study/Reference-review.md) independently before testing. No person verified it.
 
-**First-pass results** use matched images except where marked. Scores include 70 blanks. Normalization applies NFKC and removes whitespace. Critical cells exclude units and descriptions. Failures score zero. Notes are separate. Times and fees for originals include one reread.
+**[First-pass results](docs/evidence/2026-12-13/Findings.md)** use matched images except where marked. Scores include 70 blanks. Normalization applies NFKC and removes whitespace. Critical cells exclude units and descriptions. Failures score zero. Notes are separate. Times and estimated fees for originals include one reread.
 
 | Reader | Exact /462 | Normalized /462 | Critical /354 | Median request | USD/file |
 |---|---:|---:|---:|---:|---:|
@@ -67,7 +67,7 @@ The reader transcribes and flags uncertainty. Code checks supplier, dates, lines
 | Qwen3-VL 4B | 343 | 347 | 262 | 216.84 s | Local |
 | YomiToku | 302 | 325 | 276 | 4.48 s | Local |
 
-**[December 14 replay](docs/evidence/2026-12-14/README.md).** The checks at `1f74867` preserved Luna’s original-file decisions. The strategies below reuse first-pass images and estimate sequential request times. “Unsafe ready” counts incorrect proposals, including missed holds and duplicates. The replay made no model calls or registrations.
+**[December 14 replay](docs/evidence/2026-12-14/README.md).** The checks at `1f74867` preserved Luna’s original-file decisions. The [strategies below](docs/evidence/2026-12-14/README.md#reader-and-verification-choices) reuse first-pass image readings and estimate sequential request times. “Unsafe ready” counts incorrect proposals, including missed holds and duplicates. The replay made no model calls or registrations.
 
 | Strategy | Extra reads | Ready | Unsafe ready | Median | USD / 12 |
 |---|---:|---:|---:|---:|---:|
@@ -78,27 +78,27 @@ The reader transcribes and flags uncertainty. Code checks supplier, dates, lines
 
 I’d keep one reader. Both policies increased estimated wait time without changing decisions. Selective verification skipped 02, which Luna held after misreading the supplier identifier. Neither policy could release a hold. Luna had no unsafe proposals here, so Terra’s ability to catch one remains untested.
 
-Qwen stopped early with four first-pass failures and one incorrect description that passed checks. Gemini Flash returned seven readings and three errors. Its two native PDF successes omitted 30 units. Defaults left 29 wrong. Both passed on `caecf94` and now require review. Across 306 readings in two orders, these four changes reduced unsafe proposals from ten to six. No payload changed.
+Qwen stopped early with four first-pass failures and one incorrect description that passed checks. Gemini Flash returned seven readings and three errors. Its two native PDF successes omitted 30 units. The default unit was wrong on 29 lines. Both passed on `caecf94` and now require review. Replaying 306 outcomes in two orders reduced unsafe proposals from ten to six without changing any payload. Four rows repeat Qwen’s description error. Two Gemini rows lacked the matching copy needed for the expected duplicate decision.
 
 **A case where the AI got it wrong**
 
 On 08, Luna suggested a bank account change and missed 至急 (urgent). The red note appears to say “change to 3/15.” Its target is unclear. Keep the printed date and ask accounting before changing anything.
 
-[Live comparison](docs/evidence/2026-12-13/Findings.md) · [Replay dashboard](docs/evidence/2026-12-14/Results.html) · [Reproduce both versions](docs/evidence/2026-12-14/README.md#reproduce-from-this-delivery)
+[Live comparison](docs/evidence/2026-12-13/Findings.md) · [Replay dashboard](docs/evidence/2026-12-14/Results.html) · [Reproduce both versions offline](docs/evidence/2026-12-14-navbar/README.md#verify-this-delivery)
 
 ## 6. Integrating with the accounting system
 
-The app uses accounting’s supplier and tax lists, rounding tax down per code. Confirmation shows supplier, invoice number, dates and total. The server skips changed invoices pending fresh approval, rechecks the ledger and reserves the supplier and normalized invoice number as a pair. Authorization failure stops the batch.
+The app uses the supplier and tax lists from accounting and rounds tax down per code. Confirmation shows supplier, invoice number, dates and total. The server skips changed invoices pending fresh approval, rechecks the ledger and reserves the supplier and normalized invoice number as a pair. Authorization failure stops the batch.
 
 The app compares receipt identifiers, dates, amounts and line count with the request. After a lost reply, “registration unknown” is final. The app never resends that invoice. Reconcile the saved request with accounting because a restart clears the mock ledger.
 
-The [browser demo](docs/demo/README.md) used fixed readings. Confirmation posted seven invoices with 43 lines totaling ¥3,278,815 to the mock. The December 13 model study made no posts.
+The [browser demo](docs/demo/README.md) used fixed readings and an empty mock. I report the seven registrations below separately from the live study, which made no posts. The batch contained 43 lines totaling ¥3,278,815.
 
 | Invoice | Result | How you handled it |
 |---|---|---|
 | 01 | Registered | First matching copy to finish extraction. |
 | 02 | Registered | Checked 23 lines plus three on page two. |
-| 03 | Registered | Restored the deliberately omitted tax group with a reason. |
+| 03 | Registered | Staged demo edit — restored the omitted 8% tax row with a reason. The ordinary test reading includes it. |
 | 04 | Held | Review the accounting receipt note. |
 | 05 | Registered | Preserved blank quantities and prices. |
 | 06 | Registered | Matched by registration number. |
@@ -113,7 +113,7 @@ The [browser demo](docs/demo/README.md) used fixed readings. Confirmation posted
 
 **Study fees.** Reported tokens imply $2.71 for 228 of 231 hosted attempts, or $3.06 including allowances for three failures. The conservative [budget check](docs/evidence/2026-12-13/Findings.md#what-the-experiment-cost) counted $4.42 against $15. Bills remain unverified.
 
-**Monthly projections for 1,000 invoices.** I asked for estimates by page count because a flat invoice rate hides document length. Luna’s 13 calls included one reread and used 45,124 input and 9,094 output tokens. Processing averaged 6.20 seconds per file before review. Its estimated $0.00861 for 13 pages scales to $0.66 for 1,000 pages assuming similar caching. Terra and Sol exclude rereads. Only one file had two pages. Longer files are projections. Fees exclude labor and local compute.
+**Monthly projections for 1,000 invoices.** I asked for estimates by page count because a flat invoice rate hides document length. Luna’s 13 calls included one reread and used 45,124 input and 9,094 output tokens. [End-to-end processing](docs/evidence/2026-12-13/tables/operational-control.csv) averaged 6.20 seconds per file before review. The estimated $0.00861 for 13 pages scales to $0.66 for 1,000 pages assuming similar caching. Terra and Sol exclude rereads. Only one file had two pages. Longer files are projections. Fees exclude labor and local compute.
 
 | Estimated API fees | 1 page each | 3 pages | 5 pages | 10 pages |
 |---|---:|---:|---:|---:|
@@ -123,7 +123,7 @@ The [browser demo](docs/demo/README.md) used fixed readings. Confirmation posted
 
 **When would review take longer?** Staff time is unmeasured. Assume the same work takes 24 minutes manually. Six 30-second reviews, one three-minute review and a 30-second duplicate check take 6½ minutes. Four holds at 2½ minutes each bring that to 16½ minutes. Break-even is **about 4 min 23 sec per hold**. At five minutes each, review takes 26½ minutes.
 
-Two workers and 500 logical calls per day limit peak throughput. The API receipt omits line details. Audit exceptions and sampled successes against originals, approved lines and accounting records. Production needs authenticated approvals, durable history and duplicate protection across clients.
+At month-end, two workers and a daily limit of 500 logical model calls constrain throughput. A reread consumes another call. The API receipt omits line details. Audit exceptions and sampled successes against originals, approved lines and accounting records. Production needs authenticated approvals, durable history and duplicate protection across clients.
 
 ## 8. What you would do with another 8 hours
 
@@ -131,4 +131,4 @@ Two workers and 500 logical calls per day limit peak throughput. The API receipt
 2. **Measure active time (3 hours).** Alternate manual and assisted batches. Require less time for equivalent work and zero incorrect or duplicate posts. Count unresolved cases separately.
 3. **Rehearse lost replies (2 hours).** If both targets hold, agree with accounting on reconciliation before rollout.
 
-**Longer term**, I want to minimize routine approvals so accounting can focus on exceptions. To protect financial accuracy, I’d automate registration only for low-risk invoices that pass client-approved checks. Rollout would require explicit client approval and a larger, human-verified trial showing that incorrect and duplicate registration rates meet agreed limits.
+**Longer term**, I would consider unattended registration for low-risk invoices only with explicit client approval, agreed checks and a larger human-verified trial meeting agreed limits for incorrect and duplicate registrations.

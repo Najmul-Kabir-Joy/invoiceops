@@ -1,6 +1,6 @@
 # InvoiceOps
 
-InvoiceOps helps accounting teams spend less time retyping Japanese supplier invoices at month-end. It turns PDFs and scans into drafts and flags possible duplicates and mismatched totals. A reviewer checks each draft against the original before it reaches the ledger.
+InvoiceOps turns Japanese supplier invoices into drafts for review. Accounting staff can compare each draft with the original, investigate mismatches and confirm a batch in the supplied accounting API. The pilot aims to reduce month-end typing and catch duplicate registrations. Staff time has yet to be measured.
 
 [Read the submission](SUBMISSION.md) · [Quick start](#quick-start) · [Experimental results](#experimental-results)
 
@@ -18,12 +18,14 @@ https://github.com/user-attachments/assets/0109b653-5ea9-4c75-90bf-cc56a3f57755
 
 https://github.com/user-attachments/assets/bf390acc-2595-44db-810f-b85ea3547912
 
+**Using the ZIP?** [Open the screenshot gallery](docs/demo/README.md) for an offline tour of the current interface. The videos are hosted separately and may require access.
+
 ## What is checked
 
 | Example from the sample set | What the reviewer sees |
 | --- | --- |
 | [Invoice 09](invoices/invoice_09.pdf) is off by ¥1 | Subtotal plus tax is ¥147,496. The printed total is ¥147,497. InvoiceOps flags the difference and leaves both amounts intact. |
-| [Invoice 07](invoices/invoice_07.jpg) repeats [invoice 01](invoices/invoice_01.pdf) | The JPEG and PDF have the same supplier, invoice number and accounting details. InvoiceOps identifies the first copy and blocks the duplicate. |
+| [Invoice 07](invoices/invoice_07.jpg) repeats [invoice 01](invoices/invoice_01.pdf) | The JPEG and PDF have the same supplier, invoice number and accounting details. On an empty ledger, the first copy to finish extraction takes priority. InvoiceOps blocks the other copy. |
 | [Invoice 08](invoices/invoice_08.jpg) has handwriting | The reviewer must inspect the original and record a reason to clear the hold. |
 | [Invoice 10](invoices/invoice_10.jpg) has an unknown supplier | Registration waits until the supplier can be matched to the accounting system’s partner list. |
 
@@ -51,6 +53,8 @@ Open <http://localhost:3100>. Startup installs missing dependencies and starts t
 
 ### Try the samples without a key
 
+Start with **an empty, dedicated mock ledger**. Both app ports share it. If you already registered the samples or ran the brief’s registration example, expect different results. If port 8080 is already in use, check which service owns it before uploading or registering anything.
+
 1. Keep `npm start` running with the default settings. Open a second terminal in the same folder.
 2. Start the demo with fixed readings.
 
@@ -61,7 +65,7 @@ Open <http://localhost:3100>. Startup installs missing dependencies and starts t
 3. Open <http://localhost:3200> and look for **TEST STUB**. Upload the 12 [sample files](invoices/) in filename order. Expect **7 ready, 4 held and 1 duplicate**.
 4. Open **invoice_09.pdf** to inspect the ¥1 difference. Compare **invoice_07.jpg** with the earlier PDF to see why the app blocked it.
 
-The demo uses temporary storage and shares the local accounting API. Press **Ctrl+C** in both terminals when finished.
+The stub has its own temporary draft store and accepts only files with matching test readings. Confirming the seven ready invoices creates seven mock records. Restarting the stub alone leaves those records in the shared ledger. Press **Ctrl+C** in the terminals you started when finished.
 
 ### Read new invoices with OpenAI
 
@@ -83,10 +87,11 @@ npm run format:check
 
 ## Experimental results
 
-The study used 12 files representing 11 distinct invoices. Compared with the earlier release, the current checks held two additional drafts for missing units. Each appeared in both processing orders, so **4 of 612 decisions changed**. All proposed accounting payloads stayed the same.
+The study used **12 files representing 11 distinct invoices**. Replaying 306 recorded outcomes in two orders showed that the revised checks held two Gemini PDF drafts for missing units. Each appeared in both orders, so 4 of 612 decisions changed. All proposed accounting payloads stayed the same. Six proposals still failed the study’s criteria for safe approval. No invoices were posted during the comparison.
 
+- [Guide to the evidence](docs/evidence/README.md) explains the versions, failed comparisons and remaining errors.
 - [Live study of extraction accuracy, latency and cost](docs/evidence/2026-12-13/Findings.md) and [reference review](docs/evidence/2026-12-13/study/Reference-review.md). AI agents prepared and reviewed the reference values without independent human verification.
-- [Historical and current comparison](docs/evidence/2026-12-14/README.md) and [interactive results dashboard](docs/evidence/2026-12-14/Results.html) (open the HTML file locally).
+- [Comparison of the two builds](docs/evidence/2026-12-14/README.md) and [interactive results dashboard](docs/evidence/2026-12-14/Results.html) (open the HTML file locally).
 
 ### Reproduce both versions offline
 
@@ -96,7 +101,7 @@ After `npm ci` or `npm start`, run this command from the project root. It works 
 python3 -B docs/evidence/2026-12-14-navbar/regenerate.py
 ```
 
-Look for **All published and current tables verified.** Use [this delivery’s verifier](docs/evidence/2026-12-14-navbar/README.md) because the older scripts expect the original navigation files.
+Look for **All published and current tables verified.** Use [this delivery’s verifier](docs/evidence/2026-12-14-navbar/README.md) because the commands in the archived reports expect their original source files. The separate `npm run evidence` command sends live requests and can incur charges. It is unnecessary for verification.
 
 ## Known limitations
 

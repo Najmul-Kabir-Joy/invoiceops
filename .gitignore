@@ -53,3 +53,21 @@ Thumbs.db
 .vscode/
 .claude/
 .codex/
+
+# Local development instructions and private review material
+/.agents/
+/AGENTS.md
+/CLAUDE.md
+/.cursorignore
+/private/
+/archive/
+/docs/internal/
+/docs/phase-1-scope.md
+/docs/demo/06-confirmation-step.png
+/InvoiceOps_Two_Phase_Plan.md
+/InvoiceOps-*-audit-*.md
+
+# The supplied invoices are already tracked. Keep additional uploads local.
+/invoices/*
+/replay-output/
+*.zip.sha256

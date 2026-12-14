@@ -1,7 +1,7 @@
-// Release checks that need no model (scope item 9). The fourth, "the brief's curl example run
-// first produces a conflict on invoice 01", is in samples.test.ts because it needs the app running.
+// Release checks run offline. The registration example from the brief is tested in samples.test.ts.
 
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { describe, test } from 'node:test';
@@ -57,6 +57,9 @@ describe('release checks', () => {
   test('no secrets in the files that would be delivered; .env is ignored', () => {
     const ignored = readFileSync(path.join(ROOT, '.gitignore'), 'utf8').split('\n');
     assert.ok(ignored.includes('.env'));
+    for (const file of ['README.md', 'SUBMISSION.md']) {
+      assert.doesNotMatch(read(file), /\bsk-[A-Za-z0-9_-]{20,}/, file);
+    }
     for (const dir of [...RUNNING_CODE, 'test', 'docs', 'test-inputs']) {
       for (const file of files(path.join(ROOT, dir))) {
         // OpenAI keys start with sk- (sk-proj-, sk-svcacct- and sk-admin- included).
@@ -66,38 +69,55 @@ describe('release checks', () => {
     assert.match(readFileSync(path.join(ROOT, '.env.example'), 'utf8'), /^OPENAI_API_KEY=$/m);
   });
 
-  // The agent harness (AGENTS.md, docs/architecture.md, .agents/skills/): a script, path or symbol
-  // it names that does not exist would mislead the next agent (build record D46, D47).
-  test('AGENTS.md names only npm scripts and repository paths that exist; CLAUDE.md imports it', () => {
-    const agents = read('AGENTS.md');
-    const scripts = Object.keys(JSON.parse(read('package.json')).scripts);
-    const named = [...agents.matchAll(/npm run ([a-z][a-z:-]*)/g)].map((m) => m[1]);
-    for (const short of ['start', 'test']) if (agents.includes(`npm ${short}`)) named.push(short);
-    assert.ok(named.length >= 8, 'the commands section is there');
-    for (const name of named) assert.ok(scripts.includes(name), `AGENTS.md names "npm run ${name}", which package.json does not have`);
-    const paths = citedPaths(agents);
-    assert.ok(paths.length >= 30, `paths found: ${paths.length}`);
-    assertPathsExist('AGENTS.md', paths);
-    assert.match(read('CLAUDE.md'), /^@AGENTS\.md$/m);
+  test('the submission keeps the eight headings the brief reads programmatically', () => {
+    const template = read('TAKE_HOME.md').split('--- copy from here ---')[1].split('--- copy to here ---')[0];
+    const headings = (text: string) => text.match(/^## .+$/gm) ?? [];
+    assert.equal(headings(template).length, 8);
+    assert.deepEqual(headings(read('SUBMISSION.md')), headings(template));
   });
 
-  test("AGENTS.md stays under 16 KB (half of Codex's default limit for project instructions)", () => {
-    assert.ok(statSync(path.join(ROOT, 'AGENTS.md')).size < 16 * 1024);
+  test('the approval citation covers the edit after confirmation opened and its ledger assertions', () => {
+    const cite = read('SUBMISSION.md').match(/test\/browser\/screens\.browser\.ts#L(\d+)-L(\d+)/);
+    assert.ok(cite, 'link the approval test with its line range');
+    const excerpt = read('test/browser/screens.browser.ts')
+      .split('\n')
+      .slice(Number(cite[1]) - 1, Number(cite[2]))
+      .join('\n');
+    assert.match(excerpt, /test\('A poll keeps only unchanged selections/);
+    assert.match(excerpt, /await edit\(3\)[\s\S]*click\('confirmRegister'\)[\s\S]*assert\.equal\(rows\.length, 1\)/);
+    assert.match(excerpt, /assert\.equal\(s\.app\.store\.registrations\(3\)\.length, 0\)/);
   });
 
-  test('every skill has a name matching its folder and a description; every path it names exists', () => {
-    const dirs = readdirSync(SKILLS);
-    assert.ok(dirs.length >= 4, `skills found: ${dirs.join(', ')}`);
-    for (const dir of dirs) {
-      const file = `.agents/skills/${dir}/SKILL.md`;
-      const text = read(file);
-      const front = text.match(/^---\n([\s\S]*?)\n---\n/)?.[1];
-      assert.ok(front, `${file} has no frontmatter`);
-      assert.equal(front.match(/^name: (.+)$/m)?.[1].trim(), dir, `${file}: name must be "${dir}"`);
-      assert.ok((front.match(/^description: (.+)$/m)?.[1].trim().length ?? 0) > 40, `${file}: description must say when to use it`);
-      assertPathsExist(file, citedPaths(text));
-      assert.ok(read('AGENTS.md').includes(file), `AGENTS.md's skill table must list ${file}`);
+  test('reviewers get the offline entry point for the shipped screens and valid npm commands', () => {
+    const verifier = 'docs/evidence/2026-12-14-navbar';
+    assertPathsExist('offline replay', [`${verifier}/regenerate.py`, `${verifier}/screens.sha256`]);
+    assert.ok(read('SUBMISSION.md').includes(`](${verifier}/README.md#verify-this-delivery)`));
+    for (const file of ['README.md', 'docs/evidence/README.md', `${verifier}/README.md`]) {
+      const commands = read(file).match(/^python3 -B .*regenerate\.py$/gm);
+      assert.deepEqual(commands, [`python3 -B ${verifier}/regenerate.py`], file);
     }
+    const scripts = Object.keys(JSON.parse(read('package.json')).scripts);
+    const guide = read('README.md');
+    for (const name of ['start', 'test', 'run test:browser', 'run typecheck', 'run lint', 'run format:check']) {
+      assert.ok(guide.includes(`npm ${name}`), name);
+    }
+    for (const doc of ['README.md', 'SUBMISSION.md', 'docs/evidence/README.md', 'docs/security.md', 'docs/architecture.md']) {
+      for (const [, name, short] of read(doc).matchAll(/\bnpm (?:run ([\w:-]+)|(start|test)\b)/g)) {
+        const command = name ?? short;
+        assert.ok(scripts.includes(command), `${doc} names an unknown script ${command}`);
+      }
+    }
+  });
+
+  test('the twelve supplied invoices and the earlier test reference match the frozen study', () => {
+    const frozen = JSON.parse(read('docs/evidence/2026-12-13/study/reference/frozen.json'));
+    const digest = (file: string) =>
+      createHash('sha256')
+        .update(readFileSync(path.join(ROOT, file)))
+        .digest('hex');
+    assert.equal(digest('test/fixtures/reference_values.json'), frozen.source_fixture_sha256);
+    assert.equal(new Set(frozen.documents.map((doc: { file: string }) => doc.file)).size, 12);
+    for (const doc of frozen.documents) assert.equal(digest(`invoices/${doc.file}`), doc.source_sha256, doc.file);
   });
 
   test('docs/architecture.md names every src/**/*.ts file, and every path it names exists', () => {
@@ -113,9 +133,8 @@ describe('release checks', () => {
     const code = ['src', 'public', 'scripts', 'tools', 'test']
       .flatMap((d) => files(path.join(ROOT, d)))
       .map((f) => readFileSync(f, 'utf8'));
-    const harness = ['AGENTS.md', 'docs/architecture.md', ...readdirSync(SKILLS).map((d) => `.agents/skills/${d}/SKILL.md`)];
     let checked = 0;
-    for (const doc of harness) {
+    for (const doc of ['docs/architecture.md', 'README.md', 'docs/security.md']) {
       for (const [n, line] of read(doc).split('\n').entries()) {
         const onLine = citedPaths(line).filter((p) => /\.(ts|mjs|js|py)$/.test(p) && existsSync(path.join(ROOT, p)));
         for (const symbol of citedSymbols(line)) {
@@ -134,7 +153,6 @@ describe('release checks', () => {
   });
 });
 
-const SKILLS = path.join(ROOT, '.agents', 'skills');
 const read = (rel: string) => readFileSync(path.join(ROOT, rel), 'utf8');
 
 /**
