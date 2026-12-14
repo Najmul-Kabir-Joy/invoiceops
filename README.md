@@ -6,7 +6,7 @@ InvoiceOps turns Japanese supplier invoices into drafts for review. Accounting s
 
 ## Watch the demos
 
-**Product walkthrough** · 2:59 · [Download the original MP4](https://github.com/Najmul-Kabir-Joy/invoiceops/releases/download/product-walkthrough-v2/InvoiceOps.mp4)
+**Product walkthrough** · 2:59 · [Watch the original on Google Drive](https://drive.google.com/file/d/1milMtuN6oPkGUIxSy2Y57dS1mTKF3sP6/view?usp=sharing)
 
 See how a reviewer corrects a misread invoice and registers a batch. Unmute for synthetic English narration. English captions are included.
 
