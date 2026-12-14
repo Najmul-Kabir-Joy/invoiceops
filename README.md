@@ -2,11 +2,15 @@
 
 InvoiceOps helps accounting teams spend less time retyping Japanese supplier invoices at month-end. It turns PDFs and scans into drafts and flags possible duplicates and mismatched totals. A reviewer checks each draft against the original before it reaches the ledger.
 
-**[Watch Demo Video](https://drive.google.com/file/d/1nR_t7cMLqm2FKQLiBTVERafojkiN2Aa-/view?usp=drive_link)** · [Read the submission](SUBMISSION.md) · [Quick start](#quick-start) · [Experimental results](#experimental-results)
+**[Product walkthrough (2:59, English narration and captions)](https://github.com/Najmul-Kabir-Joy/invoiceops/releases/download/product-walkthrough-v2/InvoiceOps.mp4)** · [Human-recorded demo (Google Drive)](https://drive.google.com/file/d/1nR_t7cMLqm2FKQLiBTVERafojkiN2Aa-/view?usp=drive_link)
+
+The walkthrough shows the app at `ad0b8d8` replaying saved model responses offline. It includes simulated failures and synthetic narration. The screenshots below show the current navigation.
+
+[Read the submission](SUBMISSION.md) · [Quick start](#quick-start) · [Experimental results](#experimental-results)
 
 ![Invoice queue showing seven ready invoices, four holds and one duplicate, with the Connections menu open](docs/demo/13-connections-stub.png)
 
-The screenshots use fixed test readings. **Connections** shows the reader and accounting API in use. [View the full walkthrough](docs/demo/README.md)
+The screenshots use fixed test readings. **Connections** shows the reader and accounting API in use. [Browse the screenshots](docs/demo/README.md)
 
 ## What is checked
 
